@@ -1,0 +1,278 @@
+<script>
+(function(){
+  // CONFIG: container selectors used for replacement
+  var ROOT_CONTAINER = document.getElementById('mfilter-content-container') || document.body;
+  var REPLACEMENT_SELECTORS = [
+    '.breadcrumb-content',
+    '.advanced-collection',
+    '#collection',
+    '.mfilter-box .mfilter-content',
+    '#mfilter-content-container .advanced-pagination',
+    '.page-top',
+    '.infinite_scoll'
+  ];
+
+  // Utility: debounce
+  function debounce(fn, delay) {
+    var t;
+    return function() {
+      var args = arguments, ctx = this;
+      clearTimeout(t);
+      t = setTimeout(function(){ fn.apply(ctx, args); }, delay || 150);
+    };
+  }
+
+  // Read query params into an object
+  function readQueryParams(url) {
+    url = url || window.location.href;
+    var u = new URL(url, window.location.origin);
+    var params = {};
+    u.searchParams.forEach(function(value, key){
+      params[key] = value;
+    });
+    return params;
+  }
+
+  // Write query params object into a query string (preserve unknown params)
+  function buildUrlWithParams(basePath, params) {
+    var u = new URL(basePath, window.location.origin);
+    Object.keys(params || {}).forEach(function(k){
+      if (params[k] === undefined || params[k] === null || params[k] === '') {
+        u.searchParams.delete(k);
+      } else {
+        u.searchParams.set(k, params[k]);
+      }
+    });
+    return u.toString();
+  }
+
+  // Helpers for constraint: plus-delimited
+  function constraintToArray(constraint) {
+    if (!constraint) return [];
+    return String(constraint).split('+').map(function(s){ return decodeURIComponent(s).trim(); }).filter(Boolean);
+  }
+  function arrayToConstraint(arr) {
+    if (!arr || !arr.length) return '';
+    return arr.map(function(s){ return encodeURIComponent(s); }).join('+');
+  }
+
+  // Find all filter checkboxes inside the root
+  function allFilterInputs() {
+    // Searches for any checkboxes inside filter containers
+    var selectors = [
+      '#mfilter-content-container .advanced-filter input[type="checkbox"]',
+      '#sidebar .advanced-filter input[type="checkbox"]',
+      '.mfilter-box .advanced-filter input[type="checkbox"]'
+    ].join(',');
+    return Array.prototype.slice.call(document.querySelectorAll(selectors));
+  }
+
+  // Sync checkboxes according to window.location
+  function syncCheckboxesFromLocation() {
+    var params = readQueryParams();
+    var arr = constraintToArray(params.constraint);
+    var inputs = allFilterInputs();
+    inputs.forEach(function(inp){
+      var v = inp.value;
+      if (arr.indexOf(v) !== -1) {
+        inp.checked = true;
+        inp.closest && inp.closest('.field') && inp.closest('.field').classList.add('active');
+      } else {
+        inp.checked = false;
+        inp.closest && inp.closest('.field') && inp.closest('.field').classList.remove('active');
+      }
+    });
+
+    // Sync sort select if present
+    var sortSel = document.querySelector('.advanced-sortby select.field, #sidebar .advanced-sortby select.field');
+    if (sortSel) {
+      if (params.sort_by) sortSel.value = params.sort_by;
+    }
+  }
+
+  // Replace sections in the DOM with HTML parsed from fetched page
+  function replaceFromHtmlString(htmlString) {
+    var parser = new DOMParser();
+    var doc = parser.parseFromString(htmlString, 'text/html');
+
+    REPLACEMENT_SELECTORS.forEach(function(sel){
+      try {
+        var source = doc.querySelector(sel);
+        var target = document.querySelector(sel);
+        if (source && target) {
+          target.innerHTML = source.innerHTML;
+        }
+      } catch (e) {
+        // ignore
+        console.warn('replace error for', sel, e);
+      }
+    });
+  }
+
+  // Main fetch function: builds URL from params, fetches, replaces HTML, updates history
+  var isFetching = false;
+  function fetchAndReplace(url, pushToHistory) {
+    if (isFetching) return;
+    isFetching = true;
+    document.documentElement.classList.add('is_loading');
+
+    fetch(url, { credentials: 'same-origin' })
+      .then(function(resp){
+        if (!resp.ok) throw new Error('Network response not ok: ' + resp.status);
+        return resp.text();
+      })
+      .then(function(html){
+        // Replace
+        replaceFromHtmlString(html);
+
+        // Update document title if present in fetched HTML
+        try {
+          var titleMatch = html.match(/<title>([^<]*)<\/title>/i);
+          if (titleMatch && titleMatch[1]) document.title = titleMatch[1];
+        } catch(e){}
+
+        // push history
+        if (pushToHistory !== false) {
+          try {
+            history.pushState({ ajax: true }, document.title, url);
+          } catch (e) { /* some older browsers */ }
+        }
+
+        // Re-bind events on the newly replaced content (pagination links)
+        bindPaginationClicks();
+
+        // Optionally, run any site-specific callbacks here:
+        // e.g., re-init product quickviews, ratings etc.
+        // You can call functions if your theme exposes them.
+
+        // Sync filter inputs with the new URL (some checkboxes might be re-rendered on server)
+        syncCheckboxesFromLocation();
+      })
+      .catch(function(err){
+        console.error('Collection AJAX error:', err);
+      })
+      .finally(function(){
+        isFetching = false;
+        document.documentElement.classList.remove('is_loading');
+      });
+  }
+
+  // Build collection URL from current filters and sort
+  function buildCollectionUrlFromState(customParams) {
+    // Start with current path (without query) or use provided path if customParams.path set
+    var basePath = window.location.pathname;
+    if (customParams && customParams.path) basePath = customParams.path;
+
+    // Start with existing query params to preserve some state (like q)
+    var params = readQueryParams();
+
+    // Collect all checked filter inputs and build constraint
+    var checked = allFilterInputs().filter(function(i){ return i.checked; }).map(function(i){ return i.value; });
+    if (checked.length) {
+      params.constraint = arrayToConstraint(checked);
+    } else {
+      delete params.constraint;
+    }
+
+    // sort_by
+    var sortSel = document.querySelector('.advanced-sortby select.field, #sidebar .advanced-sortby select.field');
+    if (sortSel && sortSel.value) {
+      params.sort_by = sortSel.value;
+    } else {
+      delete params.sort_by;
+    }
+
+    // If custom params passed (like page from a pagination link), override
+    if (customParams) {
+      Object.keys(customParams).forEach(function(k){
+        params[k] = customParams[k];
+      });
+    }
+
+    // Remove page when filters changed (if not intentionally passed)
+    if (!customParams || !customParams.page) delete params.page;
+
+    return buildUrlWithParams(basePath, params);
+  }
+
+  // Event handlers for checkboxes & sort
+  function bindFilterControls() {
+    // delegate change on checkbox inputs
+    document.addEventListener('change', function(e){
+      var target = e.target;
+      if (!target) return;
+      if (target.matches && target.matches('.advanced-filter input[type="checkbox"], #sidebar .advanced-filter input[type="checkbox"], .mfilter-box .advanced-filter input[type="checkbox"]')) {
+        // debounce
+        debounce(function(){
+          var url = buildCollectionUrlFromState();
+          fetchAndReplace(url, true);
+        }, 120)();
+      }
+
+      // sort select
+      if (target.matches && target.matches('.advanced-sortby select.field, #sidebar .advanced-sortby select.field')) {
+        var url2 = buildCollectionUrlFromState();
+        fetchAndReplace(url2, true);
+      }
+    }, false);
+
+    // support clear button in column (if you render .clear)
+    document.addEventListener('click', function(e){
+      var target = e.target;
+      if (!target) return;
+      if (target.closest && target.closest('.mfilter-box .clear, .clear-filter, .filter-clear')) {
+        e.preventDefault();
+        var col = target.closest('.column') || target.closest('.filter_container') || target.closest('.mfilter-box .column');
+        if (!col) return;
+        // uncheck inputs in column
+        var inputs = col.querySelectorAll('input[type="checkbox"]');
+        Array.prototype.forEach.call(inputs, function(inp){ inp.checked = false; });
+        // trigger fetch
+        var url = buildCollectionUrlFromState();
+        fetchAndReplace(url, true);
+      }
+    }, false);
+  }
+
+  // Bind clicks on pagination links inside the results container
+  function bindPaginationClicks() {
+    var container = document.querySelector('#mfilter-content-container') || document.body;
+    // remove existing delegates by cloning? We'll delegate at container level to avoid duplicates
+    container.addEventListener('click', function(e){
+      var a = e.target.closest && e.target.closest('a');
+      if (!a) return;
+      // only intercept internal pagination links that are within the container
+      var inside = container.contains(a);
+      var isPagination = a.closest && a.closest('.advanced-pagination, .pagination, #mfilter-content-container .advanced-pagination, .infinite_scoll') ;
+      if (inside && isPagination) {
+        var href = a.getAttribute('href');
+        if (!href) return;
+        e.preventDefault();
+        // If the link has a page= param, extract it and pass to builder
+        var parsed = new URL(href, window.location.origin);
+        var page = parsed.searchParams.get('page');
+        var custom = {};
+        if (page) custom.page = page;
+        // Use the path from href so server may return correct page HTML
+        custom.path = parsed.pathname + (parsed.search || '');
+        var url = buildCollectionUrlFromState(custom);
+        fetchAndReplace(url, true);
+      }
+    }, false);
+  }
+
+  // popstate: support back/forward
+  window.addEventListener('popstate', function(e){
+    // On back/forward, re-fetch current URL and replace content (without pushing)
+    fetchAndReplace(window.location.href, false);
+  });
+
+  // On initial load, sync checkboxes from current URL
+  document.addEventListener('DOMContentLoaded', function(){
+    syncCheckboxesFromLocation();
+    bindFilterControls();
+    bindPaginationClicks();
+  });
+
+})();    
+</script>

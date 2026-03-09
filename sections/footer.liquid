@@ -80,8 +80,8 @@
             <figure>
               <picture class="static">
                 <img
-                        src="{{- block.settings.customer_support_img | image_url: width: block.settings.customer_support_img_width -}}"
-                        srcset="{% render 'image-srcset', image: block.settings.customer_support_img %}"
+                        src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=" data-li="st" d-src="{{- block.settings.customer_support_img | image_url: width: block.settings.customer_support_img_width -}}"
+                        dt="{% render 'image-srcset', image: block.settings.customer_support_img %}"
                         sizes="
                     (min-width: 1100) {{ block.settings.customer_support_img_width }}px
                     (min-width: 760px) 0
@@ -98,7 +98,7 @@
           {%- endif -%}
         </div>
       {%- when 'socials_newsletter' -%}
-        <div class="strong" {{ block.shopify_attributes }}>
+        <div class="social_icons strong" {{ block.shopify_attributes }}>
           {% if block.settings.show_socials %}
             {%- capture 'socials' -%}
               {%- if settings.social_instagram -%}instagram|{{settings.social_instagram}}|{{ settings.social_instagram_name }}->{%- endif -%}
@@ -108,7 +108,8 @@
               {%- if settings.social_twitter -%}twitter|{{settings.social_twitter}}|{{ settings.social_twitter_name }}->{%- endif -%}
               {%- if settings.social_tiktok -%}tiktok|{{settings.social_tiktok}}|{{ settings.social_tiktok_name }}->{%- endif -%}
               {%- if settings.social_tumblr -%}tumblr|{{settings.social_tumblr}}|{{ settings.social_tumblr_name }}->{%- endif -%}
-              {%- if settings.social_snapchat -%}snapchat|{{settings.social_snapchat}}|{{ settings.social_snapchat_name }}{%- endif -%}
+              {%- if settings.social_snapchat -%}snapchat|{{settings.social_snapchat}}|{{ settings.social_snapchat_name }}->{%- endif -%}
+              {%- if settings.social_linkedin -%}linkedin|{{settings.social_linkedin}}|{{ settings.social_linkedin_name }}{%- endif -%}
             {%- endcapture -%}
             {%- assign socials = socials | split: "->" -%}
             {%- if block.settings.title != empty -%}
@@ -195,6 +196,18 @@
             {%- endform -%}
           {%- endif -%}
         </div>
+      {% when 'payment_icon' %}
+        <div class="payment_icons">
+          <h3>{{ block.settings.payment_title }}</h3>
+          {%- if section.settings.show_payment_methods -%}
+            <ul class="l4pm box">
+              {%- for payment_method in shop.enabled_payment_types -%}
+                <li>{{ payment_method | payment_type_svg_tag }}</li>
+              {%- endfor -%}
+            </ul>
+          {%- endif -%}
+        </div>
+
       {%- when 'menu' -%}
         {%- if split_menu -%}
           {%- liquid
@@ -228,7 +241,7 @@
           {{ menu_blocks }}
         {%- else -%}
           {%- for link in linklists[block.settings.menu].links -%}
-            <div class="" {{ block.shopify_attributes }}>
+            <div onclick="this.classList.toggle('toggle');" class="" {{ block.shopify_attributes }}>
               <{{ section.settings.title_size_blocks }} class="ff-{{ section.settings.title_font }}"><a href="{{ link.url }}">{{ link.title }}</a></{{ section.settings.title_size_blocks }}>
               {%- if link.links != blank -%}
                 <ul>
@@ -272,48 +285,48 @@
           assign width_class = 'w16'
       endcase
     -%}
-  <nav class="{{ width_class }}">
-    {{ menu_blocks | replace: 'mobile-hide', 'mobile-only' }}
-    {%- for link in linklists[menu_block.settings.menu].links offset: first_menu_items_limit -%}
-      <div>
-        <{{ section.settings.title_size_blocks }} class="ff-{{ section.settings.title_font }}"><a href="{{ link.url }}">{{ link.title }}</a></{{ section.settings.title_size_blocks }}>
-        {%- if link.links != blank -%}
-          <ul>
-            {%- for sub in link.links -%}
-              <li><a href="{{ sub.url }}" title="{{ sub.title }}">{{ sub.title }}</a></li>
-              {%- if sub.links != blank -%}
-                <ul>
-                  {%- for subsub in sub.links -%}
-                    <li><a href="{{ subsub.url }}" title="{{ subsub.title }}">{{ subsub.title }}</a></li>
-                  {%- endfor -%}
-                </ul>
-              {%- endif -%}
-            {%- endfor -%}
-          </ul>
+    <nav class="{{ width_class }}">
+      {{ menu_blocks | replace: 'mobile-hide', 'mobile-only' }}
+      {%- for link in linklists[menu_block.settings.menu].links offset: first_menu_items_limit -%}
+        <div>
+          <{{ section.settings.title_size_blocks }} class="ff-{{ section.settings.title_font }}"><a href="{{ link.url }}">{{ link.title }}</a></{{ section.settings.title_size_blocks }}>
+          {%- if link.links != blank -%}
+            <ul>
+              {%- for sub in link.links -%}
+                <li><a href="{{ sub.url }}" title="{{ sub.title }}">{{ sub.title }}</a></li>
+                {%- if sub.links != blank -%}
+                  <ul>
+                    {%- for subsub in sub.links -%}
+                      <li><a href="{{ subsub.url }}" title="{{ subsub.title }}">{{ subsub.title }}</a></li>
+                    {%- endfor -%}
+                  </ul>
+                {%- endif -%}
+              {%- endfor -%}
+            </ul>
+          {%- endif -%}
+        </div>
+        {%- assign modulo = forloop.index | modulo: 6 -%}
+        {%- if modulo == 0 and forloop.index != number_of_items -%}
+          {%- liquid
+            assign number = number_of_items | minus: forloop.index | at_most: 6
+            case number
+              when 1
+                assign width_class = 'w100'
+              when 2
+                assign width_class = 'w25'
+              when 3
+                assign width_class = 'w33'
+              when 4
+                assign width_class = 'w25'
+              when 5
+                assign width_class = 'w20'
+              when 6
+                assign width_class = 'w16'
+            endcase
+          -%}
+          </nav><nav class="{{ width_class }}">
         {%- endif -%}
-      </div>
-      {%- assign modulo = forloop.index | modulo: 6 -%}
-      {%- if modulo == 0 and forloop.index != number_of_items -%}
-        {%- liquid
-          assign number = number_of_items | minus: forloop.index | at_most: 6
-          case number
-            when 1
-              assign width_class = 'w100'
-            when 2
-              assign width_class = 'w25'
-            when 3
-              assign width_class = 'w33'
-            when 4
-              assign width_class = 'w25'
-            when 5
-              assign width_class = 'w20'
-            when 6
-              assign width_class = 'w16'
-          endcase
-        -%}
-        </nav><nav class="{{ width_class }}">
-      {%- endif -%}
-    {%- endfor -%}
+      {%- endfor -%}
     </nav>
   {%- endif -%}
 {%- endif -%}
@@ -358,13 +371,13 @@
       {% # theme-check-enable %}
     </p>
   {%- endif -%}
-  {%- if section.settings.show_payment_methods -%}
+  {% comment %} {%- if section.settings.show_payment_methods -%}
     <ul class="l4pm box">
       {%- for payment_method in shop.enabled_payment_types -%}
         <li>{{ payment_method | payment_type_svg_tag }}</li>
       {%- endfor -%}
     </ul>
-  {%- endif -%}
+  {%- endif -%} {% endcomment %}
 </div>
 
 {% style %}
@@ -423,6 +436,40 @@
   }
   @media only screen and (max-width: 47.5em) {
     #shopify-section-{{ section.id }} { margin-bottom: {{ section.settings.spacing_mobile }}px; }
+  }
+  .collection-wrapper form#filter {
+      border-bottom: 0;
+  }
+  footer .social_icons ul:before,footer .social_icons ul:after {
+      content: '';
+      width: 20%;
+      background: #ffffff7d;
+      height: 1px;
+  }
+  footer .social_icons ul:before {margin-right: 30px;}
+  footer .social_icons ul:after {
+      margin-left: 30px;
+  }
+  footer .social_icons {
+      width: 100% !important;
+      max-width: 100% !important;
+      padding-bottom: 30px !important;
+  }
+  footer .social_icons ul {
+      justify-content: center;
+  }
+  footer .social_icons>ul>li {
+      margin: 0;
+      width: 35px;
+      height: 35px;
+      border-radius: 50%;
+      background: linear-gradient(180deg, #3E54AE, #BA2FBD);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+  }
+  footer .social_icons>ul {
+      gap: 20px;
   }
 {% endstyle %}
 
@@ -655,6 +702,19 @@
           "type": "html",
           "label": "t:static_sections.footer.blocks.html.settings.html.label"
         }
+      ]
+    },
+    {
+      "type": "payment_icon",
+      "name": "Payment icon",
+      "limit": 1,
+      "settings": [
+          {
+            "id": "payment_title",
+            "type": "text",
+            "label": "t:static_sections.footer.blocks.socials_newsletter.settings.title.label",
+            "default": "Follow us"
+          },
       ]
     },
     {

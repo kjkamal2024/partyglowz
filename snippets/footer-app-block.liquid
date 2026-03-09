@@ -1,0 +1,34 @@
+<script>
+    var site_nav_link_burger = true;
+    var site_nav_link_search = true;
+    var site_nav_link_cart = true;
+    document.addEventListener("DOMContentLoaded", function() {
+        var icon_menu = document.querySelector('#header-outer #header-inner>p.link-btn>a:nth-child(1)');
+        var icon_search = document.querySelector('#header #header-inner nav#nav-user>ul li.user-login>a.mobile-only');
+        var icon_cart = document.querySelector('#header #header-inner nav#nav-user>ul>li.cart>a');
+        if(icon_menu){
+          icon_menu.addEventListener("click", function() {
+              if(site_nav_link_burger && !document.documentElement.classList.contains('scld')) {
+                  event.preventDefault();
+                  site_nav_link_burger = false;
+              }
+          });
+        }
+        if(icon_search){
+          icon_search.addEventListener("click", function() {
+              if(site_nav_link_search && !document.documentElement.classList.contains('scld')) {
+                  event.preventDefault();
+                  site_nav_link_search = false;
+              }
+          });
+        }
+        if(icon_cart){
+          icon_cart.addEventListener("click", function() {
+              if(site_nav_link_cart && !document.documentElement.classList.contains('scld')) {
+                  event.preventDefault();
+                  site_nav_link_cart = false;
+              }
+          });
+        }
+    })
+</script>  

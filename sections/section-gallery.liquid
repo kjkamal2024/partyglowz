@@ -36,6 +36,9 @@
       when 8
         assign widths = 'w25, w50, w25, w25, w25, w50, w50, w50'
     endcase
+    if section.settings.show_link and section.settings.link_text != empty and section.settings.link_url != blank
+      assign link = true
+    endif
     assign widths = widths | split: ','
     if section.settings.items_layout == 'playful-grid-inv'
       assign widths = widths | reverse
@@ -69,7 +72,9 @@
   assign row_width = 0
 -%}
 
+<div class="{{ section.settings.custom_class }}">
 <article>
+  <div style="text-align: center;">{{ section.settings.heading_title }}</div>
   <ul
     class="
       l4ft
@@ -295,7 +300,35 @@
       %}
     {%- endfor -%}
   </ul>
+  {%- if link %}
+    {%- capture link -%}
+      {%- liquid
+        assign button_color = section.settings.button_style | split: ' ' | first
+        assign button_style = section.settings.button_style | split: ' ' | last
+        assign is_link = false
+        if button_style == 'link'
+          assign is_link = true
+        endif
+      -%}
+      <p class="class-x link-btn"><a href="{{ section.settings.link_url2 }}" class="overlay-{{ button_color }} {% if is_link %}inline strong{% elsif button_style == 'inv' %}inv{% endif %}">{% if is_link %}<span>{% endif %}{{ section.settings.link_text2 }}{% if is_link %}</span>&nbsp;<i aria-hidden="true" class="icon-chevron-right"></i>{% endif %}</a></p>
+    {%- endcapture %}
+  {%- endif -%}
 </article>
+{%- if link %}
+  {%- capture link -%}
+    {%- liquid
+      assign button_color = section.settings.button_style | split: ' ' | first
+      assign button_style = section.settings.button_style | split: ' ' | last
+      assign is_link = false
+      if button_style == 'link'
+        assign is_link = true
+      endif
+    -%}
+    <p class="class-x link-btn"><a href="{{ section.settings.link_url }}" class="overlay-{{ button_color }} {% if is_link %}inline strong{% elsif button_style == 'inv' %}inv{% endif %}">{% if is_link %}<span>{% endif %}{{ section.settings.link_text }}{% if is_link %}</span>&nbsp;<i aria-hidden="true" class="icon-chevron-right"></i>{% endif %}</a></p>
+  {%- endcapture %}
+{%- endif -%}
+{{ link | replace: 'class-x', 'm2 text-center' }}
+</div>
 
 <style>
   #shopify-section-{{ section.id }} { position: relative; z-index: {{ section.settings.fix_zindex }}!important; }
@@ -328,6 +361,16 @@
     "groups": ["header", "footer"]
   },
   "settings": [
+    {
+      "type": "text",
+      "id": "custom_class",
+      "label": "Add your class"
+    },
+    {
+      "type": "richtext",
+      "id": "heading_title",
+      "label": "Heading"
+    },
     {
       "type": "select",
       "id": "items_layout",
@@ -540,6 +583,84 @@
       "max": 25,
       "step": 1,
       "default": 0
+    },
+    {
+      "type": "header",
+      "content": "t:global.button.header"
+    },
+    {
+      "id": "show_link",
+      "type": "checkbox",
+      "label": "t:global.button.show_link.label",
+      "default": true
+    },
+    {
+      "id": "link_text",
+      "type": "text",
+      "label": "t:global.button.link_text.label",
+      "default": "Button",
+      "visible_if": "{{ section.settings.show_link }}"
+    },
+    {
+      "id": "link_url",
+      "type": "url",
+      "label": "t:global.button.link_url.label",
+      "default": "/",
+      "visible_if": "{{ section.settings.show_link }}"
+    },
+    {
+      "type": "select",
+      "id": "button_style",
+      "label": "t:global.button.button_style.label",
+      "options": [
+        {
+          "value": "primary plain",
+          "label": "t:global.button.button_style.primary.label",
+          "group": "t:global.button.button_style.group.plain"
+        },
+        {
+          "value": "secondary plain",
+          "label": "t:global.button.button_style.secondary.label",
+          "group": "t:global.button.button_style.group.plain"
+        },
+        {
+          "value": "tertiary plain",
+          "label": "t:global.button.button_style.tertiary.label",
+          "group": "t:global.button.button_style.group.plain"
+        },
+        {
+          "value": "primary inv",
+          "label": "t:global.button.button_style.primary.label",
+          "group": "t:global.button.button_style.group.inv"
+        },
+        {
+          "value": "secondary inv",
+          "label": "t:global.button.button_style.secondary.label",
+          "group": "t:global.button.button_style.group.inv"
+        },
+        {
+          "value": "tertiary inv",
+          "label": "t:global.button.button_style.tertiary.label",
+          "group": "t:global.button.button_style.group.inv"
+        },
+        {
+          "value": "primary link",
+          "label": "t:global.button.button_style.primary.label",
+          "group": "t:global.button.button_style.group.link"
+        },
+        {
+          "value": "secondary link",
+          "label": "t:global.button.button_style.secondary.label",
+          "group": "t:global.button.button_style.group.link"
+        },
+        {
+          "value": "tertiary link",
+          "label": "t:global.button.button_style.tertiary.label",
+          "group": "t:global.button.button_style.group.link"
+        }
+      ],
+      "default": "primary plain",
+      "visible_if": "{{ section.settings.show_link }}"
     }
   ],
   "blocks": [
@@ -673,83 +794,6 @@
           "type": "richtext",
           "label": "t:global.typography.text.label",
           "default": "<p>Give customers details about the banner image(s)</p>"
-        },
-        {
-          "type": "header",
-          "content": "t:global.button.header"
-        },
-        {
-          "id": "show_link",
-          "type": "checkbox",
-          "label": "t:global.button.show_link.label",
-          "default": true
-        },
-        {
-          "id": "link_text",
-          "type": "text",
-          "label": "t:global.button.link_text.label",
-          "default": "Button",
-          "visible_if": "{{ block.settings.show_link }}"
-        },
-        {
-          "id": "link_url",
-          "type": "url",
-          "label": "t:global.button.link_url.label",
-          "visible_if": "{{ block.settings.show_link }}"
-        },
-        {
-          "type": "select",
-          "id": "button_style",
-          "label": "t:global.button.button_style.label",
-          "options": [
-            {
-              "value": "primary plain",
-              "label": "t:global.button.button_style.primary.label",
-              "group": "t:global.button.button_style.group.plain"
-            },
-            {
-              "value": "secondary plain",
-              "label": "t:global.button.button_style.secondary.label",
-              "group": "t:global.button.button_style.group.plain"
-            },
-            {
-              "value": "tertiary plain",
-              "label": "t:global.button.button_style.tertiary.label",
-              "group": "t:global.button.button_style.group.plain"
-            },
-            {
-              "value": "primary inv",
-              "label": "t:global.button.button_style.primary.label",
-              "group": "t:global.button.button_style.group.inv"
-            },
-            {
-              "value": "secondary inv",
-              "label": "t:global.button.button_style.secondary.label",
-              "group": "t:global.button.button_style.group.inv"
-            },
-            {
-              "value": "tertiary inv",
-              "label": "t:global.button.button_style.tertiary.label",
-              "group": "t:global.button.button_style.group.inv"
-            },
-            {
-              "value": "primary link",
-              "label": "t:global.button.button_style.primary.label",
-              "group": "t:global.button.button_style.group.link"
-            },
-            {
-              "value": "secondary link",
-              "label": "t:global.button.button_style.secondary.label",
-              "group": "t:global.button.button_style.group.link"
-            },
-            {
-              "value": "tertiary link",
-              "label": "t:global.button.button_style.tertiary.label",
-              "group": "t:global.button.button_style.group.link"
-            }
-          ],
-          "default": "primary plain",
-          "visible_if": "{{ block.settings.show_link }}"
         },
         {
           "type": "header",

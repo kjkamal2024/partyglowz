@@ -226,9 +226,9 @@
         {%- if product != blank and product_image -%}
           <picture>
             <img
-              src="{%- if settings.fill_product_images -%}{{ product_image | image_url: width: image_width_2, height: image_height_2, crop: 'center' }}{%- else -%}{{ product_image | image_url: width: image_width_2 }}{%- endif -%}"
+              src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=" data-li="st" d-src="{%- if settings.fill_product_images -%}{{ product_image | image_url: width: image_width_2, height: image_height_2, crop: 'center' }}{%- else -%}{{ product_image | image_url: width: image_width_2 }}{%- endif -%}"
               {%- if sizes -%}
-                srcset="
+                dt="
                   {%- if settings.fill_product_images -%}
                     {%- render 'image-srcset', image: product_image, format: image_ratio, max_width: 640, crop: 'center' -%}
                   {%- else -%}
@@ -237,7 +237,7 @@
                 "
                 sizes="{{ sizes }}"
               {%- else -%}
-                srcset="
+                dt="
                 {%- if settings.fill_product_images -%}
                   {{ product_image | image_url: width: image_width, height: image_height, crop: 'center' }} 1x, {{ product_image | image_url: width: image_width_2, height: image_height_2, crop: 'center' }} 2x
                 {%- else -%}
@@ -255,9 +255,9 @@
           {%- if product.media[1] != nil and settings.show_secondary_image and layout != 'list-compact' -%}
             <picture>
               <img
-                src="{%- if settings.fill_product_images -%}{{ product.media[1] | image_url: width: image_width_2, height: image_height_2, crop: 'center' }}{%- else -%}{{ product.media[1] | image_url: width: image_width_2 }}{%- endif -%}"
+                src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=" data-li="st" d-src="{%- if settings.fill_product_images -%}{{ product.media[1] | image_url: width: image_width_2, height: image_height_2, crop: 'center' }}{%- else -%}{{ product.media[1] | image_url: width: image_width_2 }}{%- endif -%}"
                 {%- if sizes -%}
-                  srcset="
+                  dt="
                     {%- if settings.fill_product_images -%}
                       {%- render 'image-srcset', image: product.media[1], format: image_ratio, max_width: 640, crop: 'center' -%}
                     {%- else -%}
@@ -266,7 +266,7 @@
                   "
                   sizes="{{ sizes }}"
                 {%- else -%}
-                  srcset="
+                  dt="
                     {%- if settings.fill_product_images -%}
                       {{ product.media[1] | image_url: width: image_width, height: image_height, crop: 'center' }} 1x, {{ product.media[1] | image_url: width: image_width_2, height: image_height_2, crop: 'center' }} 2x
                     {%- else -%}
@@ -295,11 +295,11 @@
   {% if layout == 'list-compact' %}<section>{% else %}<div>{% endif %}
     {%- if show_title or show_vendor -%}
       <h3{% unless show_vendor %} class="p0"{% endunless %}>
-        {%- if show_vendor -%}
+        {% comment %} {%- if show_vendor -%}
           <span class="small">
               {{ vendor }}
           </span>
-        {%- endif -%}
+        {%- endif -%} {% endcomment %}
         {%- if show_title -%}
           <a href="{{ product.url }}" {% if settings.product_titles_caps %}class="text-uppercase"{% endif %}>{{ title }}</a>
         {%- endif -%}
@@ -393,7 +393,7 @@
       -%}
     {%- endif -%}
     {%- if bulk == false -%}
-      <p class="price s1pr">
+      {% comment %} <p class="price s1pr">
         {%- if product.price_varies and settings.show_price_varies and layout != 'list-compact' -%}
           {%- liquid
             assign price_min = product.price_min | money
@@ -409,7 +409,35 @@
         {%- if current_variant.unit_price_measurement -%}
           <span class="small">{{ 'product.unit_price_label' | t }}{{ current_variant.unit_price | unit_price_with_measurement: current_variant.unit_price_measurement }}</span>
         {%- endif -%}
-      </p>
+      </p> {% endcomment %}
+      {%- comment -%}
+        {%- if product.available -%}
+        {%- if current_variant.compare_at_price > current_variant.price -%}
+        <span class="price-old money">{{current_variant.compare_at_price | money}}</span>
+        {%- endif -%}
+        <span class="price-new money">{{current_variant.price | money}}</span>
+        {%- else -%}
+        <span class="price-old">{{'products.product.sold_out' | t}}</span>
+        {%- endif -%}
+        {{ product.metafields.spr.reviews }}
+        {%- endcomment -%}
+        {% assign clearanceofferprice = product.metafields.clearanceofferprice.clearanceofferprice %}
+        {% capture less_priceaslow %} {{ current_variant.price | money_without_currency | times: 17 | divided_by:100 }}{% endcapture %}         
+        
+        {% capture less_six_priceaslow %}{{- current_variant.price | money_without_currency | minus : less_priceaslow -}}{% endcapture %}
+        {% if product.metafields.clearance.clearance and product.metafields.clearanceofferprice.clearanceofferprice %}
+            {% assign current_nine = less_six_priceaslow | times: clearanceofferprice | divided_by:100 %}
+            {% assign current_p = less_six_priceaslow | minus: current_nine  %}     
+            {% assign lowprice = current_p | round: 2 | split: '.' | last | size %}
+            <p class="aslowas">As low as $<span class="priceaslow appricecd{{- product.id -}}">{{ current_p | round: 2 }}{% if lowprice == 1 %}0{% endif %}</span> </p>
+        {% else %}
+            {% assign lowprice = less_six_priceaslow | round: 2 | split: '.' | last | size %}
+            <p class="aslowas">As low as $<span class="priceaslow apprice{{- product.id -}}">{{ less_six_priceaslow | round: 2 }}{% if lowprice == 1 %}0{% endif %}</span> </p>
+        {% endif %}
+        {% if product.metafields.product_extra_des.product_extra_des_key %}
+        <p class="asproext">({{ product.metafields.product_extra_des.product_extra_des_key }})</p>
+      {% endif %} 
+        <!--span class="shopify-product-reviews-badge" data-id="{{product.id}}"></span-->       
     {%- endif -%}
     {%- if enable_color_picker -%}
       {%- liquid
@@ -478,3 +506,14 @@
   {% if layout == 'list-compact' %}</section>{% else %}</div>{% endif %}
   {% if extra_style contains '--vertical' %}</div>{% endif %}
 </{{ container }}>
+
+{% comment %} {% if template contains 'search' or  template contains 'collection' %}
+<script>
+  var numq = {{ less_six_priceaslow }};
+  $('.apprice{{- product.id -}}').html(numq.toFixed(2));
+  {% if product.metafields.clearance.clearance and product.metafields.clearanceofferprice.clearanceofferprice %}
+  var numqp = {{current_p}};
+  $('.appricecd{{- product.id -}}').html(numqp.toFixed(2));
+  {% endif %}
+  </script>
+{% endif %} {% endcomment %}

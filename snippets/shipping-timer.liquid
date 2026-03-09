@@ -31,14 +31,59 @@
 
 {%- if show_countdown -%}
   {%- capture countdown -%}
-    <span class="countdown compact hide-days"
+    <span style="display: none;" class="countdown compact hide-days"
           data-show-from="{{ start_time | date: "%b %d, %Y %H:%M:%S %z" }}"
           data-show-until="{{ end_time | date: "%b %d, %Y %H:%M:%S %z" }}"
           data-show-days="{{ show_days }}">
       {{ end_time | date: "%b %d, %Y %H:%M:%S %z" }}
     </span>
+    <svg fill="#fff" width="50px" height="50px" viewBox="0 0 0.75 0.75" id="Layer_1" data-name="Layer 1" xmlns="http://www.w3.org/2000/svg"><path d="M0.472 0.395 0.406 0.357V0.219a0.031 0.031 0 0 0 -0.063 0v0.156a0.031 0.031 0 0 0 0.016 0.027l0.081 0.047a0.031 0.031 0 1 0 0.031 -0.054M0.375 0.063a0.313 0.313 0 1 0 0.313 0.313A0.313 0.313 0 0 0 0.375 0.063m0 0.563a0.25 0.25 0 1 1 0.25 -0.25 0.25 0.25 0 0 1 -0.25 0.25"/></svg>
+    <div id="time"></div> left!
   {%- endcapture -%}
   <li class="countdown-container">
     <span class="strong">{{ 'general.shipping_timer.shipped_today' | t }}</span> {{ 'general.shipping_timer.you_have_left_html' | t: time: countdown }}
   </li>
 {%- endif -%}
+<script type="load" d-src="https://momentjs.com/downloads/moment.js"></script>
+<script type="load" d-src="https://momentjs.com/downloads/moment-timezone.min.js"></script>
+<script type="load">
+setTimeout(function() {
+ var dt = new Date;
+    moment.tz.add('America/Los_Angeles|PST PDT|80 70|0101|1Lzm0 1zb0 Op0');
+//alert(moment().tz('America/Los_Angeles'));
+  
+
+  
+//var la = dt.toLocaleString('en-US', { timeZone: 'America/Los_Angeles' });  
+  var start = moment().tz('America/Los_Angeles');
+  	start.set({hour:15,minute:0,second:0,millisecond:0});
+	start.toISOString();
+	start.format();
+
+
+  function pad(num) {
+    return ("0" + parseInt(num)).substr(-2);
+  }
+
+  function tick() {
+    var now = moment().tz('America/Los_Angeles');
+    if (now > start) { // too late, go to tomorrow
+     // start.set({date:start.getDate() + 1});
+      start.add(1, 'd');
+//      start.setDate(start.getDate() + 1);
+      
+    }
+   // alert(start);
+    var remain = ((start - now) / 1000);
+    var hh = pad((remain / 60 / 60) % 60);
+    var mm = pad((remain / 60) % 60);
+    var ss = pad(remain % 60);
+    document.querySelectorAll('#time').forEach(function (time) {
+        time.innerHTML = hh + ":" + mm + ":" + ss;
+    })
+    setTimeout(tick, 1000);
+  }
+
+  setTimeout(tick);
+});
+</script>

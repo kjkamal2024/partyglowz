@@ -1,0 +1,67 @@
+<div class="videothumboutwe">
+ <i class="fa fa-chevron-up" aria-hidden="true"></i>
+  <div class="videothumb">
+   {% assign vid_arr = true %}
+  {% for external_video in external_videos %}
+  <div class="thumnailsside ">
+    <div class="product-single__media"  data-media-id="{{ external_video.id }}">
+    {{ external_video | external_video_tag | replace: 'src="https://www.youtube.com', 'class="lazyiframe" data-src="https://www.youtube.com' }}
+    </div>
+  </div>
+{% else %}
+	{% assign vid_arr = false %}
+{% endfor %}
+    <div class="thumnailsside ">
+  		{% if product.title contains "Foam Stick"  %}
+          <iframe data-src="https://www.youtube.com/embed/SwL1kK8gaRU?si=YAaMVMi-HrcMaCzZ" class="lazyiframe" style="width:100%;height:60px;border:none;"></iframe>
+      {% endif %}
+     </div>
+</div>
+ <i class="fa fa-chevron-down" aria-hidden="true"></i>
+</div>
+
+<div class="videofull-list">
+  {% if product.title contains "Foam Stick"  %}
+  <iframe data-src="https://www.youtube.com/embed/SwL1kK8gaRU?si=YAaMVMi-HrcMaCzZ" class="lazyiframe" style="width:100%;height:280px;border:none;"></iframe>
+  {% else %}
+    {% if vid_arr %}
+<iframe data-src="" class="lazyiframe" style="width:100%;height:280px;border:none;"></iframe>
+  {% endif %}{% endif %}
+</div>
+
+<script type='load'>
+  
+var iframefirsturl =  $('.thumnailsside').children().first().find('iframe').attr('src');
+$('.videofull-list iframe').attr('src',iframefirsturl)
+  
+  $('.thumnailsside').click(function(){
+var iframeurl =  $(this).find('iframe').attr('src');
+  console.log(iframeurl);
+$('.videofull-list iframe').attr('src',iframeurl+'&autoplay=1')
+  });
+  
+var fullheight = $('.videothumb')[0].scrollHeight;
+  if(fullheight > 270){
+    $('.videothumboutwe .fa-chevron-down').click(function(){
+    $(".videothumb").animate({
+  scrollTop: 200
+}, 1000);
+    
+      });
+
+      $('.videothumboutwe .fa-chevron-up').click(function(){
+    $(".videothumb").animate({
+  scrollTop: -200
+}, 1000);
+    
+      });
+
+    
+  }
+  else
+  {
+    $('.videothumboutwe i').hide();
+  
+  }
+  
+</script>

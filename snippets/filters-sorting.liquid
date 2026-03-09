@@ -285,16 +285,16 @@
       {%- endif -%}
       <hr>
       {%- if show_filters -%}<p class="link-btn desktop-hide"><a href="#filter"{% if settings.button_style == 'inv' %} class="inv"{% endif %}><i aria-hidden="true" class="icon-filter"></i> {{ 'collection.filters.filter' | t }}</a></p>{%- endif -%}
-      <ul class="l4vw" aria-controls="collection">
+      {% comment %} <ul class="l4vw" aria-controls="collection">
         <li {% if collection_view == 'grid' %}class="active"{% endif %}><a href="./" aria-label="Grid display"><i aria-hidden="true" class="icon-view-grid"></i> <span class="hidden">{{ 'collection.sort_by.grid_view' | t }}</span></a></li>
         <li {% if collection_view == 'list' %}class="active"{% endif %}><a href="./" aria-label="List display"><i aria-hidden="true" class="icon-view-list"></i> <span class="hidden">{{ 'collection.sort_by.list_view' | t }}</span></a></li>
-      </ul>
+      </ul> {% endcomment %}
       <p>
         <label for="sort_by">{{ 'collection.sort_by.sort_by' | t }}</label>
         <select id="sort_by" name="sort_by">
           {%- assign sort_by = object.sort_by | default: object.default_sort_by -%}
           {%- for option in object.sort_options -%}
-            <option value="{{ option.value }}" {% if option.value == sort_by %}selected{% endif %}>{{ option.name }}</option>
+            <option value="{{ option.value }}" {% if option.value == sort_by %}selected{% endif %}>{{ option.name | replace: 'Best selling', 'Best seller' | replace: ', ' , ' - ' }}</option>
           {%- endfor -%}
         </select>
       </p>

@@ -1,0 +1,175 @@
+<div class="bannerimgfaq bannerimgfaqs" style="background-image:url('{{ 'newsletter-bg-img.png' | asset_url }}');">
+ <h1>How can we help?</h1>
+  <p>Find advice and answer from our support team fast or get in touch</p>
+  {% comment %} <div class="search-const">
+  <span>
+  <input type="text"  id="myInput" onkeyup="filterFunction()" 2placeholder="Search for answers"/> <i class="fa fa-search" aria-hidden="true"></i>
+  </span>
+    <div class="searchr" id="searchr">
+     <div class="searchrcontent">
+       
+    {% for block in section.blocks %}
+                      {% assign i = forloop.index0 %}
+                            <label class="tab-labela tab-labelstopv" data-value="scrolltoid{{ i }}">{{block.settings.question}}</label>
+                       {% endfor %}
+
+             
+     </div>
+   </div>
+    </div> {% endcomment %}
+</div>
+<div class="brobg"> 
+<div class="browse-container-blog">
+<div class="row">
+  <div class="col-md-12">
+  <h2>Browse All Topics</h2>
+  </div>
+        <div class="col-md-4 clicktabview" dataid="foam-sticks"><img src="https://www.partyglowz.com/cdn/shop/files/led-foam_batons_278x.png?v=1685643845"/><h3>Foam Sticks</h3></div>
+        <div class="col-md-4 clicktabview" dataid="ledhats"><img src="https://cdn.shopify.com/s/files/1/0544/1182/1231/files/led_hats.jpg?v=1693249927"/><h3>Light up Hats</h3></div>
+        <div class="col-md-4 clicktabview" dataid="lightupring"><img src="https://www.partyglowz.com/cdn/shop/collections/Led_Jewelry.png?v=1664288016"/><h3>Light up Rings</h3></div>
+</div>
+</div>
+  </div>
+  <div class="browse-container-blog">
+<div id="content_faq" class="col-md-12 center-column mt-0 content-with-background">
+  <div class="row">
+    <div class="col-sm-12">
+      <div class="faq-area">
+        <div class="faq-section">
+          <h2>Frequently Asks Questions</h2>
+      
+          	 
+
+          <div class="faqsrow faqs-lists">
+   <div class="colsp">
+   
+    <div class="tabs list-wrapper">
+          
+              {% for block in section.blocks %}
+                      {% assign i = forloop.index0 %}
+                            <div class="tab list-item faqs-list  tabid_{{block.settings.faqtype}}" id="scrolltoid{{ i }}">
+                              <div class="inchr scrolltoid{{ i }}">
+                              <h3 class="onclickviewlost" for="rd{{ i }}">{{block.settings.question}} <i class="fa fa-angle-down"></i></h3>
+                              <div class="tab-content">{{block.settings.answer}}</div>
+                                </div>
+                            </div>
+                  {% endfor %}
+
+             
+       </div>
+     
+    {% comment %}
+             {% for block in section.blocks %}  
+                  <div class="tab listtoview" id="scrolltoid{{ i }}">
+                    <label class="tab-labela">{{block.settings.question}}</label>
+                    <div class="tab-contents">{{block.settings.answer}}</div>
+                  </div>
+             {% endfor %}
+   
+             
+     <div id="pagination-container"></div>
+      {% endcomment %}
+        </div>
+          </div>
+        
+         
+          
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+  </div>
+
+
+{% schema %}
+{
+ "name": "FAQ",
+ "settings": [
+   
+ ],
+ "blocks": [
+ {
+ "type": "slide",
+ "name": "Question",
+ "settings": [
+ {
+ "type": "header",
+ "content": "Question Item"
+ },
+ {
+ "type": "select",
+ "id": "faqtype",
+ "label": "Question Type",
+    "default": "led",
+    "options": [
+           {
+                "label": "Led",
+                "value": "led"
+              },
+       {
+                "label": "Light up Hats",
+                "value": "ledhats"
+              },
+       {
+                "label": "Light up Rings",
+                "value": "lightupring"
+              },
+             {
+                "label": "Foam Sticks",
+                "value": "foam-sticks"
+              },
+             {
+                "label": "Party Related",
+                "value": "party-related"
+              },
+             {
+                "label": "Anniversary",
+                "value": "anniversary"
+              },
+             {
+                "label": "Birthday ",
+                "value": "birthday "
+              },
+             {
+                "label": "BBQ",
+                "value": "bbq"
+              },
+             {
+                "label": "Entertainment & Games",
+                "value": "entertainment-games"
+              },
+             {
+                "label": "Wedding",
+                "value": "wedding"
+              },
+             {
+                "label": "Outdoor Party",
+                "value": "outdoor-party"
+              },
+             {
+                "label": "Glow Sticks",
+                "value": "glow-sticks"
+              },
+             {
+                "label": "Glow Paint",
+                "value": "glow-paint"
+              }
+      
+            ]
+ },
+ {
+ "type": "text",
+ "id": "question",
+ "label": "Question — text"
+ },
+ {
+ "type": "html",
+ "id": "answer",
+ "label": "Answer — html"
+ }
+]
+ }
+ ]
+}
+{% endschema %}

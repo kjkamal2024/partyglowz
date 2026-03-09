@@ -107,6 +107,12 @@
                         <td>{{ line_item.final_line_price | money }}</td>
                     </tr>
                     </tbody>
+                    {% capture extras %}
+                    <div class="extras">
+                      <p class="m0 link-btn"><a href="{{ line_item.product.url }}#tab-review" class="overlay-primary inline strong"><span>Write a Review</span></a></p>
+                      <p class="m0 link-btn"><a href="{{ line_item.product.url }}" class="overlay-primary inline strong"><span>Re-order</span></a></p>
+                    </div>
+                    {% endcapture %}
                 {%- endfor -%}
             </table>
         </div>
@@ -127,6 +133,327 @@
             {%- endfor -%}
             <li class="size-18"><span>{{ 'customer.order.total' | t }}</span> {{ order.total_price | money }}</li>
         </ul>
+        <div class="col-md-6">
+          <div class="lacrobate">
+            <div class="sealrlr">
+              <a href="https://www.shopperapproved.com/reviews/partyglowz.com/" rel="nofollow" class="shopperlink fx-sideposlf">
+                <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=" data-li="st" d-src="https://www.shopperapproved.com/award/images/34540-bottom-medal-blue.png" style="border: 0" alt="Shopper Award" oncontextmenu="var d = new Date(); alert('Copying Prohibited by Law - This image and all included logos are copyrighted by shopperapproved \251 '+d.getFullYear()+'.'); return false;" />
+              </a>
+              <div class="cl-rev">
+                <a href="https://www.shopperapproved.com/reviews/partyglowz.com" rel="nofollow" class="shopperlink new-sa-seals placement-645">
+                  <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=" data-li="st" d-src="//www.shopperapproved.com/seal/34540/645-sa-seal.gif" style="border-radius: 5.71px;" alt="Customer Reviews" oncontextmenu="var d = new Date(); alert('Copying Prohibited by Law - This image and all included logos are copyrighted by Shopper Approved \251 '+d.getFullYear()+'.'); return false;" />
+                </a>
+                <div class="tb-revcarousel-nav bbtr">
+                  <p class="avr-reviewpage- link-btn">
+                    <a href="https://www.shopperapproved.com/reviews/partyglowz.com" rel="nofollow" target="_blank">See All Reviews</a>
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>        
+        <style>
+            #sa-reviews-158 h2,
+            #sa-reviews-158 span,
+            #sa-reviews-158 p {
+                color: #fff !important;
+            }
+            button:before {content: unset;}
+            .SA__container.dark {
+                background: transparent !important;
+                padding-top: 0 !important;
+                padding-bottom: 0 !important;
+            }
+
+            #sa-header-349.SA__header,
+            .SA__more_review,
+            .SA__wrapper .SA__widget .tns-ovh .SA__widget_item .SA__widget_content::before,
+            .SA__wrapper .SA__widget .tns-ovh .SA__widget_item .SA__widget_content::after {
+                display: none !important;
+            }
+
+            .tns-outer {
+                width: 100% !important;
+            }
+
+            .SA__wrapper .SA__container:not(.vertical) .tns-ovh {
+                position: relative;
+            }
+
+            .SA__wrapper .SA__widget .SA__widget_item.SA__has_border .SA__widget_content {
+                min-height: 172px !important;
+                max-height: 172px !important;
+            }
+
+            .SA__wrapper .SA__widget .SA__widget_item .SA__widget_content {
+                padding: 5px !important;
+            }
+
+            @media(max-width:767px) {
+                .SA__wrapper .SA__widget .SA__reviews .SA__widget_item {
+                    width: 50% !important;
+                    max-width: 50% !important;
+                }
+            }
+
+            @media(max-width:480px) {
+                .SA__wrapper .SA__widget .SA__reviews .SA__widget_item {
+                    width: 100% !important;
+                    max-width: 100% !important;
+                }
+            }
+
+            .SA__wrapper .SA__widget {
+                padding: 5px !important;
+            }
+
+            :root {
+                --grapps-color-header-text: #3d4246;
+                --grapps-color-summary: #fb8d18;
+                --grapps-color-statis: #fb8d18;
+                --grapps-review-button-bg: #fb8d18;
+                --grapps-review-button-color: #ffffff;
+                --grapps-form-header-color: #3d4246;
+                --grapps-form-text-color: #3d4246;
+                --grapps-form-star-color: #fb8d18;
+                --grapps-form-button-bg: #fb8d18;
+                --grapps-form-button-color: #ffffff;
+                --grapps-list-author-color: #1A1A1A;
+                --grapps-list-country-color: #1a1a1a;
+                --grapps-list-star-color: #fb8d18;
+                --grapps-list-content-color: #1a1a1a;
+                --grapps-list-date-color: #c3c3c3;
+                --grapps-list-pagination-color: #fb8d18;
+                --grapps-reviews-title-fz: 22px;
+                --grapps-color-collection-rating: #fb8d18
+            }
+
+            .customer-reviews .row {
+                margin-right: -15px;
+                margin-left: -15px
+            }
+
+            .customer-reviews .row:after,
+            .customer-reviews .row:before {
+                display: table;
+                content: " "
+            }
+
+            .customer-reviews .row:after {
+                clear: both
+            }
+
+            .col-md-3 {
+                position: relative;
+                min-height: 1px;
+                padding-right: 15px;
+                padding-left: 15px
+            }
+
+            @media (min-width:992px) {
+                .col-md-3 {
+                    float: left
+                }
+
+                .col-md-3 {
+                    width: 25%
+                }
+            }
+
+            :root {
+                --grapps-general-text-color: #333;
+                --grapps-header-text-color: #3d4246;
+                --grapps-summary-color: #fb8d18;
+                --grapps-button-bg-color: #fb8d18;
+                --grapps-button-text-color: #fff;
+                --grapps-star-color: #fb8d18;
+                --grapps-list-date-color: #c3c3c3;
+                --grapps-general-fontsize: 14px;
+                --grapps-header-fontsize: 22px;
+                --grapps-button-fontsize: 14px;
+                --grapps-star-fontsize: 14px;
+                --grapps-popup-color-background: #3d4246;
+                --grapps-popup-color-star: #fb8d18;
+                --grapps-popup-color-text: #fff
+            }
+
+            .commmonhomeheading h2{
+                {% comment %} font-family: 'Akanta Regular'; {% endcomment %}
+                display: block;
+                border: none;
+                {% comment %} background: #222; {% endcomment %}
+                padding: 6px 0;
+                text-transform: uppercase;
+                font-size: 28px;
+                {% comment %} -webkit-text-stroke-width: 1px; {% endcomment %}
+                {% comment %} -webkit-text-stroke-color: #ea4181; {% endcomment %}
+                color: #fff;
+                {% comment %} text-shadow: 1px 1px 10px #ea4181, 1px 1px 10px #ea4181; {% endcomment %}
+                font-size: 28px;
+                text-align: center
+            }
+
+            .commmonhomeheading {
+                float: left;
+                width: 100%
+            }
+
+            .box-heading.commmonhomeheading h2 {
+                font-size: 41px !important;
+                border: none !important;
+                text-transform: capitalize !important;
+                padding: 6px 0 !important;
+                position: relative;
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                gap: 30px;
+            }
+            .box-heading.commmonhomeheading h2:before,.box-heading.commmonhomeheading h2:after {
+                content: '';
+                background: linear-gradient(90deg, #3D53AD 0%, #C32CBE 100%);
+                height: 3px;
+                top: 50%;
+                width: 50px;
+                position: relative;
+                display: block;
+            }
+            #SA_wrapper_35eD3vwNGRq2.SA__wrapper .SA__widget .SA__prev:after {
+                content: '>';
+                position: absolute;
+                font-size: 18px;
+                left: 20px;
+                top: 15px;
+            }
+            .customer-rev-imagecontnet .row .col-md-3 {
+                padding-top: 30px;
+            }
+            #SA_wrapper_35eD3vwNGRq2.SA__wrapper .SA__widget .SA__next:after {
+                content: '>';
+                left: 20px;
+                position: absolute;
+                top: 13px;
+                font-size: 18px;
+            }
+            #SA_wrapper_35eD3vwNGRq2.SA__wrapper .SA__widget .SA__prev:before,
+            #SA_wrapper_35eD3vwNGRq2.SA__wrapper .SA__widget .SA__next:before {
+                background-image: linear-gradient(to bottom right, #3556AC, #C22CBE) !important;
+                border-radius: 5px !important;
+                content: '' !important;
+                position: absolute;
+                margin: 0;
+                z-index: -999;
+                width: 50px;
+            }
+            .SA__wrapper .SA__widget .SA__prev, .SA__wrapper .SA__widget .SA__next {
+                top: unset !important;
+                bottom: -100px !important;
+            }
+            .SA__wrapper .SA__widget .SA__next {
+                right: -100px  !important;
+            }
+            .SA__wrapper .SA__widget .SA__prev {
+                right: 60px !important;
+                left: unset !important;
+            }
+            .customer-rev-imagecontnet .col-md-9 {
+                width: 75%;
+                padding: 10px 0px 80px 10px;
+            }
+            .customer-rev-imagecontnet {
+                margin-bottom: 60px;
+            }
+            .customer-rev-imagecontnet .row {
+                display: flex;
+                gap: 10px;
+            }
+            .customer-rev-imagecontnet .tb-revcarousel-nav {
+                color: #fff;
+            }
+            .customer-rev-imagecontnet .tb-revcarousel-nav a {
+                color: #fff;
+                text-decoration: none;
+                background-image: linear-gradient(to bottom right, #3556AC, #C22CBE) !important;
+                min-height: 50px !important;
+                display: flex;
+                align-items: center;
+                min-width: 160px !important;
+                justify-content: center;
+                border-radius: 5px !important;
+                font-weight: normal;
+                margin-top: 20px;
+            }
+            #SA_wrapper_35eD3vwNGRq2 .SA__widget_content, .SA__widget_content.SA__overall {
+                background: #fff !important;
+                margin: 0 !important;
+            }
+            .SA__wrapper .SA__widget .SA__widget_item .SA__widget_content {
+                padding: 20px !important;
+            }
+            #SA_wrapper_35eD3vwNGRq2 .SA__widget_content.SA__overall span.rating-heading, #SA_wrapper_35eD3vwNGRq2 .SA__widget_content.SA__overall a, #SA_wrapper_35eD3vwNGRq2 .SA__widget_content.SA__overall span.rating-heading span, #SA_wrapper_35eD3vwNGRq2 h1, #sa-reviews-349 p, #sa-reviews-349 a, #sa-reviews-349 span, #sa-reviews-349 h2 {
+                color: #000 !important;
+            }
+            .innerdiv>ul>li:marker {
+                display: none
+            }
+
+            .avr-reviewpage- {
+                display: inline-block;
+                position: relative;
+                top: -2px
+            }
+
+            .lacrobatele {
+                border-left: 1px solid #fff
+            }
+
+            .tb-revcarousel-nav.bbtr {
+                text-align: center;
+                margin: 10px auto;
+                position: absolute;
+                width: 100%
+            }
+
+            .lacrobate {
+                text-align: center;
+                padding: 0
+            }
+
+            .lacrobate {
+                text-align: center;
+                padding: 0
+            }
+
+            .sealrlr .shopperlink.new-sa-seals {
+                position: relative !important
+            }
+
+            .sealrlr {
+                display: flex;
+                gap: 15px;
+                align-items: center;
+                justify-content: flex-start;
+                margin-bottom: 15px
+            }
+
+            .cl-rev {
+                position: relative
+            }  
+            @media(max-width:767px){
+                .SA__wrapper .SA__widget .SA__prev {right: 170px !important;}
+                .SA__wrapper .SA__widget .SA__next {
+                    right: 40px !important;
+                }
+                .box-heading.commmonhomeheading h2 {
+                    font-size: 26px !important;
+                    gap: 10px;
+                }
+                header.cols h2:before, header.cols h2:after, header.cols h2:before, header.cols h2:after {
+                    top: 36% !important;
+                }
+            }            
+        </style>
+        {{ extras }}
         {%- if order.note != blank -%}
             <p><strong>{{ 'customer.order.note' | t }}:</strong> {{ order.note }}</p>
         {%- endif -%}
@@ -162,5 +489,8 @@
                 {%- endfor -%}
             </div>
         {%- endif -%}
+        <div class="logout_btn"> 
+            <p class="m0 link-btn"><a href="/account/logout" class="overlay-primary inline strong"><span>LOGOUT</span></a></p>
+        </div>
     </article>
 </div>

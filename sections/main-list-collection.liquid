@@ -37,10 +37,14 @@
 -%}
 {%- paginate collections by section.settings.pagination_qty -%}
   <header class="cols">
-    <{{ section.settings.title_size }}>{{ 'collection.all_collections' | t }}</{{ section.settings.title_size }}>
+    {% comment %} <{{ section.settings.title_size }}>{{ 'collection.all_collections' | t }}</{{ section.settings.title_size }}> {% endcomment %}
+    <{{ section.settings.title_size }}>Shop By Category</{{ section.settings.title_size }}>
   </header>
   <ul class="l4cl {% if settings.enable_quick_buy %}with-quick-buy{% endif %} mobile-wide category {{ image_ratio }} {{ width_class }}">
     {%- for collection in collections -%}
+      {% unless collection.all_products_count > 0 and collection.featured_image %}
+        {% continue %}
+      {% endunless %}
       {%- liquid
         capture current
           cycle 1, 2, 3, 4, 5, 6
@@ -68,7 +72,7 @@
                 "
                 width="{{ image_width }}"
                 height="{{ image_height }}"
-                alt="{% if collection.featured_image.alt == blank or collection.featured_image.alt == collection.title %}Collection image for: {% endif %}{{ collection.featured_image.alt | default: collection.title | escape }}"
+                alt="{{ collection.featured_image.alt | default: collection.title | escape }}"
                 {% if section.settings.fill_images %}class="filled"{% endif %}
                 loading="{% if section.index > 2 or forloop.first == false %}lazy{% else %}eager{% endif %}"
               >

@@ -812,6 +812,7 @@
               {%- if settings.social_tiktok -%}tiktok|{{settings.social_tiktok}}|{{ settings.social_tiktok_name }}->{%- endif -%}
               {%- if settings.social_tumblr -%}tumblr|{{settings.social_tumblr}}|{{ settings.social_tumblr_name }}->{%- endif -%}
               {%- if settings.social_snapchat -%}snapchat|{{settings.social_snapchat}}|{{ settings.social_snapchat_name }}{%- endif -%}
+              {%- if settings.social_linkedin_name -%}snapchat|{{settings.social_snapchat}}|{{ settings.social_linkedin_name }}{%- endif -%}
             {%- endcapture -%}
             {%- assign socials = socials | split: '->' -%}
             {%- if socials -%}
@@ -919,6 +920,12 @@
               {%- endif -%}
             {%- endif -%}
           {%- endif -%}
+          {% if section.settings.enable_mobile_number and section.settings.mobile_number != blank %}
+            <div class="header-mobile-number">
+              {% comment %} <a href="tel:{{ section.settings.mobile_number | replace: ' ', '' }}">{{ section.settings.mobile_number }}</a> {% endcomment %}
+              <a>{{ section.settings.mobile_number }}</a>
+            </div>
+          {% endif %}
           {%- if shop.customer_accounts_enabled and section.settings.disable_online_store == false -%}
             <li class="{% unless section.settings.disable_account_dropdown %}sub{% endunless %} {% if customer %}no-sub{% else %}user-login menu-hide{% endif %}{% unless show_account %} desktop-hide tablet-hide{% endunless %}">
               {%- if customer -%}
@@ -2158,6 +2165,18 @@
       "label": "t:static_sections.header.settings.socials.enable_socials.label",
       "info": "t:static_sections.header.settings.socials.enable_socials.info",
       "default": true
+    },
+    {
+      "type": "text",
+      "id": "mobile_number",
+      "label": "Mobile number",
+      "default": "1-800-448-9719"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_mobile_number",
+      "label": "Show contact number",
+      "default": false
     },
     {
       "type": "header",

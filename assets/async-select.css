@@ -46,7 +46,7 @@
 .bv_mainselect .bv_ul_inner .img, .bv_mainselect .bv_ul_inner .li a { align-items: center; }
 
 
-[data-whatintent="mouse"] .bv_mainselect .bv_ul_inner .li a:hover:before, .bv_mainselect .bv_ul_inner .li.active a:before { background: var(--custom_input_fg); opacity: .05; }	
+[data-whatintent="mouse"] .bv_mainselect .bv_ul_inner .li a:hover:before, .bv_mainselect .bv_ul_inner .li.active a:before { background: var(--custom_input_fg); opacity: 1; }	
 [data-whatintent="mouse"] #root .f8sr .bv_mainselect .bv_ul_inner a:hover { background: none; color: var(--secondary_bg); }
 
 

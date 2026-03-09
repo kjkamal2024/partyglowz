@@ -10,13 +10,49 @@
             <div class="w50">
                 <h2 class="size-18">{{ 'customer.addresses.default_address_label' | t }}</h2>
                 <div class="m6bx">
-                    <p>
+                    {% comment %} <p>
                         {{ customer.default_address.first_name }} {{ customer.default_address.last_name }}<br>
                         {% if customer.default_address.company != empty %}{{ customer.default_address.company }}<br>{% endif %}
                         {{ customer.default_address.street }}<br>
                         {{ customer.default_address.zip }} {{ customer.default_address.city }}{% if customer.default_address.province %}, {{ customer.default_address.province }}{% endif %}<br>
                         {{ customer.default_address.country }}<br>
                         {%- if customer.default_address.phone != blank -%}<a href="tel:+{{ customer.default_address.phone }}"><i aria-hidden="true" class="icon-phone"></i> {{ customer.default_address.phone }}</a>{%- endif -%}
+                    </p> {% endcomment %}
+                    <p>
+                    {% assign first_name = customer.default_address.first_name %}
+                    {% assign last_name = customer.default_address.last_name %}
+                    {% assign company = customer.default_address.company %}
+                    {% assign street = customer.default_address.street %}
+                    {% assign zip = customer.default_address.zip %}
+                    {% assign city = customer.default_address.city %}
+                    {% assign province = customer.default_address.province %}
+                    {% assign country = customer.default_address.country %}
+                    {% assign phone = customer.default_address.phone %}
+
+                    {% if first_name or last_name %}
+                        {{ first_name }} {{ last_name }}<br>
+                    {% endif %}
+
+                    {% if company %}
+                        {{ company }}<br>
+                    {% endif %}
+
+                    {% if street %}
+                        {{ street }}<br>
+                    {% endif %}
+
+                    {% if zip or city %}
+                        {{ zip }} {{ city }}
+                        {% if province %}, {{ province }}{% endif %}<br>
+                    {% endif %}
+
+                    {% if country %}
+                        {{ country }}<br>
+                    {% endif %}
+
+                    {% if phone %}
+                        <a href="tel:+{{ phone }}"><i aria-hidden="true" class="icon-phone"></i> {{ phone }}</a>
+                    {% endif %}
                     </p>
                     <ul class="l4in">
                         <li><a href="./" data-toggle="address-{{ customer.default_address.id }}-form"{% if settings.button_style == 'inv' %} class="inv"{% endif %}>{{ 'customer.addresses.edit' | t }}</a></li>

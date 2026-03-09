@@ -62,7 +62,7 @@
   <meta name="twitter:card" content="{{ settings.logo | image_url }}">
 {% endif %}
 {% if twitter_image_tag %}{{ twitter_image_tag }}{% endif %}
-<script type="application/ld+json">
+{% comment %} <script type="application/ld+json">
   [
     {%- if request.page_type == 'product' -%}
       {%- liquid
@@ -191,4 +191,4 @@
       ]
     }
   ]
-</script>
+</script> {% endcomment %}

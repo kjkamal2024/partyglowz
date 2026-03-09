@@ -174,11 +174,11 @@
 	html:not(.m2a) #nav li.sub-static.inv > ul, html:not(.m2a) #nav-bar li.sub-static.inv > ul { right: var(--rpn); left: auto; }
 	html:not(.m2a) #nav li.sub-static.inv > ul ul, html:not(.m2a) #nav-bar li.sub-static.inv > ul ul { left: var(--lar1); right: var(--l1ra); border-radius: var(--b2r); }
 	html:not(.m2a) #nav li.sub-static.inv > ul ul:before, html:not(.m2a) #nav-bar li.sub-static.inv > ul ul:before { left: 0; right: 4px; }
-	html:not(.m2a) #nav .sub-static > ul, html:not(.m2a) #nav-bar .sub-static > ul, html:not(.m2a) #root .shopify-section-header .sub-static > ul ul { width: 264px; border-radius: 0 0 var(--b2r) var(--b2r); box-shadow: none; background: none; color: var(--custom_drop_nav_fg); }
+	html:not(.m2a) #nav .sub-static > ul, html:not(.m2a) #nav-bar .sub-static > ul, html:not(.m2a) #root .shopify-section-header .sub-static > ul ul { width: 310px; border-radius: 0 0 var(--b2r) var(--b2r); box-shadow: none; background: none; color: var(--custom_drop_nav_fg); }
 	html:not(.m2a) #nav-bar .sub-static > ul:before, html:not(.m2a) #root .shopify-section-header .sub-static > ul ul:before { content: ""; display: block; position: absolute; left: 4px; right: 0; top: 0; bottom: 0; z-index: -1; border-radius: var(--b2r); }
 	html:not(.m2a) #nav .sub-static > ul:before, html:not(.m2a) #nav-bar .sub-static > ul:before, html:not(.m2a) #root .shopify-section-header .sub-static > ul ul:before { top: 4px; box-shadow: 0 2px 2px rgba(0,0,0,.06); border-radius: var(--b2r); background: var(--custom_drop_nav_head_bg); }
 	html:not(.m2a) #nav .sub-static:hover > ul, html:not(.m2a) #nav-bar .sub-static:hover > ul, html:not(.m2a) #nav .sub-static.toggle > ul, html:not(.m2a) #nav-bar .sub-static.toggle > ul { display: block; }
-	html:not(.m2a) #root .shopify-section-header .sub-static ul { list-style: none; margin: 0; padding: 22px 0 22px; line-height: var(--main_lh_l); }
+	html:not(.m2a) #root .shopify-section-header .sub-static ul { list-style: none; margin: 0; padding: 15px 0 15px; line-height: var(--main_lh_l); }
 	html:not(.m2a) #root .shopify-section-header .sub-static ul li { position: relative; z-index: 2; width: 100%; margin-bottom: 0; padding: 0; border-width: 0; }
 	html:not(.m2a) #root .sub-static ul li.strong a { min-height: 39px; font-weight: var(--main_fw_strong); }
 	html:not(.m2a) #root .sub-static ul li.strong:first-child { margin-top: -4px; }
@@ -191,7 +191,7 @@
 	html:not(.m2a) #root .sub-static ul li.sub.no-sub a { padding-left: 32px; padding-right: 32px; }
 	html:not(.m2a) #root .sub-static ul li.sub.no-sub a:before, html:not(.m2a) #root .sub-static ul li.sub.no-sub a.toggle { display: none; }
 	html:not(.m2a) #root .sub-static ul a {
-		display: block; min-height: 0; padding: 4px 32px; color: var(--custom_drop_nav_fg); font-weight: var(--main_fw); text-decoration: none;
+		display: block; min-height: 0; padding: 4px 20px; color: var(--custom_drop_nav_fg); font-weight: var(--main_fw); text-decoration: none;
 		overflow-wrap: break-word; -ms-word-break: break-word; word-break: break-word; -webkit-hyphens: auto; /*-webkit-hyphenate-limit-before: 3; -webkit-hyphenate-limit-after: 3; -webkit-hyphenate-limit-chars: 6 3 3; -webkit-hyphenate-limit-lines: 2; -webkit-hyphenate-limit-last: always; -webkit-hyphenate-limit-zone: 8%; -moz-hyphens: auto; -moz-hyphenate-limit-chars: 6 3 3; -moz-hyphenate-limit-lines: 2; -moz-hyphenate-limit-last: always; -moz-hyphenate-limit-zone: 8%;*/ -ms-hyphens: auto; /*-ms-hyphenate-limit-chars: 6 3 3; -ms-hyphenate-limit-lines: 2; -ms-hyphenate-limit-last: always; -ms-hyphenate-limit-zone: 8%;*/ hyphens: auto; /*hyphenate-limit-chars: 6 3 3; hyphenate-limit-lines: 2; hyphenate-limit-last: always; hyphenate-limit-zone: 8%;*/
 	}
 	html:not(.m2a) #root .sub-static ul a, .m2a #root .sub-static > ul > li > a { display: flex; flex-wrap: nowrap; align-items: center; }

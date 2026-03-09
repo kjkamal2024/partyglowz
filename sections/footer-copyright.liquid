@@ -1,0 +1,272 @@
+{%- if section.settings.copyright_align != '' -%}
+  {%- capture copyright_custom -%}Copyright &copy; {{'now' | date: '%Y'}} {{shop.name}}. All Rights Reserved.{%- endcapture -%}
+  {%- case section.settings.footer_social_hook -%}
+  {%- when 'cp_bottom' -%}
+  <div id="footer-copyright" class="text-{{section.settings.copyright_align}}{%- if section.settings.visible_on_mobile == false -%}{{" hidden-xs"}}{%- endif-%}" data-section-id="{{ section.id }}" data-section-type="footer-copyright"><div>{{section.settings.copyright_custom | default:copyright_custom}}</div>{%- include 'footer-cp-block-social-icon' -%}</div>
+  {%- when 'cp_left' -%}
+  <div id="footer-copyright" class="col-sm-6 text-left{%- if section.settings.visible_on_mobile == false -%}{{" hidden-xs"}}{%- endif-%}" data-section-id="{{ section.id }}" data-section-type="footer-copyright">{%- include 'footer-cp-block-social-icon' -%}</div>
+  <div id="footer-copyright" class="col-sm-6 text-right{%- if section.settings.visible_on_mobile == false -%}{{" hidden-xs"}}{%- endif-%}" data-section-id="{{ section.id }}" data-section-type="footer-copyright"><div>{{section.settings.copyright_custom | default:copyright_custom}}</div></div>
+  {%- when 'cp_right' -%}
+  <div id="footer-copyright" class="col-sm-6 text-left{%- if section.settings.visible_on_mobile == false -%}{{" hidden-xs"}}{%- endif-%}" data-section-id="{{ section.id }}" data-section-type="footer-copyright"><div>{{section.settings.copyright_custom | default:copyright_custom}}</div></div>
+  <div id="footer-copyright" class="col-sm-6 text-right{%- if section.settings.visible_on_mobile == false -%}{{" hidden-xs"}}{%- endif-%}" data-section-id="{{ section.id }}" data-section-type="footer-copyright">{%- include 'footer-cp-block-social-icon' -%}</div>
+  {%- else -%}
+  <div id="footer-copyright" class="col-sm-12 text-{{section.settings.copyright_align}}{%- if section.settings.visible_on_mobile == false -%}{{" hidden-xs"}}{%- endif-%}" data-section-id="{{ section.id }}" data-section-type="footer-copyright">
+    <div>
+    {{section.settings.copyright_custom | default:copyright_custom}}
+    </div>
+    <div class="trust-g-seal">
+
+			<div  class="tgfloat desktopviewtrust"><a href="https://app.trustguard.com/certificate/partyglowz.com" rel="nofollow"  target="_blank"><img alt="Trust Guard Security Scanned" class="tgfloat-inner" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=" data-li="st" d-src="https://seal.trustguard.com/sites/partyglowz.com/61292ef29a1089378c841c4a.svg" style="border: 0; width: 300px; " oncontextmenu="var d = new Date(); alert('Copying Prohibited by Law - This image and all included logos are copyrighted by Trust Guard '+d.getFullYear()+'.'); return false;" /></a></div>
+<style type="text/css">@media (max-width: 500px) { .mobileviewtrust .tgfloat img { width:175px; }}</style><div  class="tgbanner  mobileviewtrust"><a href="https://app.trustguard.com/certificate/partyglowz.com" rel="nofollow"  target="_blank"><img alt="Trust Guard Security Scanned" class="tgfloat-inner" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=" data-li="st" d-src="https://seal.trustguard.com/sites/partyglowz.com/612952519a1089378c841e46.svg"  width="300" height="40"  style="border: 0; width: 250px; " oncontextmenu="var d = new Date(); alert('Copying Prohibited by Law - This image and all included logos are copyrighted by Trust Guard '+d.getFullYear()+'.'); return false;" /></a></div>
+     
+    </div> 
+    
+        <div class="trust-g-seal-side">
+          
+		<link rel="stylesheet" href="https://tgscript.s3.amazonaws.com/cert-style-v1.021.css">
+     <div  class="tgfloat tgLeft" style="position:fixed;top:250px;z-index:999999;text-align:left;left:0px;"><img alt="Trust Guard Security Scanned" id="tg_1-left" class="tgfloat-inner" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=" data-li="st" d-src="https://seal.trustguard.com/sites/partyglowz.com/612925889a1089378c84185c.svg"  width="42" height="175" style="border: 0; height: 175px " oncontextmenu="var d = new Date(); alert('Copying Prohibited by Law - This image and all included logos are copyrighted by Trust Guard '+d.getFullYear()+'.'); return false;" /></div> <div id="tgSlideContainer"></div>
+           <!--script src="https://tgscript.s3.amazonaws.com/tgscript-v1.033.js" integrity="sha384-xF71cOSaRrN9R9ZSaeDLudfz8644pM8UGHSjrk3nJUr/x8Z27qmhJrNfZQEiFrHC" crossorigin="anonymous"></script-->
+          <script type="no-load">
+            var tg_div = document.createElement("div");
+            tg_div.innerHTML = tg_script_side_left;
+            document.body.appendChild(tg_div);
+            tg_load_animations("611549ad9b62f628f42fa3eb", "side_left");          
+          </script>
+    </div>
+</div>
+  {%- endcase -%}
+{%- endif -%}
+<style>
+    .trust-g-seal {
+        position: absolute;
+        right: 145px;
+        bottom: 10px;
+        z-index: 999999
+    }
+
+    .innerdiv>ul>li:marker {
+        display: none
+    }
+
+    .mobileviewtrust {
+        display: none
+    }
+
+    @media(max-width:767px) {
+
+        .desktopviewtrust,
+        .trust-g-seal-side {
+            display: none
+        }
+
+        .mobileviewtrust {
+            display: block
+        }
+
+        .trust-g-seal {
+            position: relative;
+            display: block;
+            text-align: center;
+            margin: 30px auto 0 auto;
+            left: auto;
+            right: auto;
+            width: 150px
+        }
+    }
+
+    @media(max-width:1199px) and (min-width:768px) {
+        #footer-copyright {
+            text-align: left
+        }
+    }
+
+    .text-center {
+        text-align: center !important
+    }
+
+    @media(max-width:767px) {
+        .tgbanner.mobileviewtrust img {
+            width: 90px !important
+        }
+
+        #footer-copyright {
+            padding-bottom: 17px !important
+        }
+    }
+    img {
+        height: auto;
+        max-width: 100%;
+        border: 0
+    }
+
+    .text-center {
+        text-align: center
+    }
+
+    .col-sm-12 {
+        position: relative;
+        min-height: 1px;
+        padding-right: 15px;
+        padding-left: 15px
+    }
+
+    @media (min-width:768px) {
+        .col-sm-12 {
+            width: 100%
+        }
+    }
+
+
+    .today-deals-computer6-products .is-countdown::first-child {
+        border-top: none
+    }
+
+    .trust-g-seal {
+        position: absolute;
+        right: 145px;
+        bottom: 10px;
+        z-index: 999999
+    }
+
+    .innerdiv>ul>li:marker {
+        display: none
+    }
+
+    .mobileviewtrust {
+        display: none
+    }
+
+    @media (max-width:767px) {
+
+        .desktopviewtrust,
+        .trust-g-seal-side {
+            display: none
+        }
+
+        .mobileviewtrust {
+            display: block
+        }
+
+        .trust-g-seal {
+            position: relative;
+            display: block;
+            text-align: center;
+            margin: 30px auto 0 auto;
+            left: auto;
+            right: auto;
+            width: 150px
+        }
+    }
+
+    @media (max-width:1199px) and (min-width:768px) {
+        #footer-copyright {
+            text-align: left
+        }
+    }
+
+    .text-center {
+        text-align: center !important
+    }
+
+    @media (max-width:767px) {
+        .tgbanner.mobileviewtrust img {
+            width: 90px !important
+        }
+
+        #footer-copyright {
+            padding-bottom: 17px !important
+        }
+    }
+    #footer-copyright {
+        padding-top: 28px;
+        padding-bottom: 22px;
+        padding-left: 35px;
+        position: static;
+        background: #000;
+    }
+</style>
+{% schema %}
+  {
+    "name": "Footer Copyright",
+	"class": "index-section section-wrapper copyright row",
+    "settings": [
+		{
+		  "type": "header",
+          "content": "General"
+		},
+        {
+        "type": "select",
+        "id": "copyright_align",
+        "label": "Alignment",
+        "options": [
+            {
+              "value": "center",
+              "label": "Center"
+            },
+            {
+              "value": "left",
+              "label": "Left"
+            },
+            {
+              "value": "right",
+              "label": "Right"
+            },
+            {
+              "value": "",
+              "label": "Disabled"
+            }
+          ]
+        },
+        {
+          "type": "textarea",
+          "id": "copyright_custom",
+          "label": "Content",
+		  "default": "Copyright © 2017, Your Store. All Rights Reserved."
+        },
+		{
+		  "type": "header",
+          "content": "Social Icons"
+		},
+        {
+          "type": "select",
+          "id": "footer_social_hook",
+          "label": "Position",
+          "options": [
+            {			
+              "value": "center",
+              "label": "Hidden"
+            },
+            {
+              "value": "cp_bottom",
+              "label": "Bottom"
+            },
+            {
+              "value": "cp_left",
+              "label": "Left"
+            },
+            {
+              "value": "cp_right",
+              "label": "Right"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "id": "footer_social_heading",
+          "label": "Heading",
+		  "default": "Follow Us"
+        },
+        {
+          "type": "text",
+          "id": "footer_social_size",
+          "label": "Icon Size (in pixels)",
+		  "default": "26"
+        }
+	],
+    "presets": [
+        {
+            "name": "Footer Copyright"
+        }
+    ]   
+  }
+{% endschema %}

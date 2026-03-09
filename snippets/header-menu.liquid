@@ -60,7 +60,7 @@
           </span>
         {%- endif -%}
         {%- if link_title_downcase == sale_highlight_item and sale_highlight -%}
-          <span class="s1bx overlay-sale">{{ link.title }}</span>
+          {{ link.title }}
         {%- else -%}
           {{ link.title }}
         {%- endif -%}
@@ -161,7 +161,7 @@
           </span>
         {%- endif -%}
         {%- if link_title_downcase == sale_highlight_item and sale_highlight -%}
-          <span class="s1bx overlay-sale">{{ link.title }}</span>
+          {{ link.title }}
         {%- else -%}
           {{ link.title }}
         {%- endif -%}

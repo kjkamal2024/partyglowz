@@ -22,8 +22,8 @@
 .noUi-connect, .noUi-origin { will-change: transform; position: absolute; z-index: 1; top: 0; right: 0; height: 100%; width: 100%; transform-style: preserve-3d; transform-origin: 0 0; transform-style: flat; }
 .noUi-txt-dir-rtl.noUi-horizontal .noUi-origin { left: 0; right: auto; }
 .noUi-target, .noUi-connect { position: relative; }
-	.noUi-target:before, .noUi-connect:before { content: ""; display: block; position: absolute; left: calc(0px - var(--d)); right: calc(0px - var(--d)); top: 50%; height: 8px; margin: -4px 0 0; border-radius: 4px; background: var(--range_bg_blank); opacity: var(--range_bg_blank_op); }
-	.noUi-connect:before { left: calc(2px - var(--d)); right: calc(2px - var(--d)); background: var(--range_bg); opacity: 1; }
+	.noUi-target:before, .noUi-connect:before { content: ""; display: block; position: absolute; left: calc(0px - var(--d)); right: calc(0px - var(--d)); top: 50%; height: 8px; margin: -4px 0 0; border-radius: 4px; background: #bf2ebe; opacity: var(--range_bg_blank_op); }
+	.noUi-connect:before { left: calc(2px - var(--d)); right: calc(2px - var(--d)); background: #FFF; opacity: 1; }
 	.noUi-connect[style*="width: 0%"]:before, .noUi-connect[style*="width:0%"]:before { display: none; }
 .noUi-vertical .noUi-origin { top: -100%; width: 0; }
 .noUi-horizontal .noUi-origin { height: 0; }

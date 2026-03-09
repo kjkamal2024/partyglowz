@@ -1,0 +1,28 @@
+<style>
+    html:not(.xh) .home_banner .swiper-wrapper .swiper-slide:nth-child(n+2) img,
+    html:not(.mainopt):not(.xh) .shop_by_category ul.category li img,
+    html:not(.xh) body.template-collection #mfilter-content-container ul#collection li.product-card figure a picture:nth-child(2) img{
+        opacity:0;
+    }
+    html:not(.mainopt):not(.xh) .mfilter-content .column .fields .filter-image label i {
+        background-image: unset !important;
+    }
+    html:not(.mainopt):not(.xh) .shopify-section-announcement-bar{
+        display:block !important;
+    }
+    html:not(.mainopt):not(.xh) .shopify-section-group-header-group.shopify-section-announcement-bar-container,
+    html:not(.mainopt):not(.xh) .cideoinpr{
+        display:none !important;   
+    }
+    @media(max-width:767px){
+        html:not(.xh) .shop_by_category ul.category li:nth-child(n+5) img,
+        html:not(.xh) body.template-collection #mfilter-content-container ul#collection li.product-card:nth-child(n+3) img{
+            opacity:0;
+        }
+    }
+    @media(min-width:1200px){
+        html:not(.xh) .shop_by_category ul.category li:nth-child(n+7) img{
+            opacity:0;
+        }
+    }
+</style>

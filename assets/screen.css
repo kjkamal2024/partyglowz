@@ -1520,7 +1520,7 @@ padding-bottom: calc(50% - var(--prc) - var(--pdc) + var(--main_mr));
 }
 .m6pn.inv { left: var(--l0ra); right: var(--lar0); transform: translateX(-20px); }
 
-.m6pr { position: relative; z-index: 3; margin-bottom: 25px; margin-left: calc(0px - var(--cols)); --cols: 75px; --cont_w: 40%; }
+.m6pr { position: relative; z-index: 3; margin-bottom: 25px; margin-left: calc(0px - var(--cols)); --cols: 50px; --cont_w: 60%; }
 .m6pr > * { position: sticky; top: calc(var(--sticky_offset) + var(--rpp)); width: var(--cont_w); border-left: var(--cols) solid rgba(0,0,0,0); }
 .m6pr > footer, .m6pr .l4pr-container { position: sticky; width: calc(100% - var(--cont_w)); margin-left: 0; margin-right: 0; margin-top: 24px; }
 .m6pr > footer { position: relative; top: 0; }
@@ -3147,18 +3147,23 @@ input, select, textarea {
 }
 input, select, textarea, button, input[type="button"], input[type="reset"], input[type="submit"] { box-sizing: border-box; text-transform: none; outline-offset: -2px; }
 /*input {}*/
-input::-webkit-search-decoration, input::-webkit-search-cancel-button, input::-webkit-outer-spin-button, input::-webkit-inner-spin-button, input::-webkit-clear-button, input::-webkit-calendar-picker-indicator { display: none; -webkit-appearance: none; visibility: hidden !important; height: auto; margin: 0; }
+input:not(#input-date)::-webkit-search-decoration, 
+input:not(#input-date)::-webkit-search-cancel-button, 
+input:not(#input-date)::-webkit-outer-spin-button, 
+input:not(#input-date)::-webkit-inner-spin-button, 
+input:not(#input-date)::-webkit-clear-button, 
+input:not(#input-date)::-webkit-calendar-picker-indicator { display: none; -webkit-appearance: none; visibility: hidden !important; height: auto; margin: 0; }
 input:-webkit-autofill, input:-webkit-autofill:hover,  input:-webkit-autofill:focus, input:-webkit-autofill:active { -webkit-box-shadow: 0 0 0 30px var(--custom_input_bg) inset !important; }
 input::-o-outer-spin-button, input::-o-inner-spin-button { appearance: none; margin: 0; }
 input::-webkit-inner-spin-button, input::-webkit-outer-spin-button { height: auto; }
 input::-webkit-file-upload-button { -webkit-appearance: button; font: inherit; }
-input::-webkit-datetime-edit { display: none; }
+input:not(#input-date)::-webkit-datetime-edit { display: none; }
 [type="search"]::-webkit-search-decoration { -webkit-appearance: none; }
 input[type="checkbox"], input[type="radio"] { display: inline-block; width: auto; height: auto; padding: 0; border: 0; background: none; line-height: 1; }
 input[type="checkbox"] { -moz-appearance: checkbox; -webkit-appearance: checkbox; appearance: checkbox; }
 input[type="radio"] { -moz-appearance: radio; -webkit-appearance: radio; appearance: radio; }
 input[type="color"] { padding: 0; cursor: pointer; }
-input[type="date"] { display: -webkit-inline-flex; }
+input[type="date"]:not(#input-date) { display: -webkit-inline-flex; }
 input[type="number"] { appearance: textfield; -moz-appearance: textfield; }
 input[type="number"]::-webkit-outer-spin-button,  input[type="number"]::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
 input[type="number"]::-o-outer-spin-button, input[type="number"]::-o-inner-spin-button { -o-appearance: none; margin: 0; }

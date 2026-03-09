@@ -19,7 +19,7 @@
       {% if text_position contains 'text-start' %} mobile-text-start{% elsif text_position contains 'text-end' %}mobile-text-end{% endif %}
     "
   >
-    <div class="align-{{ section.settings.text_alignment }}" style="width: 100%!important">
+    <div class="{{ section.settings.custom_class }} align-{{ section.settings.text_alignment }}" style="width: 100%!important">
       {%- for block in section.blocks -%}
         {%- case block.type -%}
           {%- when 'title' -%}
@@ -147,6 +147,11 @@
     "groups": ["header"]
   },
   "settings": [
+    {
+      "type": "text",
+      "label": "Add Custom Class",
+      "id": "custom_class"
+    },
     {
       "type": "color_scheme",
       "id": "color_palette",

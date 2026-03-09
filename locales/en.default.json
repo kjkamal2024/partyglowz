@@ -1,3 +1,12 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin language editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "404": {
     "404": "404",
@@ -48,7 +57,7 @@
     "free_shipping_long_html": "Your order will be <span class='strong'>shipped for free</span>!",
     "discount_code": {
       "placeholder": "Add your code here",
-      "submit": "Activate",
+      "submit": "Apply",
       "title": "Discount code",
       "not_applicable": "Discount code cannot be applied to your cart",
       "already_applied": "Discount code is already applied to your cart"
@@ -78,7 +87,7 @@
       "zero": "No products"
     },
     "collections": "Collections",
-    "empty_collection_html": "There are no products in this collection. <a href='/collections'>Keep on shopping</a>.",
+    "empty_collection_html": "There are no products in this collection. <a href='/'>Keep on shopping</a>.",
     "filters": {
       "current_filters": "Your current filters",
       "filter": "Filter",
@@ -101,11 +110,11 @@
       "grid_view": "Grid view",
       "list_view": "List view",
       "manual": "Automatic",
-      "price-ascending": "Price, low to to",
-      "price-descending": "Price, to to low",
+      "price-ascending": "Price: low to to",
+      "price-descending": "Price: to to low",
       "sort_by": "",
-      "title-ascending": "Alphabetically, a-z",
-      "title-descending": "Alphabetically, z-a"
+      "title-ascending": "Alphabetically: a-z",
+      "title-descending": "Alphabetically: z-a"
     },
     "view_all_collections": "View all collections",
     "seen_number_of_products_html": "You have seen <span class='strong'>{{ number1 }}</span> out of <span class='strong'>{{ number2 }}</span> products",
@@ -118,7 +127,7 @@
   },
   "customer": {
     "account": {
-      "address": "Adress",
+      "address": "Address",
       "back_to_account": "Back to account",
       "customer_service": "Customer service",
       "default_address": "Default address",
@@ -131,7 +140,7 @@
       "no_orders_content": "You have no orders yet.",
       "no_orders_title": "No orders",
       "orders_title": "My orders",
-      "subtitle_html": "This is your dashboard, here you will find all information<br> about your details and orders.",
+      "subtitle_html": "Welcome to your dashboard, find your account and order details here.",
       "title": "My account",
       "view_orders": "View orders",
       "welcome": "Welcome back, {{ first_name }}!"
@@ -317,8 +326,8 @@
       "show_more": "Show more"
     },
     "shipping_timer": {
-      "shipped_today": "Shipped today?",
-      "you_have_left_html": "Order within: {{ time }}"
+      "shipped_today": "In Stock- Ships",
+      "you_have_left_html": "Today If Ordered Before 3 PM PST  {{ time }} "
     },
     "countdown": {
       "days": "Days",
@@ -527,7 +536,7 @@
       "message": "Message",
       "name": "Name",
       "phone": "Phone number",
-      "posted_successfully": "Thank you for sending us a message!",
+      "posted_successfully": "Thank you for sending us a message, we will get back to you asap!",
       "required": "Required",
       "send": "Send",
       "subject": "Subject",
@@ -558,5 +567,10 @@
     "twitter": "X",
     "whatsapp": "WhatsApp",
     "youtube": "YouTube"
+  },
+  "shopify": {
+    "errors": {
+      "reset_password_html": "This email address is already associated with an account. If this account is yours, you can <a href=\"/account/login#recover\">reset your password</a>"
+    }
   }
 }

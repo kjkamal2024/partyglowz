@@ -1,3 +1,4 @@
+<div class="{{ section.settings.custom_class }}">
 {%- liquid
   assign limit = section.settings.number_of_items
   case limit
@@ -191,7 +192,7 @@
   {{ link | replace: 'class-x', 'm0 mobile-only' }}
 {%- endif -%}
 {%- if aside %}</div>{%- endif -%}
-
+</div>
 <style>
   #shopify-section-{{ section.id }} { position: relative; z-index: {{ section.settings.fix_zindex }}!important; }
   @media only screen and (min-width: 47.5em) {
@@ -221,6 +222,11 @@
     "groups": ["header", "footer"]
   },
   "settings": [
+    {
+      "type": "text",
+      "label": "Add Custom Class",
+      "id": "custom_class"
+    },
     {
       "id": "products",
       "type": "product_list",

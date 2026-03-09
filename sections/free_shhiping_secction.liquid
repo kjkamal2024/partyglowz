@@ -1,0 +1,153 @@
+<div class="features-bar-section {{ section.settings.width }}">
+  <div class="features-bar-wrapper">
+    <div class="features-grid">
+      {% for block in section.blocks %}
+        <div class="feature-item">
+          {% if block.settings.icon != blank %}
+            <img class="feature-icon" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=" data-li="st" d-src="{{ block.settings.icon | img_url: '100x100' }}" alt="icon">
+          {% endif %}
+
+          <div class="feature-text">
+            {% if block.settings.title != blank %}
+              <h3>{{ block.settings.title }}</h3>
+            {% endif %}
+
+            {% if block.settings.subtitle != blank %}
+              <p>{{ block.settings.subtitle }}</p>
+            {% endif %}
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Features Bar",
+  "settings": [
+    {
+      "type": "select",
+      "id": "width",
+      "label": "t:sections.slideshow.settings.width.label",
+      "options": [
+        {
+          "value": "boxed",
+          "label": "t:sections.slideshow.settings.width.options__1.label"
+        },
+        {
+          "value": "wide",
+          "label": "t:sections.slideshow.settings.width.options__2.label"
+        }
+      ],
+      "default": "wide"
+    },
+  ],
+  "blocks": [
+    {
+      "type": "feature",
+      "name": "Feature Item",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "icon",
+          "label": "Upload Icon"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "Free Shipping & Return"
+        },
+        {
+          "type": "text",
+          "id": "subtitle",
+          "label": "Subtitle",
+          "default": "Free Shipping On All Order Over $59.99"
+        }
+      ]
+    }
+  ],
+  "max_blocks": 4,
+  "presets": [
+    {
+      "name": "Features Bar",
+      "category": "Banner"
+    }
+  ]
+}
+{% endschema %}
+
+<style>
+.features-bar-section {
+    width: 100%;
+    padding: 15px 0;
+    background-image: linear-gradient(to right, #3158AC, #CF29C0);
+    color: #fff;
+}
+.features-bar-section img.feature-icon {
+    filter: invert(1);
+}
+.features-bar-wrapper {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 15px;
+}
+
+.features-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+  align-items: center;
+}
+
+.feature-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-right: 20px;
+  border-right: 1px solid rgba(255, 255, 255, 0.4);
+}
+
+.feature-item:last-child {
+  border-right: none;
+}
+
+.feature-icon {
+  width: 38px;
+  height: 38px;
+  object-fit: contain;
+}
+
+.feature-text h3 {
+  font-size: 16px;
+  margin: 0;
+  font-weight: 700;
+}
+
+.feature-text p {
+  font-size: 13px;
+  margin: 0;
+}
+
+/* ---------- Responsive ---------- */
+@media(max-width: 991px) {
+  .features-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .feature-item {
+    border-right: none;
+    {% comment %} border-bottom: 1px solid rgba(255, 255, 255, 0.3); {% endcomment %}
+    padding-bottom: 15px;
+  }
+  .feature-item:last-child {
+    border-bottom: none;
+  }
+}
+
+@media(max-width: 600px) {
+  .features-bar-section {
+     display:none;
+  }
+}
+</style>

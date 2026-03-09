@@ -25,7 +25,7 @@
   endif
 
   if show_filters == false and show_menu == false
-    assign show_filters_and_menu = false
+    assign show_filters_and_menu = true
    endif
   case section.settings.products_per_row
     when 1
@@ -82,7 +82,7 @@
   {%- endif -%}
 {%- endcapture -%}
 
-<div class="collection-wrapper {% if show_filters_and_menu %}m6cl{% if section.settings.filter_sticky %} sticky{% endif %}{% endif %}{% if section.settings.filters_menu_alignment == 'right' %} m6cl-inv{% endif %}">
+<div id="mfilter-content-container" class="collection-wrapper {% if show_filters_and_menu %}m6cl{% if section.settings.filter_sticky %} sticky{% endif %}{% endif %}{% if section.settings.filters_menu_alignment == 'right' %} m6cl-inv{% endif %}">
   {%- if show_filters_and_menu -%}<div>{%- endif -%}
     {%- for block in section.blocks -%}
       {%- case block.type -%}
@@ -91,12 +91,15 @@
         {%- when 'spacer' -%}
           <div class="module-spacer" style="margin-bottom:{{ block.settings.height }}px;" {{ block.shopify_attributes }}></div>
         {%- when 'title'-%}
-          <header {% if block.settings.text_alignment == 'center' %}class="text-center"{% endif %} {{ block.shopify_attributes }}>
+          {% comment %} <header {% if block.settings.text_alignment == 'center' %}class="text-center"{% endif %} {{ block.shopify_attributes }}>
             {% if block.settings.title != blank %}
               <{{ block.settings.title_size }}>{{ block.settings.title }}</{{ block.settings.title_size }}>
             {% else %}
               <{{ block.settings.title_size }}>{{ collection.title }}</{{ block.settings.title_size }}>
             {% endif %}
+          </header> {% endcomment %}
+          <header>
+              <h1>{{ collection.title }}</h1>
           </header>
           {%- if sorting_block == nil and show_filters_and_menu -%}
             {%- render 'filters-sorting',
@@ -124,12 +127,14 @@
                 >
               </figure>
             {%- endif -%}
-            {%- if collection.description != empty or block.settings.text != blank -%}
+            {%- if collection.description != empty or block.settings.text != blank or collection.metafields.categotyfootertext.categotyfootertext -%}
               <div class="w50">
                 {%- if block.settings.enable_read_more -%}
                   <div class="m6lm">
                     {% if block.settings.text != blank %}
                       {{ block.settings.text }}
+                    {% elsif collection.metafields.categotyfootertext.categotyfootertext %}  
+                      {{ collection.metafields.categotyfootertext.categotyfootertext }}
                     {% else %}  
                       {{ collection.description }}
                     {% endif %}
@@ -138,6 +143,8 @@
                 {%- else -%}
                   {% if block.settings.text != blank %}
                     {{ block.settings.text }}
+                  {% elsif collection.metafields.categotyfootertext.categotyfootertext %}  
+                    {{ collection.metafields.categotyfootertext.categotyfootertext }}
                   {% else %}  
                     {{ collection.description }}
                   {% endif %}
@@ -162,7 +169,8 @@
                 {% render 'pagination',
                   paginate: paginate,
                   pagination_type: section.settings.pagination_type,
-                  prev_button: true
+                  prev_button: true,
+                  sectionid: section.id
                 %}
               {%- endif -%}
               <ul id="collection" class="l4cl mobile-scroll {% if settings.enable_quick_buy %}with-quick-buy{% endif %}{% if collection_view == 'list' %} list{% endif %}{% unless show_filters_and_menu %} mobile-wide{% endunless %}{% if section.settings.products_per_row_mobile == '1' %} w100-mobile{% endif %}" {{ block.shopify_attributes }}>
@@ -213,10 +221,21 @@
                   -%}
                 {%- endfor -%}
               </ul>
+              {% comment %} <script>
+                    if (window.location.href.includes("?page=")) {
+                      var productCount = document.querySelectorAll("#collection > li").length;
+                      var hxSpan = document.querySelector(".hx");
+                      if (hxSpan) {
+                        hxSpan.innerText = productCount + " products";
+                      }
+                    }
+                </script> {% endcomment %}
+
               {% render 'pagination',
                 paginate: paginate,
                 pagination_type: section.settings.pagination_type,
-                show_amount: section.settings.show_amount_of_products_in_collection
+                show_amount: section.settings.show_amount_of_products_in_collection,
+                sectionid: section.id
               %}
             {%- endpaginate -%}
           {%- else -%}
@@ -247,6 +266,7 @@
   {% if show_filters_and_menu %}
     {% for filter in collection.filters limit: 1 %}{% endfor %} {% comment %} This is just to get rid of the "this theme does not support filters" message in the shopify admin {% endcomment %}
     <aside>
+      {% render 'sidebar-collection' %}
       {%- render 'filters-sorting',
         display: 'filters',
         show_filters: show_filters,
@@ -258,7 +278,7 @@
     </aside>
   {% endif %}
 </div>
-
+{% comment %} {% render 'filter-js' %} {% endcomment %}
 {% schema %}
 {
   "name": "t:main.collection.name",

@@ -3,7 +3,7 @@
     assign datepicker_path_url = 'datepicker-lang-' | append: language_code_downcased | append: '.js'
     assign datepicker_path = datepicker_path_url | asset_url
 -%}
-<script>
+<script type="load">
     window.routes = {
         predictive_search_url: '{{ routes.predictive_search_url }}',
         cart_url: '{{ routes.cart_url }}',

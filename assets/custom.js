@@ -1551,7 +1551,7 @@ window.addEventListener("listCollectionSlider", function(event) {
                     delay: 0,
                 };
                 loopMe = true;
-                autoPlaySpeed = el.children.length * 1000;
+                autoPlaySpeed = el.children.length * 500;
             }
 
             if (el.classList.contains('static-height') && !el.classList.contains('align-stretch')) {
@@ -2255,7 +2255,11 @@ window.addEventListener("showAlert", function(event) {
 			messageColor = 'lime';
 			if (!messageHeader) { messageHeader = ''; }
 	}
-	var message = '<li class="overlay-'+ messageColor +' '+ messageOrigin +'"><i aria-hidden="true" class="icon-'+ messageType +'"></i><p class="strong">'+ messageHeader +'</p><p>'+ messageText +'</p><a href="./" class="close">Close</a></li>';
+  if (messageText.includes("This email address is already associated")) {
+    var message = '<li class="overlay-'+ messageColor +' '+ messageOrigin +'"><i aria-hidden="true" class="icon-'+ messageType +'"></i><p class="strong">'+ messageHeader +'</p><p>'+ 'This email address is already associated with an account. If this account is yours, you can <a href="/account/login#recover">reset your password</a>' +'</p><a href="./" class="close">Close</a></li>';
+  } else {
+    var message = '<li class="overlay-'+ messageColor +' '+ messageOrigin +'"><i aria-hidden="true" class="icon-'+ messageType +'"></i><p class="strong">'+ messageHeader +'</p><p>'+ messageText +'</p><a href="./" class="close">Close</a></li>';
+  }
 	var list_alerts = document.querySelector('.l4al:not(.inline):not(.l4al-trustbadge)');
 
 	if (list_alerts === null) {

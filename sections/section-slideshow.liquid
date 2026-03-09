@@ -33,6 +33,7 @@
 %}
 <div
   class="
+    {{ section.settings.custom_class }}
     m6fr
     mobile-text-center
     slider-fraction
@@ -140,13 +141,13 @@
               {{
                 block.settings.image
                 | image_url: width: 700, height: height, crop: 'center'
-                | image_tag: srcset: srcset, sizes: sizes, loading: 'lazy', alt: alt
+                | image_tag: srcset: srcset, sizes: sizes, loading: 'lazy', alt: alt | replace: ' src="' , ' src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=" data-li="st" d-src="' | replace: ' srcset="' , ' dt="' 
               }}
             {%- else %}
               {{
                 block.settings.image
                 | image_url: width: 700, height: height, crop: 'center'
-                | image_tag: srcset: srcset, sizes: sizes, preload: true, alt: alt
+                | image_tag: srcset: srcset, sizes: sizes, alt: alt 
               }}
             {%- endif -%}
           </picture>
@@ -269,6 +270,11 @@
     "groups": ["header", "footer"]
   },
   "settings": [
+    {
+      "type": "text",
+      "label": "Add Custom Class",
+      "id": "custom_class"
+    },
     {
       "type": "select",
       "id": "height",

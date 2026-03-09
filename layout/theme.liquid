@@ -7,11 +7,17 @@
   class="no-js {% if settings.enable_accessibility_default %}t1ac{% endif %}{% if request.design_mode %} theme-editor{% endif %}{% unless settings.enable_hyphens %} no-hyph{% endunless %}"
 >
   <head>
+    {% render 'head-content' %}
     <meta charset="utf-8">
     <meta http-equiv="x-ua-compatible" content="ie=edge">
+    <meta name="robots" content="index, follow">
+    <meta name="googlebot" content="index, follow">
+    <meta name="geo.region" content="US">
+    <meta name="geo.position" content="39.78373;-100.445882">
+    <meta name="ICBM" content="39.78373, -100.445882">    
     <title>
       {{ page_title }}
-      {% unless page_title contains shop.name %} &ndash; {{ shop.name }}{% endunless %}
+      {% comment %} {% unless page_title contains shop.name %} &ndash; {{ shop.name }}{% endunless %} {% endcomment %}
     </title>
     {%- if page_description -%}<meta name="description" content="{{ page_description | escape }}">{%- endif -%}
     <meta name="theme-color" content="{{ settings.accent_color }}">
@@ -27,21 +33,32 @@
     {% unless settings.heading_font.system? and settings.body_font.system? -%}
       <link rel="preconnect" href="https://fonts.shopifycdn.com" crossorigin>
     {%- endunless -%}
-    <link rel="preload" as="style" href="{{ 'screen.css' | asset_url }}">
+    <!-- Google Tag Manager -->
+    <script type="load">(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+    new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+    j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+    'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+    })(window,document,'script','dataLayer','GTM-WF7FZZF');</script>
+    <!-- End Google Tag Manager -->    
+    {% render 'custom_css' %}
+    {% comment %} <link rel="preload" as="style" href="{{ 'screen.css' | asset_url }}">
     <link rel="preload" as="style" href="{{ 'theme-xtra.css' | asset_url }}">
-    <link rel="preload" as="style" href="{{ 'screen-settings.css' | asset_url }}">
-    {% if rtl_languages contains localization.language.iso_code -%}
+    <link rel="preload" as="style" href="{{ 'screen-settings.css' | asset_url }}"> {% endcomment %}
+    {% comment %} {% if rtl_languages contains localization.language.iso_code -%}
       <link rel="preload" as="style" href="{{ 'rtl.css' | asset_url }}">
-    {%- endif %}
-    {% unless settings.heading_font.system? -%}
+    {%- endif %} {% endcomment %}
+    {% comment %} {% unless settings.heading_font.system? -%}
       <link rel="preload" as="font" href="{{ settings.heading_font | font_url }}" type="font/woff2" crossorigin>
     {%- endunless %}
     {% unless settings.body_font.system? -%}
       <link rel="preload" as="font" href="{{ settings.body_font | font_url }}" type="font/woff2" crossorigin>
-    {%- endunless %}
+    {%- endunless %} {% endcomment %}
     {%- if settings.custom_primary_font_snippet -%}{{ settings.custom_primary_font_snippet }}{%- endif -%}
     {%- if settings.custom_secondary_font_snippet -%}{{ settings.custom_secondary_font_snippet }}{%- endif -%}
-    <link rel="preload" as="font" href="{{ 'xtra.woff2' | asset_url }}" crossorigin>
+    {% capture get_code %}  
+      <link as="font" href="{{ 'xtra.woff2' | asset_url }}" crossorigin>
+    {%endcapture%}
+    <script>if (!window.mainopt) {document.write({{ get_code | json }});}document.close();</script>
     {{ 'screen.css' | asset_url | stylesheet_tag: media: 'screen' }}
     {{ 'theme-xtra.css' | asset_url | stylesheet_tag: media: 'screen' }}
     {{ 'screen-settings.css' | asset_url | stylesheet_tag: media: 'screen' }}
@@ -74,7 +91,16 @@
       document.documentElement.classList.add('js');
     </script>
     {% render 'social-meta-tags' %}
-    {{ content_for_header }}
+    {% render 'productschema' %}
+    {%- if request.design_mode or template contains 'cart' or template contains 'checkout' -%}
+      {{ content_for_header }}
+    {%- else -%}
+      {% capture content_for_header2 %}{{ content_for_header }}{% endcapture %}
+      {{ content_for_header2 | replace: ' async="async" ', ' type="load" ' | replace: ' defer="defer" ', ' type="load" ' | replace: " src=", " d-src=" | replace: "DOMContentLoaded", "xDOMContentLoaded" | replace: "window.addEventListener('load', asyncLoad, false);", "window.addEventListener('xDOMContentLoaded', asyncLoad, false);" | replace: "addEventListener('load', prefetchAssets);", "addEventListener('xDOMContentLoaded', prefetchAssets);" | replace: "type='text/javascript' async=''", "type='load' " | replace: 'type="module" d-', 'dxt="module" type="load" d-' | replace: 'async dxt="module" type="load"', 'dxt="module"' | replace: '<script type="module">', '<script dxt="module" type="load">' | replace: "type='text/javascript' defer='defer' d-src", "type='load' d-src" | replace: '<script type="load">var Shopify', '<script>var Shopify' | replace: '<script>', '<script type="load">' | replace: 'type="load" d-src="https://shop.app/checkouts/internal/preloads.js', 'type="lload" d-src="https://shop.app/checkouts/internal/preloads.js' | replace: '<script type="load">var', '<script>var' }}
+      <script>
+        var trekkie=[];trekkie.integrations=!0;window.BOOMR={},window.BOOMR.version=true;
+      </script>
+    {%- endif -%}
     {{ settings.custom_script_for_head }}
     {% style %}
       {% for scheme in settings.color_schemes -%}
@@ -173,8 +199,12 @@
       	{% endif %}
       {% endfor %}
     {% endstyle %}
+    {% comment %} <script async src="{{ "jquery2.1.4.min.js" | asset_url }}" ></script> {% endcomment %}
+     <script type="load" d-src="https://code.jquery.com/jquery-2.2.4.min.js" integrity="sha256-BbhdlvQf/xTY9gja0Dq3HiwQF8LaCRTXxZKRutelT44=" crossorigin="anonymous"></script>
+     {% render 'custom-css' %}
+     {% render 'app-block' %}
   </head>
-  <body class="template-{{ template.name | handle }}">
+  <body class="template-{{ template.name | handle }}">{% if product.metafields.customizespace.customizekey != 1 %}{%- render 'product-question' -%}{%- endif -%}
     <div id="root">
       {%- render 'accessible-nav' -%}
       {%- sections 'header-group' -%}
@@ -213,9 +243,79 @@
       <link media="screen" rel="stylesheet" href="{{ 'rtl.css' | asset_url }}">
     {%- endif -%}
     {% render 'color-swatches' %}
-    <script defer src="{{ 'scripts.js' | asset_url }}"></script>
-    <script defer src="{{ 'custom.js' | asset_url }}"></script>
+    <script type="load" d-src="{{ 'scripts.js' | asset_url }}"></script>
+    <script type="load" d-src="{{ 'custom.js' | asset_url }}"></script>
     {%- if request.design_mode -%}<script defer src="{{ 'backend-listeners.js' | asset_url }}"></script>{%- endif -%}
     {{ settings.custom_script_for_body }}
+    <script>
+        document.addEventListener('click', (e) => {
+          const btn = e.target.closest('.faq-question');
+          if (!btn) return;
+          const item = btn.closest('.faq-item');
+          const expanded = btn.getAttribute('aria-expanded') === 'true';
+
+          document.querySelectorAll('.faq-item').forEach(i => {
+            i.classList.remove('active');
+            i.querySelector('.faq-question').setAttribute('aria-expanded', 'false');
+            i.querySelector('.faq-answer').style.display = 'none';
+          });
+
+          if (!expanded) {
+            item.classList.add('active');
+            btn.setAttribute('aria-expanded', 'true');
+            item.querySelector('.faq-answer').style.display = 'block';
+          }
+        });
+    </script>
+    <script>
+        document.addEventListener("click", function (e) {
+          const el = e.target.closest('a[title*="#discount-HOLIDAY10"]');
+          if (el) {
+            e.preventDefault();
+
+            const textToCopy = el.textContent.trim();
+            navigator.clipboard.writeText(textToCopy);
+
+            // Create copied badge
+            const copiedMsg = document.createElement("span");
+            copiedMsg.innerText = "Copied!";
+            copiedMsg.style.position = "absolute";
+            copiedMsg.style.background = "#000";
+            copiedMsg.style.color = "#fff";
+            copiedMsg.style.padding = "2px 6px";
+            copiedMsg.style.borderRadius = "4px";
+            copiedMsg.style.fontSize = "12px";
+            copiedMsg.style.top = "0px";
+            copiedMsg.style.right = "-20px";
+            copiedMsg.style.opacity = "0";
+            copiedMsg.style.transition = "opacity .3s ease";
+
+            el.style.position = "relative";
+            el.appendChild(copiedMsg);
+
+            // Fade in
+            requestAnimationFrame(() => {
+              copiedMsg.style.opacity = "1";
+            });
+
+            // Fade out + remove after 1 sec
+            setTimeout(() => {
+              copiedMsg.style.opacity = "0";
+              setTimeout(() => copiedMsg.remove(), 300);
+            }, 800);
+          }
+        });
+    </script>
+    <script>
+      document.addEventListener('DOMContentLoaded', function () {
+        if(location.href.includes('#tab-review')){
+          setTimeout(function() {
+            document.querySelector('.jdgm-widget.jdgm-preview-badge.jdgm-preview-badge--with-link').click();
+          }, 2000);
+        }
+      });      
+    </script>
+    {% render 'footer-app-block' %}
+    {% render 'foot-content' %}
   </body>
 </html>

@@ -25,7 +25,8 @@
 -%}
 
 <li>
-  {% if show_image %}
+  <a href="{{ article.url }}">
+    {% if show_image %}
     <figure>
       <picture>
         {% if article.image %}
@@ -67,5 +68,6 @@
       </p>
     {%- endif -%}
   {% endif %}
-  <p class="link-btn"><a href="{{ article.url }}" class="overlay-{{ button_color }} no-before {% if is_link %}inline strong{% elsif button_style == 'inv' %}inv{% endif %}">{% if is_link %}<span>{% endif %}{{ 'general.read_more.read_more' | t }}{% if is_link %}</span>&nbsp;<i aria-hidden="true" class="icon-chevron-right"></i>{% endif %}</a></p>
+  {% comment %} <p class="link-btn"><a href="{{ article.url }}" class="overlay-{{ button_color }} no-before {% if is_link %}inline strong{% elsif button_style == 'inv' %}inv{% endif %}">{% if is_link %}<span>{% endif %}{{ 'general.read_more.read_more' | t }}{% if is_link %}</span>&nbsp;<i aria-hidden="true" class="icon-chevron-right"></i>{% endif %}</a></p> {% endcomment %}
+  </a>
 </li>

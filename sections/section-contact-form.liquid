@@ -19,181 +19,253 @@
 
   assign has_message = false
 -%}
-
-{%- form 'contact', id: page.id, class: contactform_classes -%}
-  {%- if form.errors -%}
-    <script>
-      document.addEventListener('DOMContentLoaded', function () {
-        var alertAttributes = {
-            message: "{{ 'service.contact_form.email' | t }} {{ form.errors.messages['email'] }}",
-            type: 'error',
-            origin: 'contact',
-          },
-          showAlertEvent = new CustomEvent('showAlert', { detail: alertAttributes });
-        window.dispatchEvent(showAlertEvent);
-      });
-    </script>
-  {%- elsif form.posted_successfully? -%}
-    <script>
-      document.addEventListener('DOMContentLoaded', function () {
-        var alertAttributes = {
-            message: "{{ 'service.contact_form.posted_successfully' | t }}",
-            type: 'success',
-            origin: 'contact',
-          },
-          showAlertEvent = new CustomEvent('showAlert', { detail: alertAttributes });
-        window.dispatchEvent(showAlertEvent);
-      });
-    </script>
-  {%- endif -%}
-  <fieldset>
-    <legend>{{ 'service.contact_form.title' | t }}</legend>
-    {%- if section.settings.title != empty -%}
-      <header
-        class="
-          {{ title_classes }} title-styling
-          {% if section.settings.title_underline_style != 'none' %}
-            title-underline-none
-            {% if section.settings.title_underline_style contains 'accent' %}
-              title-underline-accent
-            {% elsif section.settings.title_underline_style contains 'gradient' %}
-              title-underline-gradient
-            {% endif %}
-            {% if section.settings.title_underline_style contains 'secondary_font' %}
-              title-underline-secondary-font
-            {% endif %}
-          {% endif %}
-        "
-      >
-        {{ section.settings.title }}
-      </header>
-    {%- endif -%}
-    {%- if section.blocks.size > 0 -%}
-      <div class="cols">
-        {%- for block in section.blocks -%}
-          {%- if block.settings.title != empty or block.type == 'checkbox' or block.type == 'radio' -%}
-            {%- assign modulo = forloop.index | modulo: 2 -%}
-            {%- if modulo != 0 -%}
-              </div>
-              <div class="cols">
-            {%- endif -%}
-            {%- if block.type == 'text' or block.type == 'email' or block.type == 'tel' -%}
-              <p class="w50" {{ block.shopify_attributes }}>
-                <label for="{{ block.settings.title | handleize }}">
-                  {{- block.settings.title }}
-                  {%- if block.settings.required or block.type == 'email' -%}
-                    <span class="overlay-theme">*</span>
-                  {%- endif -%}
-                </label>
-                <input
-                  type="{{ block.type }}"
-                  id="{{ block.settings.title | handleize }}"
-                  name="contact[{% if block.type == 'email' %}email{% else %}{{ block.settings.title | strip_html | escape }}{% endif %}]"
-                  {% if section.settings.show_placeholder %}
-                    placeholder="{%- if block.settings.placeholder != empty -%}{{ block.settings.placeholder }}{%- else -%}{{ block.settings.title }}{%- endif -%}"
-                  {% endif %}
-                  {% if block.settings.required or block.type == 'email' %}
-                    required
-                  {% endif %}
-                >
-              </p>
-            {%- elsif block.type == 'textarea' -%}
-              <p class="w50 m20" {{ block.shopify_attributes }}>
-                <label for="{{ block.settings.title | handleize }}">
-                  {{- block.settings.title }}
-                  {%- if block.settings.required -%}
-                    <span class="overlay-theme">*</span>
-                  {%- endif -%}
-                </label>
-                <textarea
-                  id="{{ block.settings.title | handleize }}"
-                  name="contact[{% if has_message %}{{ block.settings.title | strip_html | escape }}{% else %}body{% endif %}]"
-                  {% if section.settings.show_placeholder %}
-                    placeholder="{%- if block.settings.placeholder != empty -%}{{ block.settings.placeholder }}{%- else -%}{{ block.settings.title }}{%- endif -%}"
-                  {% endif %}
-                  {% if block.settings.required %}
-                    required
-                  {% endif %}
-                ></textarea>
-              </p>
-              {%- assign has_message = true -%}
-            {%- elsif block.type == 'checkbox' or block.type == 'radio' %}
-              <div
-                class="w50 {% if block.type == 'checkbox' and block.settings.required %} checkbox-required{% endif %}"
-                {{ block.shopify_attributes }}
-              >
-                {%- if block.settings.title != empty -%}
-                  <label for="{{ block.settings.title | handleize }}">
-                    {{- block.settings.title }}
-                    {%- if block.settings.required -%}
-                      <span class="overlay-theme">*</span>
-                    {%- endif -%}
-                  </label>
+<div class="contact_us_support">
+    {%- form 'contact', id: page.id, class: contactform_classes -%}
+      {%- if form.errors -%}
+        <script>
+          document.addEventListener('DOMContentLoaded', function () {
+            var alertAttributes = {
+                message: "{{ 'service.contact_form.email' | t }} {{ form.errors.messages['email'] }}",
+                type: 'error',
+                origin: 'contact',
+              },
+              showAlertEvent = new CustomEvent('showAlert', { detail: alertAttributes });
+            window.dispatchEvent(showAlertEvent);
+          });
+        </script>
+      {%- elsif form.posted_successfully? -%}
+        <script>
+          document.addEventListener('DOMContentLoaded', function () {
+            var alertAttributes = {
+                message: "{{ 'service.contact_form.posted_successfully' | t }}",
+                type: 'success',
+                origin: 'contact',
+              },
+              showAlertEvent = new CustomEvent('showAlert', { detail: alertAttributes });
+            window.dispatchEvent(showAlertEvent);
+          });
+        </script>
+      {%- endif -%}
+      <fieldset>
+        <legend>{{ 'service.contact_form.title' | t }}</legend>
+        {%- if section.settings.title != empty -%}
+          <header
+            class="
+              {{ title_classes }} title-styling
+              {% if section.settings.title_underline_style != 'none' %}
+                title-underline-none
+                {% if section.settings.title_underline_style contains 'accent' %}
+                  title-underline-accent
+                {% elsif section.settings.title_underline_style contains 'gradient' %}
+                  title-underline-gradient
+                {% endif %}
+                {% if section.settings.title_underline_style contains 'secondary_font' %}
+                  title-underline-secondary-font
+                {% endif %}
+              {% endif %}
+            "
+          >
+            {{ section.settings.title }}
+          </header>
+        {%- endif -%}
+        {%- if section.blocks.size > 0 -%}
+          <div class="cols">
+            {%- for block in section.blocks -%}
+              {%- if block.settings.title != empty or block.type == 'checkbox' or block.type == 'radio' or block.type == 'order_number' -%}
+                {%- assign modulo = forloop.index | modulo: 2 -%}
+                {%- if modulo != 0 -%}
+                  </div>
+                  <div class="cols">
                 {%- endif -%}
-                <ul class="check inline">
-                  {%- for i in (1..6) -%}
-                    {%- assign handle = 'option_x' | replace: 'x', forloop.index -%}
-                    {%- if block.settings[handle] != empty -%}
-                      <li>
-                        <input
-                          type="{{ block.type }}"
-                          id="{% if block.settings.title != empty %}{{ block.settings.title | handleize }}-{% endif %}{{ block.settings[handle] | handleize }}"
-                          name="contact[{% if block.type == 'radio' %}{{ block.settings.title | strip_html | escape }}{% else %}{% if block.settings.title != empty %}{{ block.settings.title | strip_html | append: ' - ' | append: block.settings[handle] | strip_html | escape }}{% else %}{{ block.settings[handle] | escape }}{% endif %}{% endif %}]"
-                          value="{{ block.settings[handle] | strip_html | escape }}"
-                          {% if block.settings.required and forloop.first %}
-                            required
-                          {% endif %}
-                        >
-                        <label for="{% if block.settings.title != empty %}{{ block.settings.title | handleize }}-{% endif %}{{ block.settings[handle] | handleize }}">
-                          {{- block.settings[handle] -}}
+                {%- if block.type == 'text' or block.type == 'email' or block.type == 'tel' -%}
+                  <p class="w50" {{ block.shopify_attributes }}>
+                    <label for="{{ block.settings.title | handleize }}">
+                      {{- block.settings.title }}
+                      {%- if block.settings.required or block.type == 'email' -%}
+                        <span class="overlay-theme">*</span>
+                      {%- endif -%}
+                    </label>
+                    <input
+                      type="{{ block.type }}"
+                      id="{{ block.settings.title | handleize }}"
+                      name="contact[{% if block.type == 'email' %}email{% else %}{{ block.settings.title | strip_html | escape }}{% endif %}]"
+                      {% if section.settings.show_placeholder %}
+                        placeholder="{%- if block.settings.placeholder != empty -%}{{ block.settings.placeholder }}{%- else -%}{{ block.settings.title }}{%- endif -%}"
+                      {% endif %}
+                      {% if block.settings.required or block.type == 'email' %}
+                        required
+                      {% endif %}
+                    >
+                  </p>
+                {%- elsif block.type == 'textarea' -%}
+                  <p class="w50 m20" {{ block.shopify_attributes }}>
+                    <label for="{{ block.settings.title | handleize }}">
+                      {{- block.settings.title }}
+                      {%- if block.settings.required -%}
+                        <span class="overlay-theme">*</span>
+                      {%- endif -%}
+                    </label>
+                    <textarea
+                      id="{{ block.settings.title | handleize }}"
+                      name="contact[{% if has_message %}{{ block.settings.title | strip_html | escape }}{% else %}body{% endif %}]"
+                      {% if section.settings.show_placeholder %}
+                        placeholder="{%- if block.settings.placeholder != empty -%}{{ block.settings.placeholder }}{%- else -%}{{ block.settings.title }}{%- endif -%}"
+                      {% endif %}
+                      {% if block.settings.required %}
+                        required
+                      {% endif %}
+                    ></textarea>
+                  </p>
+                  {%- assign has_message = true -%}
+                {%- elsif block.type == 'checkbox' or block.type == 'radio' %}
+                  <div
+                    class="w50 {% if block.type == 'checkbox' and block.settings.required %} checkbox-required{% endif %}"
+                    {{ block.shopify_attributes }}
+                  >
+                    {%- if block.settings.title != empty -%}
+                      <label for="{{ block.settings.title | handleize }}">
+                        {{- block.settings.title }}
+                        {%- if block.settings.required -%}
+                          <span class="overlay-theme">*</span>
+                        {%- endif -%}
+                      </label>
+                    {%- endif -%}
+                    <ul class="check inline">
+                      {%- for i in (1..6) -%}
+                        {%- assign handle = 'option_x' | replace: 'x', forloop.index -%}
+                        {%- if block.settings[handle] != empty -%}
+                          <li>
+                            <input
+                              type="{{ block.type }}"
+                              id="{% if block.settings.title != empty %}{{ block.settings.title | handleize }}-{% endif %}{{ block.settings[handle] | handleize }}"
+                              name="contact[{% if block.type == 'radio' %}{{ block.settings.title | strip_html | escape }}{% else %}{% if block.settings.title != empty %}{{ block.settings.title | strip_html | append: ' - ' | append: block.settings[handle] | strip_html | escape }}{% else %}{{ block.settings[handle] | escape }}{% endif %}{% endif %}]"
+                              value="{{ block.settings[handle] | strip_html | escape }}"
+                              {% if block.settings.required and forloop.first %}
+                                required
+                              {% endif %}
+                            >
+                            <label for="{% if block.settings.title != empty %}{{ block.settings.title | handleize }}-{% endif %}{{ block.settings[handle] | handleize }}">
+                              {{- block.settings[handle] -}}
+                            </label>
+                          </li>
+                        {%- endif -%}
+                      {%- endfor -%}
+                    </ul>
+                    <p>See our <a href="/pages/privacy-policy">Privacy Policy </a>  for details on how we handle your informations</p>
+                  </div>
+                  
+                {%- elsif block.type == 'select' %}
+                  <p class="w50" {{ block.shopify_attributes }}>
+                    <label for="{{ block.settings.title | handleize }}">
+                      {{- block.settings.title }}
+                      {%- if block.settings.required -%}
+                        <span class="overlay-theme">*</span>
+                      {%- endif -%}
+                    </label>
+                    <select
+                      id="{{ block.settings.title | handleize }}"
+                      name="contact[{{ block.settings.title | strip_html | escape }}]"
+                      {% if block.settings.required %}
+                        required
+                      {% endif %}
+                    >
+                      <option value="" selected disabled>{{ 'general.choose_option' | t }}</option>
+                      {%- for i in (1..6) -%}
+                        {%- assign handle = 'option_x' | replace: 'x', forloop.index -%}
+                        {%- if block.settings[handle] != empty -%}
+                          <option value="{{ block.settings[handle] | strip_html | escape }}">
+                            {{ block.settings[handle] }}
+                          </option>
+                        {%- endif -%}
+                      {%- endfor -%}
+                    </select>
+                  </p>                  
+                    {%- elsif block.type == 'order_number' -%}
+                      <p class="w50" {{ block.shopify_attributes }}>
+                        <label for="{{ block.settings.title | handleize }}">
+                          {{ block.settings.title }}
                         </label>
-                      </li>
-                    {%- endif -%}
-                  {%- endfor -%}
-                </ul>
-              </div>
-            {%- elsif block.type == 'select' %}
-              <p class="w50" {{ block.shopify_attributes }}>
-                <label for="{{ block.settings.title | handleize }}">
-                  {{- block.settings.title }}
-                  {%- if block.settings.required -%}
-                    <span class="overlay-theme">*</span>
-                  {%- endif -%}
-                </label>
-                <select
-                  id="{{ block.settings.title | handleize }}"
-                  name="contact[{{ block.settings.title | strip_html | escape }}]"
-                  {% if block.settings.required %}
-                    required
-                  {% endif %}
-                >
-                  <option value="" selected disabled>{{ 'general.choose_option' | t }}</option>
-                  {%- for i in (1..6) -%}
-                    {%- assign handle = 'option_x' | replace: 'x', forloop.index -%}
-                    {%- if block.settings[handle] != empty -%}
-                      <option value="{{ block.settings[handle] | strip_html | escape }}">
-                        {{ block.settings[handle] }}
-                      </option>
-                    {%- endif -%}
-                  {%- endfor -%}
-                </select>
-              </p>
-            {%- endif -%}
-          {%- endif -%}
-        {%- endfor -%}
-      </div>
-      {%- liquid
-        assign button_color = section.settings.button_style | split: ' ' | first
-        assign button_style = section.settings.button_style | split: ' ' | last
-      -%}
-      <p class="submit m0 {% if center %}text-center{% else %}text-end{% endif %}">
-        <button type="submit" class="overlay-{{ button_color }}{% if button_style == 'inv' %} inv{% endif %}">
-          {{ 'service.contact_form.send' | t }}
-        </button>
-      </p>
-    {%- endif -%}
-  </fieldset>
-{%- endform -%}
+                        <input
+                        type="text"
+                        id="{{ block.settings.title | handleize }}"
+                        name="contact[{{ block.settings.title | remove: ' (optional)' | escape }}]"
+                        placeholder="{{ block.settings.placeholder }}"
+                        >
+                    </p>
+                {%- endif -%}
+              {%- endif -%}
+            {%- endfor -%}
+          </div>
+          {%- liquid
+            assign button_color = section.settings.button_style | split: ' ' | first
+            assign button_style = section.settings.button_style | split: ' ' | last
+          -%}
+          <p class="submit m0 {% if center %}text-center{% else %}text-end{% endif %}">
+            <button type="submit" class="overlay-{{ button_color }}{% if button_style == 'inv' %} inv{% endif %}">
+              {{ 'service.contact_form.send' | t }}
+            </button>
+          </p>
+        {%- endif -%}
+      </fieldset>
+    {%- endform -%}
+
+    <div class="contact_us_detail">
+            {%- for block in section.blocks -%}
+                {%- case block.type -%}
+                  {%- when 'title' -%}
+                    {%- if block.settings.title != empty -%}
+                      <header
+                        class="
+                          title-styling
+                          {% if block.settings.title_underline_style != 'none' %}
+                            title-underline-none
+                            {% if block.settings.title_underline_style contains 'accent' %}
+                              title-underline-accent
+                            {% elsif block.settings.title_underline_style contains 'gradient' %}
+                              title-underline-gradient
+                            {% endif %}
+                            {% if block.settings.title_underline_style contains 'secondary_font' %}
+                              title-underline-secondary-font
+                            {% endif %}
+                          {% endif %}
+                          align-{{ section.settings.text_alignment }}
+                        "
+                        {{ block.shopify_attributes }}
+                        style="
+                          {% if section.settings.content_width == 1280 %}
+                            width: 100%;
+                          {% else %}
+                            max-width: 100%;
+                            width:{{ section.settings.content_width }}px;
+                          {% endif %}
+                        "
+                      >
+                        {{ block.settings.title }}
+                      </header>
+                    {%- endif %}
+                  {%- when 'content' -%}
+                    <div
+                      {{ block.shopify_attributes }}
+                      class="align-{{ section.settings.text_alignment }}"
+                      style="
+                        {% if section.settings.content_width == 1280 %}
+                          width: 100%;
+                        {% else %}
+                          max-width: 100%;
+                          width:{{ section.settings.content_width }}px;
+                        {% endif %}
+                      "
+                    >
+                      {%- if block.settings.page != empty -%}
+                        {{ block.settings.page.content }}
+                      {%- endif %}
+                      {{ block.settings.text }}
+                    </div>
+                {%- endcase -%}
+            {%- endfor -%}
+    </div>
+</div>
+
 
 <style>
   #shopify-section-{{ section.id }} { position: relative; z-index: {{ section.settings.fix_zindex }}!important; }
@@ -364,6 +436,91 @@
     }
   ],
   "blocks": [
+    {
+      "type": "title",
+      "name": "t:sections.rich_text.blocks.title.name",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "richtext",
+          "id": "title",
+          "label": "t:global.typography.title.label",
+          "info": "t:global.typography.title.info",
+          "default": "<h2>Tell something about your brand</h2>"
+        },
+        {
+          "type": "select",
+          "id": "title_underline_style",
+          "label": "t:global.typography.title_underline_style.label",
+          "options": [
+            {
+              "value": "none",
+              "label": "t:global.typography.title_underline_style.none.label"
+            },
+            {
+              "value": "secondary_font",
+              "label": "t:global.typography.title_underline_style.secondary_font.label",
+              "group": "t:global.typography.title_underline_style.group.fonts"
+            },
+            {
+              "value": "secondary_font_accent",
+              "label": "t:global.typography.title_underline_style.secondary_font_accent.label",
+              "group": "t:global.typography.title_underline_style.group.fonts"
+            },
+            {
+              "value": "secondary_font_gradient",
+              "label": "t:global.typography.title_underline_style.secondary_font_gradient.label",
+              "group": "t:global.typography.title_underline_style.group.fonts"
+            },
+            {
+              "value": "accent",
+              "label": "t:global.typography.title_underline_style.accent.label",
+              "group": "t:global.typography.title_underline_style.group.colors"
+            },
+            {
+              "value": "gradient",
+              "label": "t:global.typography.title_underline_style.gradient.label",
+              "group": "t:global.typography.title_underline_style.group.colors"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "content",
+      "name": "t:sections.rich_text.blocks.content.name",
+      "settings": [
+        {
+          "type": "page",
+          "id": "page",
+          "label": "t:sections.rich_text.blocks.content.settings.page.label"
+        },
+        {
+          "id": "text",
+          "type": "richtext",
+          "label": "t:sections.rich_text.blocks.content.settings.text.label",
+          "default": "<p>Share information about your brand with your customers. Describe a product, make announcements, or welcome customers to your store.</p>"
+        }
+      ]
+    },
+    {
+      "type": "order_number",
+      "name": "Order Number Field",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Field Label",
+          "default": "Order Number (optional)"
+        },
+        {
+          "type": "text",
+          "id": "placeholder",
+          "label": "Placeholder",
+          "default": "Enter your order number"
+        }
+      ]
+    },
     {
       "type": "text",
       "name": "t:sections.contact_form.blocks.text.name",

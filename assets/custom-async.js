@@ -1,6 +1,7 @@
 const mediaMax760 = window.matchMedia('(max-width: 760px)');
 const mediaMin760 = window.matchMedia('(min-width: 761px)');
 const mediaTablet = window.matchMedia('(min-width: 761px) and (max-width: 1000px)');
+let asyncCSSLoaded = false;
 
 let footer_id = document.querySelector('.shopify-section-footer');
 let nav_user_id = document.getElementById('nav-user');
@@ -2456,68 +2457,68 @@ window.addEventListener("imageCompare", function(evt) {
 });
 window.dispatchEvent(imageCompareEvt);
 
-window.addEventListener("inputDate", function(evt) {
-  var input_date = document.querySelectorAll('input[type="date"]:not(.datepicker-initialized)'),
-      global_lang = general.language;
-  if (input_date.length && !isMobile) {
-    var datepicker_path,
-        datepicker_langs = ['ar', 'az', 'bg', 'bm', 'bn', 'br', 'bs', 'ca', 'cs', 'cy', 'da', 'de', 'el', 'eo', 'es', 'et', 'eu', 'fa', 'fi', 'fo', 'fr', 'gl', 'he', 'hi', 'hr', 'hu', 'hy', 'id', 'is', 'it', 'ja', 'ka', 'kk', 'km', 'ko', 'lt', 'lv', 'me', 'mk', 'mn', 'mr', 'ms', 'nl', 'no', 'oc', 'pl', 'pt', 'ro', 'ru', 'si', 'sk', 'sl', 'sq', 'sr', 'sv', 'sw', 'ta', 'tg', 'th', 'tk', 'tr', 'uk', 'uz', 'vi'],
-        datepicker_options = {
-          orientation: 'bottom',
-          format: 'yyyy-mm-dd',
-          todayHighlight: true,
-          language: global_lang
-        };
-    new_css('datepicker-css', window.filepaths['async_datepicker_css']);
-    if (datepicker_langs.includes(global_lang)) {
-      if (window.Shopify === undefined) {
-        datepicker_path = 'js/datepicker-lang/datepicker-lang-' + global_lang + '.js';
-      } else {
-        datepicker_path = datepicker_path_global;
-      }
-      loadRes(window.filepaths['plugin_datepicker_js'], function () {
-        loadRes(datepicker_path, function () {
-          Array.from(input_date).forEach(function (el) {
-            var minDate = null,
-                maxDate = null;
-            if (el.getAttribute('data-min-date') == 'today') {
-              minDate = new Date();
-            }
-            if (el.getAttribute('data-max-days') != null) {
-              maxDate = new Date();
-              maxDate.setDate(maxDate.getDate() + parseInt(el.getAttribute('data-max-days')));
-            }
-            datepicker_options['minDate'] = minDate;
-            datepicker_options['maxDate'] = maxDate;
-            el.classList.add('datepicker-initialized');
-            el.setAttribute('type', 'text');
-            new Datepicker(el, datepicker_options);
-          }, 'datepicker-loaded');
-        }, 'datepicker-lang-loaded');
-      });
-    } else {
-      loadRes(window.filepaths['plugin_datepicker_js'], function () {
-        Array.from(input_date).forEach(function (el) {
-          var minDate = null,
-              maxDate = null;
-          if (el.getAttribute('data-min-date') == 'today') {
-            minDate = new Date();
-          }
-          if (el.getAttribute('data-max-days') != null) {
-            maxDate = new Date();
-            maxDate.setDate(maxDate.getDate() + parseInt(el.getAttribute('data-max-days')));
-          }
-          datepicker_options['minDate'] = minDate;
-          datepicker_options['maxDate'] = maxDate;
-          el.classList.add('datepicker-initialized');
-          el.setAttribute('type', 'text');
-          new Datepicker(el, datepicker_options);
-        }, 'datepicker-loaded');
-      });
-    }
-  }
-});
-window.dispatchEvent(inputDateEvt);
+// window.addEventListener("inputDate", function(evt) {
+//   var input_date = document.querySelectorAll('input[type="date"]:not(.datepicker-initialized)'),
+//       global_lang = general.language;
+//   if (input_date.length && !isMobile) {
+//     var datepicker_path,
+//         datepicker_langs = ['ar', 'az', 'bg', 'bm', 'bn', 'br', 'bs', 'ca', 'cs', 'cy', 'da', 'de', 'el', 'eo', 'es', 'et', 'eu', 'fa', 'fi', 'fo', 'fr', 'gl', 'he', 'hi', 'hr', 'hu', 'hy', 'id', 'is', 'it', 'ja', 'ka', 'kk', 'km', 'ko', 'lt', 'lv', 'me', 'mk', 'mn', 'mr', 'ms', 'nl', 'no', 'oc', 'pl', 'pt', 'ro', 'ru', 'si', 'sk', 'sl', 'sq', 'sr', 'sv', 'sw', 'ta', 'tg', 'th', 'tk', 'tr', 'uk', 'uz', 'vi'],
+//         datepicker_options = {
+//           orientation: 'bottom',
+//           format: 'yyyy-mm-dd',
+//           todayHighlight: true,
+//           language: global_lang
+//         };
+//     new_css('datepicker-css', window.filepaths['async_datepicker_css']);
+//     if (datepicker_langs.includes(global_lang)) {
+//       if (window.Shopify === undefined) {
+//         datepicker_path = 'js/datepicker-lang/datepicker-lang-' + global_lang + '.js';
+//       } else {
+//         datepicker_path = datepicker_path_global;
+//       }
+//       loadRes(window.filepaths['plugin_datepicker_js'], function () {
+//         loadRes(datepicker_path, function () {
+//           Array.from(input_date).forEach(function (el) {
+//             var minDate = null,
+//                 maxDate = null;
+//             if (el.getAttribute('data-min-date') == 'today') {
+//               minDate = new Date();
+//             }
+//             if (el.getAttribute('data-max-days') != null) {
+//               maxDate = new Date();
+//               maxDate.setDate(maxDate.getDate() + parseInt(el.getAttribute('data-max-days')));
+//             }
+//             datepicker_options['minDate'] = minDate;
+//             datepicker_options['maxDate'] = maxDate;
+//             el.classList.add('datepicker-initialized');
+//             el.setAttribute('type', 'text');
+//             new Datepicker(el, datepicker_options);
+//           }, 'datepicker-loaded');
+//         }, 'datepicker-lang-loaded');
+//       });
+//     } else {
+//       loadRes(window.filepaths['plugin_datepicker_js'], function () {
+//         Array.from(input_date).forEach(function (el) {
+//           var minDate = null,
+//               maxDate = null;
+//           if (el.getAttribute('data-min-date') == 'today') {
+//             minDate = new Date();
+//           }
+//           if (el.getAttribute('data-max-days') != null) {
+//             maxDate = new Date();
+//             maxDate.setDate(maxDate.getDate() + parseInt(el.getAttribute('data-max-days')));
+//           }
+//           datepicker_options['minDate'] = minDate;
+//           datepicker_options['maxDate'] = maxDate;
+//           el.classList.add('datepicker-initialized');
+//           el.setAttribute('type', 'text');
+//           new Datepicker(el, datepicker_options);
+//         }, 'datepicker-loaded');
+//       });
+//     }
+//   }
+// });
+// window.dispatchEvent(inputDateEvt);
 
 window.addEventListener("listCart", function(evt) {
   const list_cart = document.getElementsByClassName('l4ca');
@@ -5171,21 +5172,125 @@ var liveSearch = function (elem, livesearch_placeholders) {
   const searchTerm = elem.value.trim();
   getSearchResults(searchTerm, livesearch_placeholders);
 }
+// var getSearchResults = function (searchTerm, livesearch_placeholders) {
+//   var liveSearchEl = document.getElementById('livesearch');
+//   if (searchTerm.length > 0) {
+//     fetch(routes.predictive_search_url + "?q=" + searchTerm + "&resources[limit]=10&resources[limit_scope]=each&section_id=livesearch")
+//         .then((response) => {
+//           if (!response.ok) {
+//             var error = new Error(response.status);
+//             throw error;
+//           }
+//           return response.text();
+//         })
+//         .then((text) => {
+//           const resultsMarkup = new DOMParser().parseFromString(text, 'text/html').querySelector('#shopify-section-livesearch').innerHTML;
+//           liveSearchEl.innerHTML = resultsMarkup;
+//           search_id.classList.remove('processing');
+//           if (liveSearchEl.querySelectorAll('[data-search-suggestion]')) {
+//             Array.from(liveSearchEl.querySelectorAll('[data-search-suggestion]')).forEach(function (el) {
+//               el.addEventListener('click', function (e) {
+//                 e.preventDefault();
+//                 search_input = search_id.getElementsByTagName('input');
+//                 search_input[0].value = el.dataset.searchSuggestion;
+//                 search_id.classList.add('processing');
+//                 liveSearch(search_input[0]);
+//               });
+//             });
+//           }
+//           window.dispatchEvent(ratingsEvt);
+//         })
+//         .catch((error) => {
+//           // this.close();
+//           throw error;
+//         });
+//   } else if (livesearch_placeholders) {
+//     liveSearchEl.innerHTML = ''
+//     liveSearchEl.appendChild(livesearch_placeholders);
+//     html_tag.classList.add('search-full', 'search-full-mode');
+//     search_id.classList.remove('processing');
+//   } else {
+//     search_id.classList.remove('processing');
+//   }
+// };
+var searchTimeout = null;
+var searchAjax = null;
+
 var getSearchResults = function (searchTerm, livesearch_placeholders) {
   var liveSearchEl = document.getElementById('livesearch');
-  if (searchTerm.length > 0) {
-    fetch(routes.predictive_search_url + "?q=" + searchTerm + "&resources[limit]=4&resources[limit_scope]=each&section_id=livesearch")
+  
+  if (searchTerm.length > 2) {
+    // Clear any existing timeout
+    if (searchTimeout) {
+      clearTimeout(searchTimeout);
+    }
+    
+    // Add processing class
+    search_id.classList.add('processing');
+    
+    // Show loading indicator
+    liveSearchEl.innerHTML = '<div class="load"></div>';
+    
+    // Use wildcard search like the old theme
+    var wildcardSearch = "*" + searchTerm + "*";
+    var searchUrl = "/search" + "?type=product&view=json&q=" + encodeURIComponent(wildcardSearch);
+    
+    // Delay search execution
+    searchTimeout = setTimeout(function() {
+      searchAjax = fetch(searchUrl)
         .then((response) => {
           if (!response.ok) {
             var error = new Error(response.status);
             throw error;
           }
-          return response.text();
+          return response.json();
         })
-        .then((text) => {
-          const resultsMarkup = new DOMParser().parseFromString(text, 'text/html').querySelector('#shopify-section-livesearch').innerHTML;
-          liveSearchEl.innerHTML = resultsMarkup;
+        .then((data) => {
+          searchAjax = null;
+          liveSearchEl.innerHTML = '';
+          
+          // Check if there are results
+          if (data.results_total == 0) {
+            liveSearchEl.innerHTML = '<div class="note">No results found</div>';
+          } else {
+            // Build results HTML
+            var resultsHTML = '';
+            
+            data.results.forEach(function(product) {
+              var variants = product.variant && product.variant.variants ? product.variant.variants : [];
+              
+              // If product has multiple variants, show each variant
+              if (variants.length > 1) {
+                variants.forEach(function(variant) {
+                  var variantUrl = product.url + "?variant=" + variant.id;
+                  var variantImage = variant.featured_image ? variant.featured_image.src : product.thumbnail;
+                  
+                  resultsHTML += '<a href="' + variantUrl + '" class="search-result-item">';
+                  resultsHTML += '<div class="sc-img"><img src="' + variantImage + '" alt="' + variant.name + '" /></div>';
+                  resultsHTML += '<div class="sd-title">' + variant.name + '</div>';
+                  resultsHTML += '<div class="sc-price">' + product.price + '</div>';
+                  resultsHTML += '</a>';
+                });
+              } else {
+                // Single variant or no variants
+                resultsHTML += '<a href="' + product.url + '" class="search-result-item">';
+                resultsHTML += '<div class="sc-img"><img src="' + product.thumbnail + '" alt="' + product.title + '" /></div>';
+                resultsHTML += '<div class="sd-title">' + product.title + '</div>';
+                resultsHTML += '<div class="sc-price">' + product.price + '</div>';
+                resultsHTML += '</a>';
+              }
+            });
+            
+            // Add "See All" link
+            var seeAllUrl = "/search" + "?type=product&q=" + encodeURIComponent(wildcardSearch);
+            resultsHTML += '<a href="' + seeAllUrl + '" class="note">See All</a>';
+            
+            liveSearchEl.innerHTML = resultsHTML;
+          }
+          
           search_id.classList.remove('processing');
+          
+          // Handle search suggestions if they exist
           if (liveSearchEl.querySelectorAll('[data-search-suggestion]')) {
             Array.from(liveSearchEl.querySelectorAll('[data-search-suggestion]')).forEach(function (el) {
               el.addEventListener('click', function (e) {
@@ -5197,18 +5302,24 @@ var getSearchResults = function (searchTerm, livesearch_placeholders) {
               });
             });
           }
+          
           window.dispatchEvent(ratingsEvt);
         })
         .catch((error) => {
-          // this.close();
-          throw error;
+          if (error.name !== 'AbortError') {
+            search_id.classList.remove('processing');
+            console.error('Search error:', error);
+          }
         });
-  } else if (livesearch_placeholders) {
-    liveSearchEl.innerHTML = ''
+    }, 500);
+    
+  } else if (searchTerm.length > 0 && livesearch_placeholders) {
+    liveSearchEl.innerHTML = '';
     liveSearchEl.appendChild(livesearch_placeholders);
     html_tag.classList.add('search-full', 'search-full-mode');
     search_id.classList.remove('processing');
   } else {
+    liveSearchEl.innerHTML = '';
     search_id.classList.remove('processing');
   }
 };
@@ -5879,23 +5990,45 @@ var clearAllInputs = function() {
   });
 }
 
+// Set to track already fetched URLs
+const fetchedUrls = new Set();
+
 window.addEventListener("collectionLoadMore", function (evt) {
   var collection_load_more = document.querySelectorAll('#load-more-button[data-next], #load-more-button[data-prev]');
   if (collection_load_more) {
     Array.from(collection_load_more).forEach(function (button) {
       button.addEventListener('click', function(e) {
         e.preventDefault();
+        
+        var url = button.getAttribute('href');
+        if (button.hasAttribute('usesectionid')){
+          console.log(url);
+          url = url + '&section_id=' + button.getAttribute('data-section');
+          console.log('raja');
+          console.log(url);
+        }
+        // Check if URL has already been fetched
+        if (fetchedUrls.has(url)) {
+          return; // Exit early if already fetched
+        }
+        
         var template = button.getAttribute('data-section'),
             collectionSection = document.getElementById('shopify-section-' + template),
             curr_products = collectionSection.querySelector('.results, .l4cl:not(.bls, .category)'),
             pagination_info = document.getElementById('load-more-info');
+        
         if (button.getAttribute('data-next') != null) {
           var direction = 'next'
         } else {
           var direction = 'prev';
         }
+        
         button.classList.add('loading');
-        fetch(button.getAttribute('href'))
+        
+        // Mark URL as fetched
+        fetchedUrls.add(url);
+        
+        fetch(url)
             .then((response) => {
               if (!response.ok) {
                 var error = new Error(response.status);
@@ -5939,7 +6072,8 @@ window.addEventListener("collectionLoadMore", function (evt) {
                   behavior: 'instant',
                 });
               }
-              window.history.replaceState({}, '', button.getAttribute('href'));
+              var cleanUrl = url.split('&section_id')[0];
+              window.history.replaceState({}, '', cleanUrl);
               saveLoadMoreAnchor();
               window.dispatchEvent(ratingsEvt);
               window.dispatchEvent(semanticInputEvt);
@@ -5956,6 +6090,8 @@ window.addEventListener("collectionLoadMore", function (evt) {
             })
             .catch((error) => {
               console.log("collectionLoadMore error", error);
+              // Remove from set on error so it can be retried
+              fetchedUrls.delete(url);
               throw error;
             });
       });
@@ -7055,7 +7191,6 @@ if (accordionLabel.length) {
 }
 
 // Loads async CSS and JS resources on first user interaction.
-let asyncCSSLoaded = false;
 
 function asyncCSS() {
   if (!asyncCSSLoaded) {

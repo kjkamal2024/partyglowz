@@ -195,9 +195,9 @@
   --main_ls:            {% if settings.body_letter_spacing == '0' %}normal{% else %}{{ settings.body_letter_spacing | divided_by: 100.0 }}em{% endif %};
   --main_lh:            {{ settings.body_line_height | divided_by: 100.0 }};
   --main_fz_scale:      {{ settings.body_font_size | divided_by: 100.0 }};
-  --main_fz:            calc(var(--main_fz_scale) * 1.4rem);
+  --main_fz:            calc(var(--main_fz_scale) * 1.6rem);
   --base_fz_scale:      {{ settings.base_font_size | divided_by: 100.0 }};
-  --base_fz:            calc(var(--base_fz_scale) * 1.4rem);
+  --base_fz:            calc(var(--base_fz_scale) * 1.6rem);
   --base_fz_small:      calc(var(--base_fz_scale) * 1.4rem - 0.2rem);
 
   --main_h1:            {{ 32 | times: settings.h1_size | divided_by: 100 }}px;

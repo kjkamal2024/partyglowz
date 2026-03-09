@@ -1,0 +1,771 @@
+<div id="sidebar" class="col-md-3 col-sm-12">
+  <div class="posifouter">	
+   <div class="posif">	    
+{%- if collection.products_count > 0 -%}
+<div class="product-filter onsidesingle clearfix">
+  <div class="list-options">
+    <div class="sort advanced-sortby">
+      {%- assign sort_def = collection.sort_by | default: collection.default_sort_by | escape -%}
+      Sort By
+      <select class="field">
+        <option value="manual"{% if sort_def == 'manual' %} selected="selected"{% endif %}>Featured</option>
+        <option value="price-ascending"{% if sort_def == 'price-ascending' %} selected="selected"{% endif %}>Price: low to high</option>
+        <option value="price-descending"{% if sort_def == 'price-descending' %} selected="selected"{% endif %}>Price: high to low</option>
+      </select>
+    </div>
+  </div>
+</div> 
+{%- endif -%}
+{%- if settings.header_always_show_vermenu_cat -%}
+<div id="vermenu_cat_gap" class="hidden-xs hidden-sm"></div>
+{%- endif -%}
+{%- comment -%}----- All Collections -----{%- endcomment -%}
+{%- if settings.sb_collection_all -%}
+{%- capture category_box_class -%}{%- if settings.advanced_category_box == '4' -%}{{' category-box-type-4 category-box-type-2'}}{%- elsif settings.advanced_category_box == '3' -%}{{' category-box-type-3 category-box-type-2'}}{%- elsif settings.advanced_category_box == '2' -%}{{' category-box-type-2'}}{%- endif -%}{%- endcapture -%}
+<div class="box box-with-categories{{category_box_class}}">
+  {%- if settings.sb_collection_all_heading != '' -%}
+  <h3 class="box-heading">{{settings.sb_collection_all_heading}}</h3>
+  <div class="strip-line"></div>
+  {%- endif -%}
+  <div class="box-content box-category">
+    <ul class="accordion advanced-collection">
+      {%- for my_collection in collections -%}
+      {%- unless my_collection.handle == 'all' -%}
+      <li class="panel"><a class="field{% if collection.handle == my_collection.handle %} active{% endif %}" href="{{my_collection.url}}">{{my_collection.title}}</a></li>
+      {%- endunless -%}
+      {%- endfor -%}
+    </ul>
+  </div>
+</div>
+{%- endif -%}
+{%- comment -%}----- Filtering -----{%- endcomment -%}
+{%- if settings.collection_filtering -%}
+<div class="box mfilter-box box-no-advanced">
+  {%- if settings.collection_filtering_heading != '' -%}
+  <!--h3 class="box-heading">{{settings.collection_filtering_heading}}</h3-->
+  <div class="strip-line"></div>
+  {%- endif -%}
+  <div class="box-content mfilter-content">
+    {%- for i in (1..10) -%}
+    {%- assign tmp = 'filtering_' | append:i -%}
+    {%- if settings[tmp] -%}
+    <div class="column">
+      {%- assign tmp = 'filtering_heading_' | append:i -%}
+      {%- assign cat_item = settings[tmp] -%}
+      {%- assign cat_item_down = cat_item | downcase  | replace: ' ', '_' -%}
+      {%- assign tmp = 'filtering_filters_' | append:i -%}
+      {%- assign filters = settings[tmp] | strip_newlines | split: ',' -%}
+      <div class="crt_{{cat_item_down}} comfit">
+      <div class="filter_title active ">
+        <span>Shop by {{ cat_item }}</span>
+        {%- for custom_tag in filters -%}
+        {%- if current_tags contains custom_tag -%}
+        <span class="clear"></span>
+        {%- break -%}
+        {%- endif -%}
+        {%- endfor -%}
+      </div>
+      <div class="advanced-filter filter_container {{cat_item_down}}">
+        <ul class="fields">
+          {%- if cat_item_down contains 'color' or cat_item_down contains 'colour' -%}
+          {%- assign file_extension = '.png' -%}
+          {%- for custom_tag in filters -%}
+          <li class="filter-image">
+            <div class="field{% if current_tags contains custom_tag %} active{% endif %}">
+              <input id="{{cat_item_down}}_{{custom_tag | handleize}}" type="checkbox" value="{{custom_tag | handleize}}" class=""{% if current_tags contains custom_tag %} checked="checked"{% endif %} />
+              <label for="{{cat_item_down}}_{{custom_tag | handleize}}" class="img btooltip" title="{{custom_tag | remove_first: cat_item | remove: '_'}}"><i style="background-color: {{custom_tag | remove_first: cat_item | remove: '_' | handle}}; background-image: url({{custom_tag | remove_first: cat_item | remove: '_' | handle | append: file_extension | asset_url}})"></i>
+              	{{custom_tag | remove_first: cat_item | remove: '_'}}
+              </label>
+            </div>
+          </li>
+          {%- endfor -%}
+          {%- else -%}
+          {%- for custom_tag in filters -%}
+          <li{% unless collection.tags contains custom_tag %} class="hide"{% endunless %}>
+            <div class="field label-checkbox{% if current_tags contains custom_tag %} active{% endif %}">
+              <input id="{{cat_item_down}}_{{custom_tag | handleize}}" type="checkbox" value="{{custom_tag | handleize}}" class="checkbox"{% if current_tags contains custom_tag %} checked="checked"{% endif %} />
+              <label for="{{cat_item_down}}_{{custom_tag | handleize}}" class="name">{{custom_tag | remove_first: cat_item | remove: '_'}}</label>
+            </div>
+          </li>
+          {%- endfor -%}
+          {%- endif -%}
+        </ul>
+      </div>
+      </div>
+    </div>
+    {%- endif -%}
+    {%- endfor -%}
+  </div>
+</div>
+{%- endif -%}
+{%- comment -%}----- Featured Products -----{%- endcomment -%}
+{%- if settings.sb_collection_product and collections[settings.sb_collection_product_collection].products != empty -%}
+<div class="box featured hidden-xs hidden-sm">
+  {%- if settings.sb_collection_product_heading != '' -%}
+  <h3 class="box-heading">{{settings.sb_collection_product_heading}}</h3>
+  <div class="strip-line"></div>
+  {%- endif -%}
+  {%- assign my_collection = collections[settings.sb_collection_product_collection] -%}
+  <div class="box-content box-featured product-grid">
+    {%- for product in my_collection.products limit:settings.sb_collection_product_limit -%}
+    {%- include 'product-item' -%}
+    {%- endfor -%}
+  </div>
+</div>
+{%- endif -%}
+{%- comment -%}----- Link List -----{%- endcomment -%}
+{%- if settings.sb_collection_linklist -%}
+{%- assign list_temp = settings.sb_collection_linklist_list -%}
+{%- if linklists[list_temp] != empty -%}
+{%- assign list = linklists[list_temp] -%}
+<div class="box box-no-advanced hidden-xs hidden-sm">
+  <h3 class="box-heading">{{settings.sb_collection_linklist_heading | default:list.title}}</h3>
+  <div class="strip-line"></div>
+  <div class="box-content mfilter-content">
+    <ul>
+      {%- for my_link in list.links -%}
+      <li><a href="{{my_link.url}}" title="{{my_link.title | escape}}">{{my_link.title}}</a></li>
+      {%- endfor -%}
+    </ul>
+  </div>
+</div>
+{%- endif -%}
+{%- endif -%}
+{%- comment -%}----- Custom HTML -----{%- endcomment -%}
+{%- if settings.sb_collection_html -%}
+<div class="box box-html banners hidden-xs hidden-sm">
+  {%- if settings.sb_collection_html_heading != '' -%}
+  <h3 class="box-heading">{{settings.sb_collection_html_heading}}</h3>
+  <div class="strip-line"></div>
+  {%- endif -%}
+  <div class="box-content">{{settings.sb_collection_html_content}}</div>
+</div>
+{%- endif -%}
+</div></div></div>
+<style>
+.crt_size {
+    display: none !important;
+}  
+.checkbox {
+    display: block;
+    min-height: 20px;
+    padding-left: 20px;
+    margin-bottom: 5px;
+    margin-top: 5px;
+    vertical-align: middle
+}
+{% comment %} .clearfix:after,
+.clearfix:before {
+    display: table;
+    content: " "
+}
+.clearfix:after {
+    clear: both
+} {% endcomment %}
+.hide {
+    display: none !important
+}
+.today-deals-computer6-products .is-countdown::first-child {
+    border-top: none
+}
+.product-filter {
+    background-color: #fff;
+    padding: 0;
+    margin: 0;
+    position: relative
+}
+.product-filter .list-options {
+    float: right;
+    width: auto;
+    padding: 0 0 0 30px
+}
+.product-filter .list-options .sort {
+    padding: 14px 0 12px 30px;
+    float: left;
+    width: auto;
+    position: relative
+}
+.product-filter .list-options .sort:before {
+    top: 0;
+    bottom: 0;
+    width: 1px;
+    {% comment %} border-left: 1px solid #e8e8e8; {% endcomment %}
+    content: "";
+    position: absolute;
+    margin-left: -30px
+}
+.product-filter .list-options .sort:after {
+    content: "\f078";
+    display: inline-block;
+    font: 14px/1 FontAwesome;
+    font-size: 9px;
+    text-rendering: auto;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    transition: all .2s ease-in-out;
+    -webkit-transition: all .2s ease-in-out;
+    -moz-transition: all .2s ease-in-out;
+    color: #d9121f;
+    vertical-align: top;
+    margin: 30px 0 0;
+    top: 0;
+    right: 1px;
+    position: absolute
+}
+.product-filter .list-options select {
+    width: auto;
+    background: 0 0;
+    border: none;
+    padding: 0 17px 0 0;
+    margin: 0;
+    font-size: 12px;
+    line-height: 12px;
+    font-weight: 600 !important;
+    color: #333;
+    display: inline-block;
+    vertical-align: top;
+    position: relative;
+    z-index: 1;
+    line-height: 1.6;
+    height: 45px
+}
+.box {
+    padding-top: 20px;
+    margin-top: 32px;
+    text-align: center;
+    position: relative;
+    clear: both
+}
+.mfilter-box.box {
+    margin-left: 0;
+    margin-bottom: 0;
+    margin-right: 0
+}
+.box .strip-line {
+    display: none
+}
+.box .box-content {
+    clear: both;
+    text-align: left;
+    padding: 30px 0 0
+}
+
+.mfilter-content ul {
+    list-style-type: none;
+    margin: 0;
+    padding: 0
+}
+
+.mfilter-content .column {
+    clear: both
+}
+
+.mfilter-content .column .filter_title {
+    cursor: pointer;
+    font-size: 11px;
+    text-transform: uppercase;
+    font-weight: 700;
+    padding-top: 23px
+}
+
+.mfilter-content .column:first-child .filter_title {
+    padding-top: 0;
+    border-top: none
+}
+
+.mfilter-content .column .fields {
+    padding-top: 8px;
+    padding-bottom: 0
+}
+
+.mfilter-content .column .fields li {
+    display: table
+}
+
+.mfilter-content .column .fields .field {
+    display: table-row
+}
+
+.mfilter-content .column .fields .field input,
+.mfilter-content .column .fields .field label {
+    display: table-cell;
+    padding: 1px 0 5px;
+    vertical-align: middle
+}
+
+.mfilter-content .column .fields .field input {
+    width: 14px;
+    padding-right: 4px;
+    margin: 0
+}
+
+.mfilter-content .column .fields .field label {
+    word-break: break-all;
+    padding-left: 7px;
+    margin: 0;
+    padding: 0;
+}
+
+.mfilter-content .column .fields .filter-image {
+    margin: 0 7px 7px 0;
+    float: left
+}
+
+.mfilter-content .column .fields .filter-image .field {
+    display: block;
+    padding: 2px;
+    border: 1px solid rgba(0, 0, 0, .1);
+    -webkit-transition: all .2s ease-out;
+    -moz-transition: all .2s ease-out;
+    -o-transition: all .2s ease-out;
+    -ms-transition: all .2s ease-out;
+    transition: all .2s ease-out;
+    cursor: pointer;
+    border-radius: 100px;
+    -webkit-border-radius: 100px;
+    -moz-border-radius: 100px
+}
+
+.mfilter-content .column .fields .filter-image i {
+    display: block;
+    width: 20px;
+    height: 20px;
+    padding: 0;
+    margin: 0;
+    border-radius: 100px;
+    -webkit-border-radius: 100px;
+    -moz-border-radius: 100px
+}
+
+.mfilter-content .column .fields .filter-image label {
+    padding: 0;
+    cursor: pointer
+}
+
+.btooltip {
+    position: relative
+}
+
+.btooltip:before {
+    content: "";
+    position: absolute;
+    bottom: 100%;
+    right: 50%;
+    -webkit-transform: translateX(50%);
+    -moz-transform: translateX(50%);
+    transform: translate(50%);
+    border-left: 5px solid transparent;
+    border-right: 5px solid transparent;
+    border-top: 5px solid #000;
+    margin-bottom: 5px;
+    -moz-transition: all .25s ease-out;
+    -webkit-transition: all .25s ease-out;
+    -o-transition: all .25s ease-out;
+    transition: all .25s ease-out;
+    opacity: 0;
+    visibility: hidden
+}
+
+.btooltip:after {
+    content: attr(title);
+    text-transform: none;
+    font-size: 11px;
+    font-weight: 400;
+    position: absolute;
+    right: 50%;
+    bottom: 100%;
+    background-color: #000;
+    color: #fff;
+    white-space: pre;
+    -webkit-transform: translateX(50%);
+    -moz-transform: translateX(50%);
+    transform: translate(50%);
+    margin-bottom: 10px;
+    line-height: normal;
+    padding: 2px 8px;
+    border-radius: 3px;
+    -moz-transition: all .25s ease-out;
+    -webkit-transition: all .25s ease-out;
+    -o-transition: all .25s ease-out;
+    transition: all .25s ease-out;
+    opacity: 0;
+    visibility: hidden
+}
+.btooltip:hover:after,
+.btooltip:hover:before {
+    opacity: 1;
+    visibility: visible
+}
+
+
+.box-content.mfilter-content .column:first-child .comfit {
+    margin-top: 0 !important
+}
+
+.mfilter-content .column .fields .filter-image label {
+    width: 100%;
+    padding: 0;
+    cursor: pointer;
+    display: flex;
+    gap: 10px
+}
+
+.mfilter-content .column .fields {
+    padding: 8px;
+    max-height: 110px;
+    overflow: auto
+}
+
+.mfilter-content .column .fields::-webkit-scrollbar-track {
+    -webkit-box-shadow: inset 0 0 6px rgba(255, 255, 255, .3);
+    background-color: #000;
+    border: 2px solid #333;
+    border-radius: 10px
+}
+
+.mfilter-content .column .fields::-webkit-scrollbar {
+    width: 10px;
+    border: 2px solid transparent;
+    background-image: linear-gradient(to right, #3158AC, #CF29C0);
+}
+
+.mfilter-content .column .fields::-webkit-scrollbar-thumb {
+    background-image: linear-gradient(to right, #3158AC, #CF29C0);
+    border-radius: 10px
+}
+
+.mfilter-content .column .fields .filter-image .field {
+    padding: 0
+}
+
+.mfilter-content .column .fields .filter-image {
+    float: none
+}
+
+.mfilter-content .column .fields .field {
+    gap: 6px;
+    align-items: center;
+    display: flex !important
+}
+
+.mfilter-content .column .filter_container.color .fields .field input {
+    width: 23px;
+    padding-right: 4px;
+    margin: 0;
+    height: 16px
+}
+
+.box-content.mfilter-content {
+    padding: 0 !important;
+    border: none !important;
+    margin-top: 10px !important
+}
+
+.box-content.mfilter-content .filter_title {
+    background-image: linear-gradient(to right, #3158AC, #CF29C0);
+    padding: 5px;
+    margin: 0;
+    color: #000
+}
+
+.box-content.mfilter-content .column {
+    padding: 0
+}
+
+.box.mfilter-box.box-no-advanced {
+    margin-top: 0;
+    padding-top: 0
+}
+
+.product-filter.onsidesingle .list-options {
+    float: left;
+    padding-left: 0;
+    width: 100%
+}
+
+.product-filter.onsidesingle .list-options .sort {
+    padding-left: 0;
+    width: 100%
+}
+
+.product-filter.onsidesingle .list-options select option {
+    background: #000
+}
+
+.product-filter.onsidesingle .list-options select {
+    width: 100%;
+    position: relative;
+    top: 0;
+    border: 1px solid transparent;
+    padding: 0 12px;
+    border-radius: 0;
+    margin-top: 10px;
+    color: #fff
+}
+
+.product-filter.onsidesingle .list-options .sort:after {
+    color: #CF29C0;
+    margin: 12px 10px 0 0;
+    top: 50%
+}
+
+.mfilter-content .column .fields .filter-image i {
+    background-size: 100%
+}
+
+.posifouter {
+    width: 284.75px;
+    position: relative;
+    z-index: 9
+}
+@media (max-width:1280px) {
+    .posifouter {
+        width: 100%
+    }
+}
+
+@media (max-width:991px) {
+    .box-content.mfilter-content .column {
+        margin-top: 0 !important
+    }
+
+    .posifouter {
+        position: relative !important;
+        width: 100% !important
+    }
+}
+
+@media (max-width:991px) {
+    .mfilter-content .column .filter_container .fields .field input {
+        width: 32px !important;
+        padding-right: 4px !important;
+        margin: 0 !important;
+        height: 20px !important
+    }
+}
+form#filter {
+    display: none;
+}
+@media (max-width:1000px) {
+div#sidebar {
+    margin-bottom: 50px;
+}}
+.mfilter-content .column .fields label {
+    color: #fff
+}
+
+.box-content.mfilter-content .column .comfit {
+    padding: 0;
+    border-color: #CF29C0 !important;
+    border: 1px solid;
+    border-radius: 5px;
+    margin-top: 10px
+}
+
+.innerdiv>ul>li:marker {
+    display: none
+}
+
+@media (max-width:480px) {
+    .box-content.mfilter-content .column:first-child .comfit {
+        margin-top: 0
+    }
+}
+
+.product-filter.onsidesingle .list-options .sort {
+    text-align: left
+}
+.mfilter-content .filter_title .clear {
+    background-repeat: no-repeat;
+    background-position: 0 0;
+    display: block !important;
+    float: right;
+    width: 11px;
+    height: 10px;
+    overflow: hidden;
+    margin-top: 3px;
+    margin-bottom: 3px;
+    cursor: pointer;
+    box-sizing: content-box;
+}
+.mfilter-content .filter_title .clear {
+    background-image: url(//www.partyglowz.com/cdn/shop/t/116/assets/icons.png?v=122223219906725673561755708022);
+}
+</style>
+<script>
+// Collection Filter + Sort URL Handler
+(function () {
+  'use strict';
+
+  /* -------------------------------
+   * Helpers
+   * ------------------------------- */
+
+  function getParams() {
+    return new URLSearchParams(window.location.search);
+  }
+
+  function getConstraints() {
+    const params = getParams();
+    const constraint = params.get('constraint');
+
+    if (!constraint) return [];
+
+    // URLSearchParams turns "+" into space → revert
+    return constraint.replace(/ /g, '+').split('+');
+  }
+
+  function getSortBy() {
+    const params = getParams();
+    return params.get('sort_by');
+  }
+
+  function buildURL({ constraints = null, sortBy = null }) {
+    const baseURL = window.location.pathname;
+    const params = getParams();
+
+    // Handle constraints
+    if (constraints !== null) {
+      if (constraints.length) {
+        params.set(
+          'constraint',
+          encodeURIComponent(constraints.join('+')).replace(/%2B/g, '+')
+        );
+      } else {
+        params.delete('constraint');
+      }
+    }
+
+    // Handle sort
+    if (sortBy !== null) {
+      if (sortBy && sortBy !== 'manual') {
+        params.set('sort_by', sortBy);
+      } else {
+        params.delete('sort_by');
+      }
+    }
+
+    const query = params.toString();
+    return query ? `${baseURL}?${query}` : baseURL;
+  }
+
+  /* -------------------------------
+   * UI Sync
+   * ------------------------------- */
+
+  function updateFilterStates() {
+    const constraints = getConstraints();
+
+    document
+      .querySelectorAll('.mfilter-content input[type="checkbox"]')
+      .forEach((checkbox) => {
+        const value = checkbox.value;
+        checkbox.checked = constraints.includes(value);
+
+        const field = checkbox.closest('.field');
+        if (field) {
+          field.classList.toggle('active', constraints.includes(value));
+        }
+      });
+
+    document.querySelectorAll('.comfit').forEach((group) => {
+      const hasActive = group.querySelector('.field.active');
+      const clearBtn = group.querySelector('.clear');
+      const title = group.querySelector('.filter_title');
+
+      if (!clearBtn || !title) return;
+
+      title.classList.toggle('active', !!hasActive);
+      clearBtn.style.display = hasActive ? 'inline' : 'none';
+    });
+  }
+
+  function updateSortState() {
+    const sortBy = getSortBy();
+    const select = document.querySelector('.advanced-sortby select');
+
+    if (select && sortBy) {
+      select.value = sortBy;
+    }
+  }
+
+  /* -------------------------------
+   * Event Handlers
+   * ------------------------------- */
+
+  function handleFilterChange(e) {
+    const checkbox = e.target;
+    if (checkbox.type !== 'checkbox') return;
+
+    let constraints = getConstraints();
+    const value = checkbox.value;
+
+    if (checkbox.checked) {
+      if (!constraints.includes(value)) constraints.push(value);
+    } else {
+      constraints = constraints.filter((c) => c !== value);
+    }
+
+    window.location.href = buildURL({
+      constraints: constraints,
+      sortBy: getSortBy(),
+    });
+  }
+
+  function handleClearClick(e) {
+    if (!e.target.classList.contains('clear')) return;
+
+    e.preventDefault();
+
+    const group = e.target.closest('.comfit');
+    if (!group) return;
+
+    let constraints = getConstraints();
+
+    group.querySelectorAll('input[type="checkbox"]').forEach((cb) => {
+      constraints = constraints.filter((c) => c !== cb.value);
+    });
+
+    window.location.href = buildURL({
+      constraints: constraints,
+      sortBy: getSortBy(),
+    });
+  }
+
+  function handleSortChange(e) {
+    const select = e.target;
+    if (!select.closest('.advanced-sortby')) return;
+
+    window.location.href = buildURL({
+      constraints: getConstraints(),
+      sortBy: select.value,
+    });
+  }
+
+  /* -------------------------------
+   * Init
+   * ------------------------------- */
+
+  function init() {
+    updateFilterStates();
+    updateSortState();
+
+    const filterContainer = document.querySelector('.mfilter-content');
+    if (filterContainer) {
+      filterContainer.addEventListener('change', handleFilterChange);
+      filterContainer.addEventListener('click', handleClearClick);
+    }
+
+    const sortSelect = document.querySelector('.advanced-sortby select');
+    if (sortSelect) {
+      sortSelect.addEventListener('change', handleSortChange);
+    }
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
+  }
+})(); 
+</script>

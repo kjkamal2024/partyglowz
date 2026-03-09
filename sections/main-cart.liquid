@@ -25,7 +25,93 @@
   assign checkout_button_color = settings.checkout_button_style | split: ' ' | first
   assign checkout_button_style = settings.checkout_button_style | split: ' ' | last
 -%}
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.3/jquery.min.js"></script>
+<script>
+function updateCartTotal() {
+    var total = 0;
+    // Iterate through each product row (li) specifically
+    $('.cartItems > li').each(function() {
+        // Only select the FIRST occurrence of the price in this row
+        // This prevents double counting if the price appears twice (mobile/desktop)
+        var val = $(this).find('.dynamic-line-total').first().text().replace(/[^0-9.]/g, '');
+        
+        if (val) {
+            total += parseFloat(val);
+        }
+    });
 
+    if(total > 0) {
+        $('.hulkapps-cart-original-total').text('$' + total.toFixed(2));
+    }
+}
+
+function updateCartPrices() {
+    // Step 1: Toggle afterapply visibility
+    if ($('.after_discount_price span').length === 0) {
+        $('.afterapply').hide();
+    } else {
+        $('.afterapply').show();
+    }
+
+    // Step 2: Define selectors
+    const selectors = [
+        '.hulkapps-cart-total',
+        '.afterapply:visible',
+        '.hulkapps-cart-original-total span',
+        '.line-old-price'
+    ];
+
+    let priceMap = new Map(); // value => element (first occurrence only)
+    let allFoundElements = $(); // Collection of ALL price elements found
+
+    // Step 3: Collect all valid price elements
+    selectors.forEach(sel => {
+        $(sel).each(function () {
+            // Add to master collection so we can hide EVERYTHING later
+            allFoundElements = allFoundElements.add($(this));
+
+            let text = $(this).text();
+            let value = parseFloat(text.replace(/[^0-9.]/g, ''));
+
+            if (!isNaN(value) && !priceMap.has(value)) {
+                priceMap.set(value, $(this));
+            }
+        });
+    });
+
+    // Step 4: Hide ALL price elements found (Reset state)
+    // This fixes your issue: it hides duplicates that weren't added to the Map
+    allFoundElements.removeClass('highest-price lowest-price').hide();
+
+    if (priceMap.size === 0) return;
+
+    // Step 5: Sort prices
+    let prices = Array.from(priceMap.keys()).sort((a, b) => a - b);
+    let lowest = prices[0];
+    let highest = prices[prices.length - 1];
+
+    // Step 6: If only one unique price → show it clean
+    if (lowest === highest) {
+        priceMap.get(lowest).show();
+        return;
+    }
+
+    // Step 7: Show lowest & highest only
+    priceMap.get(lowest)
+        .addClass('lowest-price')
+        .show();
+
+    priceMap.get(highest)
+        .addClass('highest-price')
+        .show();
+}
+
+
+
+$(document).ready(function () {
+    setTimeout(updateCartPrices, 8000);
+});
+</script>
 {%- if cart.item_count == 0 -%}
   <article class="cart-empty text-center w560 align-center">
     <{{ section.settings.title_size }}>{{ 'cart.empty_title' | t }}</{{ section.settings.title_size }}>
@@ -101,9 +187,9 @@
               {%- endif -%}
             </ul>
           {%- endif -%}
-          <ul class="l4ca">
+          <ul class="l4ca cartItems">
             {%- for line_item in cart.items -%}
-              <li class="{% if settings.fill_product_images %} cover{% endif %}{% unless line_item.image %} no-image{% endunless %}{% if line_item.original_line_price > line_item.final_line_price %} has-discount{% endif %}">
+              <li class="{% if settings.fill_product_images %} cover{% endif %}{% unless line_item.image %} no-image{% endunless %}{% if line_item.original_line_price > line_item.final_line_price %} has-discount{% endif %}" data-hulkapps-lineitem >
                 {%- if line_item.image -%}
                   <figure class="{% if settings.multiply_product_images == 'multiply' %}img-multiply{% elsif settings.multiply_product_images == 'multiply-bg' %}img-multiply-bg{% endif %}">
                     <picture>
@@ -135,7 +221,7 @@
                         {{- line_item.product.title }}
                       </a>
                     </h2>
-                    <p class="price s1pr mobile-only">
+                    <p class="price s1pr mobile-only" data-hulkapps-ci-price data-key='{{line_item.key}}' id="price_upd_{{ line_item.id }}" class="hulkapps-cart-item-price">
                       {%- if line_item.variant.compare_at_price > line_item.variant.price -%}
                         <span class="old-price">
                           {{- line_item.variant.compare_at_price | times: line_item.quantity | money -}}</span
@@ -160,7 +246,8 @@
                       or line_item.selling_plan_allocation
                       or line_item.properties
                     -%}
-                      <ul>
+                    <div class='hulkapps-reminder' data-key='{{line_item.key}}'></div>
+                      <ul data-hulkapps-line-properties>
                         {% if line_item.unit_price_measurement %}
                           <li>
                             {{ 'product.unit_price_label' | t }}&nbsp;
@@ -214,6 +301,12 @@
                       </p>
                     {%- endfor -%}
                   {% endif %}
+                  <div class="gmqtqf gmqtqfm_{{line_item.id}}">Buy <span class="quantitym_{{line_item.id}} spntxt"></span>  More & Get It For <span class="spntxt">$<span class="dollqan_{{line_item.id}}"></span> </span> Each.</div>
+                {% if line_item.quantity > 5 %}
+                    {% assign articlemore = true %} 
+                {% else %}
+                  {% assign articlemore = false %}
+                {%endif%}                
                 </section>
                 {% if line_item.item_components.size > 0 %}
                   <ul class="l4ca compact l4ca-bundle mobile-only">
@@ -275,27 +368,32 @@
                     </li>
                   </ul>
                 {%- endif -%}
-                <p class="price s1pr mobile-hide">
+                <p class="price s1pr mobile-hide" data-hulkapps-ci-price data-key='{{line_item.key}}' class="hulkapps-cart-item-price">
                   {%- if line_item.variant.compare_at_price > line_item.variant.price -%}
                     <span class="old-price">
                       {{- line_item.variant.compare_at_price | times: line_item.quantity | money -}}</span
                     >&nbsp;
                   {%- endif -%}
-                  {{ line_item.final_line_price | money }}
+                  {{ line_item.final_price | money }}
+                </p>
+                <p class="price s1pr mobile-hide" style="display: none;">
+                  <span  class="hulkapps-cart-item-disounted_{{ line_item.id }} dynamic-line-total">{{ line_item.final_line_price | money }}</span>
                 </p>
                 <footer>
                   <p class="input-amount">
                     <label for="qty-{{ line_item.index | plus: 1 }}" class="hidden">{{ 'cart.product.qty' | t }}</label>
                     <input
                       type="number"
+                      onkeydown="if(event.keyCode === 13) { event.preventDefault(); this.blur(); }"
                       name="updates[]"
                       id="qty-{{ line_item.index | plus: 1 }}"
-                      class="disable-on-change"
+                      class="disable-on-change updates_{{ line_item.id }}"
                       value="{{ line_item.quantity }}"
                       data-line="{{ forloop.index }}"
                       aria-label="quantity"
                       autocomplete="off"
                       form="{{ form_id }}"
+                      style="min-inline-size: {{ line_item.quantity | split: '' | size | plus: 4 }}ch;"
                       min="{{ line_item.variant.quantity_rule.min }}"
                       {% if line_item.variant.inventory_management == 'shopify'
                         and line_item.variant.inventory_policy == 'deny'
@@ -317,6 +415,9 @@
                       ><i aria-hidden="true" class="icon-trash"></i>
                       <span class="hidden">{{ 'cart.product.remove' | t }}</span></a
                     >
+                  </p>
+                  <p class="price s1pr" >
+                    <span  class="hulkapps-cart-item-disounted_{{ line_item.id }} dynamic-line-total">{{ line_item.final_line_price | money }}</span>
                   </p>
                 </footer>
               </li>
@@ -361,8 +462,323 @@
                   </ul>
                 </li>
               {%- endif -%}
+              <script class="ajaxload" type="load">
+                var getquantity_{{ line_item.id }} = parseInt($('#qty-{{ line_item.index | plus: 1 }}').val(), 10) || 0;
+
+                if (getquantity_{{ line_item.id }} > 0 && getquantity_{{ line_item.id }} < 6) {
+                  setTimeout(function() {
+                    if ($('.copuan-been-applied').length === 0) {
+                      $('.hulkapps-cart-original-total span').css('text-decoration', 'none');
+                    }
+                  }, 10000);
+
+                  {% capture less_sixq %}
+                    {{ line_item.price | money_without_currency | replace: ',', '' | times: 3 | divided_by: 100 }}
+                  {% endcapture %}
+
+                  {% capture less_six_priceq %}
+                    {{ line_item.price | money_without_currency | replace: ',', '' | minus: less_sixq }}
+                  {% endcapture %}
+
+                  {% if line_item.product.metafields.clearance.clearance and line_item.product.metafields.clearanceofferprice.clearanceofferprice %}
+                    {% assign clearanceofferprice = line_item.product.metafields.clearanceofferprice.clearanceofferprice %}
+                    {% assign current_missing = less_six_priceq | times: clearanceofferprice | divided_by: 100 %}
+                    {% assign current_w = less_six_priceq | minus: current_missing %}
+                    $('.dollqan_{{ line_item.id }}').text({{ current_w }}.toFixed(2));
+                  {% else %}
+                    $('.dollqan_{{ line_item.id }}').text({{ less_six_priceq }}.toFixed(2));
+                  {% endif %}
+
+                  $('.quantitym_{{ line_item.id }}').text(6 - getquantity_{{ line_item.id }});
+                }
+
+                else if (getquantity_{{ line_item.id }} > 5 && getquantity_{{ line_item.id }} < 12) {
+                  $('.quantitym_{{ line_item.id }}').text(12 - getquantity_{{ line_item.id }});
+
+                  {% capture less_sixq %}
+                    {{ line_item.price | money_without_currency | replace: ',', '' | times: 5 | divided_by: 100 }}
+                  {% endcapture %}
+                  {% capture less_six_priceq %}
+                    {{ line_item.price | money_without_currency | replace: ',', '' | minus: less_sixq }}
+                  {% endcapture %}
+
+                  {% if line_item.product.metafields.clearance.clearance and line_item.product.metafields.clearanceofferprice.clearanceofferprice %}
+                    {% assign current_missing = less_six_priceq | times: clearanceofferprice | divided_by: 100 %}
+                    {% assign current_w = less_six_priceq | minus: current_missing %}
+                    $('.dollqan_{{ line_item.id }}').text({{ current_w }}.toFixed(2));
+                  {% else %}
+                    $('.dollqan_{{ line_item.id }}').text({{ less_six_priceq }}.toFixed(2));
+                  {% endif %}
+                }
+
+                else if (getquantity_{{ line_item.id }} > 11 && getquantity_{{ line_item.id }} < 18) {
+                  $('.quantitym_{{ line_item.id }}').text(18 - getquantity_{{ line_item.id }});
+
+                  {% capture less_sixq %}
+                    {{ line_item.price | money_without_currency | replace: ',', '' | times: 6 | divided_by: 100 }}
+                  {% endcapture %}
+                  {% capture less_six_priceq %}
+                    {{ line_item.price | money_without_currency | replace: ',', '' | minus: less_sixq }}
+                  {% endcapture %}
+
+                  {% if line_item.product.metafields.clearance.clearance and line_item.product.metafields.clearanceofferprice.clearanceofferprice %}
+                    {% assign current_missing = less_six_priceq | times: clearanceofferprice | divided_by: 100 %}
+                    {% assign current_w = less_six_priceq | minus: current_missing %}
+                    $('.dollqan_{{ line_item.id }}').text({{ current_w }}.toFixed(2));
+                  {% else %}
+                    $('.dollqan_{{ line_item.id }}').text({{ less_six_priceq }}.toFixed(2));
+                  {% endif %}
+                }
+
+                else if (getquantity_{{ line_item.id }} > 17 && getquantity_{{ line_item.id }} < 24) {
+                  $('.quantitym_{{ line_item.id }}').text(24 - getquantity_{{ line_item.id }});
+
+                  {% capture less_sixq %}
+                    {{ line_item.price | money_without_currency | replace: ',', '' | times: 7 | divided_by: 100 }}
+                  {% endcapture %}
+                  {% capture less_six_priceq %}
+                    {{ line_item.price | money_without_currency | replace: ',', '' | minus: less_sixq }}
+                  {% endcapture %}
+
+                  {% if line_item.product.metafields.clearance.clearance and line_item.product.metafields.clearanceofferprice.clearanceofferprice %}
+                    {% assign current_missing = less_six_priceq | times: clearanceofferprice | divided_by: 100 %}
+                    {% assign current_w = less_six_priceq | minus: current_missing %}
+                    $('.dollqan_{{ line_item.id }}').text({{ current_w }}.toFixed(2));
+                  {% else %}
+                    $('.dollqan_{{ line_item.id }}').text({{ less_six_priceq }}.toFixed(2));
+                  {% endif %}
+                }
+
+                else if (getquantity_{{ line_item.id }} > 23 && getquantity_{{ line_item.id }} < 36) {
+                  $('.quantitym_{{ line_item.id }}').text(36 - getquantity_{{ line_item.id }});
+
+                  {% capture less_sixq %}
+                    {{ line_item.price | money_without_currency | replace: ',', '' | times: 8 | divided_by: 100 }}
+                  {% endcapture %}
+                  {% capture less_six_priceq %}
+                    {{ line_item.price | money_without_currency | replace: ',', '' | minus: less_sixq }}
+                  {% endcapture %}
+
+                  {% if line_item.product.metafields.clearance.clearance and line_item.product.metafields.clearanceofferprice.clearanceofferprice %}
+                    {% assign current_missing = less_six_priceq | times: clearanceofferprice | divided_by: 100 %}
+                    {% assign current_w = less_six_priceq | minus: current_missing %}
+                    $('.dollqan_{{ line_item.id }}').text({{ current_w }}.toFixed(2));
+                  {% else %}
+                    $('.dollqan_{{ line_item.id }}').text({{ less_six_priceq }}.toFixed(2));
+                  {% endif %}
+                }
+
+                else if (getquantity_{{ line_item.id }} > 35 && getquantity_{{ line_item.id }} < 48) {
+                  $('.quantitym_{{ line_item.id }}').text(48 - getquantity_{{ line_item.id }});
+
+                  {% capture less_sixq %}
+                    {{ line_item.price | money_without_currency | replace: ',', '' | times: 9 | divided_by: 100 }}
+                  {% endcapture %}
+                  {% capture less_six_priceq %}
+                    {{ line_item.price | money_without_currency | replace: ',', '' | minus: less_sixq }}
+                  {% endcapture %}
+
+                  {% if line_item.product.metafields.clearance.clearance and line_item.product.metafields.clearanceofferprice.clearanceofferprice %}
+                    {% assign current_missing = less_six_priceq | times: clearanceofferprice | divided_by: 100 %}
+                    {% assign current_w = less_six_priceq | minus: current_missing %}
+                    $('.dollqan_{{ line_item.id }}').text({{ current_w }}.toFixed(2));
+                  {% else %}
+                    $('.dollqan_{{ line_item.id }}').text({{ less_six_priceq }}.toFixed(2));
+                  {% endif %}
+                }
+
+                else if (getquantity_{{ line_item.id }} > 47 && getquantity_{{ line_item.id }} < 60) {
+                  $('.quantitym_{{ line_item.id }}').text(60 - getquantity_{{ line_item.id }});
+
+                  {% capture less_sixq %}
+                    {{ line_item.price | money_without_currency | replace: ',', '' | times: 11 | divided_by: 100 }}
+                  {% endcapture %}
+                  {% capture less_six_priceq %}
+                    {{ line_item.price | money_without_currency | replace: ',', '' | minus: less_sixq }}
+                  {% endcapture %}
+
+                  {% if line_item.product.metafields.clearance.clearance and line_item.product.metafields.clearanceofferprice.clearanceofferprice %}
+                    {% assign current_missing = less_six_priceq | times: clearanceofferprice | divided_by: 100 %}
+                    {% assign current_w = less_six_priceq | minus: current_missing %}
+                    $('.dollqan_{{ line_item.id }}').text({{ current_w }}.toFixed(2));
+                  {% else %}
+                    $('.dollqan_{{ line_item.id }}').text({{ less_six_priceq }}.toFixed(2));
+                  {% endif %}
+                }
+
+                else if (getquantity_{{ line_item.id }} > 59 && getquantity_{{ line_item.id }} < 72) {
+                  $('.quantitym_{{ line_item.id }}').text(72 - getquantity_{{ line_item.id }});
+
+                  {% capture less_sixq %}
+                    {{ line_item.price | money_without_currency | replace: ',', '' | times: 13 | divided_by: 100 }}
+                  {% endcapture %}
+                  {% capture less_six_priceq %}
+                    {{ line_item.price | money_without_currency | replace: ',', '' | minus: less_sixq }}
+                  {% endcapture %}
+
+                  {% if line_item.product.metafields.clearance.clearance and line_item.product.metafields.clearanceofferprice.clearanceofferprice %}
+                    {% assign current_missing = less_six_priceq | times: clearanceofferprice | divided_by: 100 %}
+                    {% assign current_w = less_six_priceq | minus: current_missing %}
+                    $('.dollqan_{{ line_item.id }}').text({{ current_w }}.toFixed(2));
+                  {% else %}
+                    $('.dollqan_{{ line_item.id }}').text({{ less_six_priceq }}.toFixed(2));
+                  {% endif %}
+                }
+
+                else if (getquantity_{{ line_item.id }} > 71 && getquantity_{{ line_item.id }} < 144) {
+                  $('.quantitym_{{ line_item.id }}').text(144 - getquantity_{{ line_item.id }});
+
+                  {% capture less_sixq %}
+                    {{ line_item.price | money_without_currency | replace: ',', '' | times: 17 | divided_by: 100 }}
+                  {% endcapture %}
+                  {% capture less_six_priceq %}
+                    {{ line_item.price | money_without_currency | replace: ',', '' | minus: less_sixq }}
+                  {% endcapture %}
+
+                  {% if line_item.product.metafields.clearance.clearance and line_item.product.metafields.clearanceofferprice.clearanceofferprice %}
+                    {% assign current_missing = less_six_priceq | times: clearanceofferprice | divided_by: 100 %}
+                    {% assign current_w = less_six_priceq | minus: current_missing %}
+                    $('.dollqan_{{ line_item.id }}').text({{ current_w }}.toFixed(2));
+                  {% else %}
+                    $('.dollqan_{{ line_item.id }}').text({{ less_six_priceq }}.toFixed(2));
+                  {% endif %}
+                }
+
+                if (getquantity_{{ line_item.id }} >= 144) {
+                  $('.gmqtqfm_{{ line_item.id }}').hide();
+                }
+                updateCartTotal();
+              </script>
+              <script class="ajaxload">
+              var itemId = "{{ line_item.id }}";
+
+              var price_upd  = document.getElementById("price_upd_" + itemId);
+              var qtyInput = document.querySelector(".updates_" + itemId);
+              var outputEl = document.querySelector(".hulkapps-cart-item-disounted_" + itemId);
+              var outputEl2 = document.querySelector("footer .hulkapps-cart-item-disounted_" + itemId);
+
+              var discountedEl = price_upd.querySelector(".discounted_price");
+              var originalEl = price_upd.querySelector(".original_price");
+
+              var priceText = discountedEl
+                ? discountedEl.innerText
+                : originalEl
+                  ? originalEl.innerText
+                  : "";
+
+              var unitPrice = parseFloat(priceText.replace(/[^0-9.]/g, ""));
+              var quantity = parseInt(qtyInput.value, 10);
+
+              if (unitPrice && quantity){
+
+                var total = (unitPrice * quantity).toFixed(2);
+
+                outputEl.innerText = "$" + total;
+                outputEl2.innerText = "$" + total;                
+              }
+              setTimeout(function () {
+
+                var itemId = "{{ line_item.id }}";
+
+                var price_upd  = document.getElementById("price_upd_" + itemId);
+                var qtyInput = document.querySelector(".updates_" + itemId);
+                var outputEl = document.querySelector(".hulkapps-cart-item-disounted_" + itemId);
+                var outputEl2 = document.querySelector("footer .hulkapps-cart-item-disounted_" + itemId);
+
+                var discountedEl = price_upd.querySelector(".discounted_price");
+                var originalEl = price_upd.querySelector(".original_price");
+
+                var priceText = discountedEl
+                  ? discountedEl.innerText
+                  : originalEl
+                    ? originalEl.innerText
+                    : "";
+
+                var unitPrice = parseFloat(priceText.replace(/[^0-9.]/g, ""));
+                var quantity = parseInt(qtyInput.value, 10);
+
+                if (!unitPrice || !quantity) return;
+
+                var total = (unitPrice * quantity).toFixed(2);
+
+                outputEl.innerText = "$" + total;
+                outputEl2.innerText = "$" + total;
+
+              }, 3000);
+                </script>              
             {%- endfor -%}
           </ul>
+          <div class="discount_code_box" style="display:none;">
+          <div class="hapc">	Have A Promo Code?</div>
+          <div class='hulkapps_discount_hide'>
+            <input placeholder="Have A Promo Code?" class="hulkapps_discount_code" autocomplete="off" aria-required="true" size="30" type="text" name="checkout_discount">
+            <button type="button" class="hulkapps_discount_button btn btn--primary button">Apply</button>
+          </div>
+        </div> 
+        <div class="step-wizard" role="navigation">
+          <div class="progressb">
+            <div class="progressbar empty"></div>
+            <div id="prog" class="progressbar"></div>
+          </div>
+          <ul>
+            <li class="active">
+              <span id="step1" class="toottipstep">
+                <div class="step"></div>
+                <div class="title">$0</div>
+              </span>
+            </li>
+            <li class="">
+              <span id="step2" class="toottipstep">
+                <div class="steptop">Free Shipping</div>
+                <div class="step"></div>
+                <div class="tooltiptext">Free Shipping</div>
+                <div class="title">$59.99</div>
+              </span>
+            </li>
+          </ul>
+          <div class="shipingxtcalculator">
+            <p class="clster"></p>
+          </div>
+        </div>        
+          <script>
+            function reexecuteAjaxLoadScripts() {
+              var scriptsToExecute = [];
+
+              $('script.ajaxload').each(function () {
+                scriptsToExecute.push({
+                  src: this.src,
+                  content: $(this).text()
+                });
+              });
+
+              $('script.ajaxload').remove();
+
+              scriptsToExecute.forEach(function (script) {
+                if (script.src) {
+                  $.getScript(script.src)
+                    .fail(function (e) {
+                      console.error('Failed to load script:', script.src, e);
+                    });
+                } else {
+                  try {
+                    eval(script.content);
+                  } catch (e) {
+                    console.error('Script execution error:', e);
+                  }
+                }
+              });
+            }
+            window.addEventListener('listCart', function (evt) {
+              console.log('🛒 listCart event triggered — re-executing .ajaxload scripts');
+              reexecuteAjaxLoadScripts();
+            });
+                    
+          </script>      
+          <style>
+            article.form-cart button[disabled]:not(.visible) {
+                opacity: 1 !important;
+            }
+          </style>    
           {%- if section.settings.show_order_notes and section.settings.order_notes_alignment == 'left' -%}
             <p class="input-show mobile-hide">
               <label for="note">{{ 'cart.add_note' | t }}</label>
@@ -381,13 +797,14 @@
         <aside>
           {%- assign tab_blocks = section.blocks | where: 'type', 'tab' %}
           {%- if section.settings.enable_discount_tab or tab_blocks.size > 0 -%}
+                   
             <div class="accordion-a compact cp2 base-font">
-              {%- if section.settings.enable_discount_tab -%}
-                <details>
+              {% comment %} {%- if section.settings.enable_discount_tab -%}
+                <details open>
                   <summary>
                     <span class="label">{{ 'cart.discount_code.title' | t }}</span>
                   </summary>
-                  <div>
+                  <div>                   
                     <form class="discount-form input-inline">
                       <input
                         type="text"
@@ -396,9 +813,9 @@
                         placeholder="{{ 'cart.discount_code.placeholder' | t }}"
                       >
                       <button
-                        type="submit"
+                        type="submit" class="hulkapps_discount_button"
                         {% if settings.button_style == 'inv' %}
-                          class="inv"
+                          class="inv hulkapps_discount_button"
                         {% endif %}
                       >
                         <i aria-hidden="true" class="icon-plus"></i> {{ 'cart.discount_code.submit' | t }}
@@ -412,7 +829,7 @@
                     </form>
                   </div>
                 </details>
-              {%- endif -%}
+              {%- endif -%} {% endcomment %}
               {%- for block in tab_blocks -%}
                 <details>
                   <summary>
@@ -446,9 +863,28 @@
             <hr>
           {%- endif -%}
           <ul class="l4tt m15">
-            <li>
+            {% comment %} <li>
               <span>{{ 'cart.total_products' | t }} ({{ cart.item_count }})</span>
-              {{ cart.items_subtotal_price | money }}
+              {% comment %} <span data-hulkapps-cart-total>{{ cart.total_price | money }}</span> {% endcomment %}
+              {% comment %} <span data-hulkapps-cart-total class="totle_price">{{ cart.items_subtotal_price | money }}</span> {% endcomment %}
+            <span  data-hulkapps-cart-total class="line-old-price" style="text-decoration:line-through;display:none;">{{ cart.total_price | money }}</span>
+            <span class="hulkapps-cart-original-total">
+              <span class="money">{{cart.total_price | money}}</span>
+            </span>               
+            <span class="afterapply money" style="display: none;"></span>
+            </li> {% endcomment %}
+
+            <li>
+              <span>Subtotal</span>
+              <div class="text-right col-xs-4">
+                {% comment %} <span  data-hulkapps-cart-total class="line-old-price" style="display:none;">{{ cart.total_price | money }}</span> {% endcomment %}
+                <span class="hulkapps-cart-original-total">
+                  <span class="money">{{cart.total_price | money}}</span>
+                </span>
+              </div>   
+            </li>      
+            <li>
+              <span class="afterapply money"></span>
             </li>
             {%- if cart.cart_level_discount_applications.size > 0 -%}
               {%- for discount in cart.cart_level_discount_applications -%}
@@ -470,7 +906,7 @@
             {%- if has_free_shipping_amount and cart.total_price > free_shipping_amount and cart.requires_shipping -%}
               <li class="strong overlay-lime">{{ 'cart.free_shipping' | t }}</li>
             {%- endif -%}
-            <li class="strong mobile-hide">
+            {% comment %} <li class="strong mobile-hide" data-hulkapps-cart-total>
               <span>
                 {%- if cart.taxes_included -%}
                   {{- 'cart.total_including_tax' | t -}}
@@ -479,7 +915,7 @@
                 {%- endif -%}
               </span>
               {{ cart.total_price | money }}
-            </li>
+            </li> {% endcomment %}
           </ul>
           {% if section.settings.enable_terms_checkbox and section.settings.terms_text != empty %}
             <p class="check base-font">
@@ -500,14 +936,14 @@
             <input type="hidden" name="attributes[collection_view]" value="">
             <input type="hidden" name="checkout" value="Checkout">
             <p class="link-btn wide cols m10 submit">
-              <span class="mobile-only">
+              {% comment %} <span class="mobile-only">
                 {%- if cart.taxes_included -%}
                   {{- 'cart.total_including_tax' | t -}}
                 {%- else -%}
                   {{- 'cart.total_excluding_tax' | t -}}
                 {%- endif -%}
                 : <span class="strong">{{ cart.total_price | money }}</span></span
-              >
+              > {% endcomment %}
               <button
                 type="submit"
                 class="overlay-{{ checkout_button_color }}{% if checkout_button_style == 'inv' %} inv{% endif %}"
@@ -553,7 +989,149 @@
     </fieldset>
   </article>
 {%- endif -%}
-
+<script type="load">
+$(document).ready(function() {
+    // Click handler for discount button
+    $('.hulkapps_discount_button').on("click", function() {
+        setTimeout(function() {
+            if ($(".after_discount_price").length > 0) {
+                $('.afterapply').show();
+                var appliedcoupon = $('.after_discount_price').html();
+                $('.afterapply').html(appliedcoupon);
+                
+                {% if articlemore == true %}
+                    $('.line-old-price').show();
+                {% endif %}
+                
+                if ($('.hulkapps_summary').length === 0) {
+                    $('.hulkapps-summary-line-discount-code').append('<span class="copuan-been-applied">Coupon code has been applied!</span>'); 
+                    $('.hulkapps-cart-original-total span').css('text-decoration','line-through');
+                }
+            }
+            
+            // Calculate price
+            var orprz;
+            if ($('.afterapply').html() != '') {
+                var myStringii = $('.after_discount_price').html();
+                var avoidi = '<span class="final-total">Total</span>';
+                orprz = myStringii.replace(avoidi, '');
+            } else if ($('.hulkapps-cart-total').length) {
+                orprz = $('.hulkapps-cart-total').html();
+            } else {
+                orprz = $('.line-old-price').html();
+            }
+        }, 4000);
+    });
+    
+    // Initial check on page load
+    setTimeout(function() {
+        if ($(".after_discount_price").length > 0) {
+            var appliedcoupon = $('.after_discount_price').html();
+            $('.afterapply').show();
+            $('.afterapply').html(appliedcoupon); // Changed from append to html
+            
+            {% if articlemore == true %}
+                $('.line-old-price').show();
+            {% endif %}
+            
+            if ($('.copuan-been-applied').length === 0) { // Check if not already added
+                $('.hulkapps-summary-line-discount-code').append('<span class="copuan-been-applied">Coupon code has been applied!</span>');
+                $('.hulkapps-cart-original-total span').css('text-decoration','line-through');
+            }
+        }
+        updateshipping();
+    }, 7000);
+    function updateshipping() {
+      // Calculate price for shipping progress
+      var orprz;
+      if ($('.afterapply').html() != '') {
+          var myStringii = $('.after_discount_price').html();
+          var avoidi = '<span class="final-total">Total</span>';
+          orprz = myStringii.replace(avoidi, '');
+      } else if ($('.hulkapps-cart-total').length) {
+          orprz = $('.hulkapps-cart-total').html();
+      } else {
+          orprz = $('.line-old-price').html();
+      }
+      
+      // Process price and calculate shipping
+      if (orprz) {
+          var myString = orprz;
+          var avoid = "$";
+          var newStr = myString.replace(avoid, '');
+          var avoided = newStr.replace(/,/g, '');
+          var priceValue = parseFloat(avoided);
+          
+          if (!isNaN(priceValue) && priceValue < 60) {
+              var toptalval = 60;
+              var getg = (toptalval - priceValue).toFixed(2);
+              $('.clster').html('You are only <span>$' + getg + '</span> away from <span>Free Shipping!</span>');
+          } else if (!isNaN(priceValue)) {
+              $('#prog').css('width', '100%');
+              $('#step2').parents('li').addClass('active');
+              $('#step2 .tooltiptext').css('visibility', 'visible');
+              $('.clster').html('Congratulations! Your Order Qualifies For <span>Free Shipping!</span>');
+          }
+      }
+  }
+    window.addEventListener("listCart", function(evt) {
+      setTimeout(function() {
+        if ($(".after_discount_price").length > 0) {
+            $('.afterapply').show();
+            var appliedcoupon = $('.after_discount_price').html();
+            $('.afterapply').html(appliedcoupon);
+            
+            $('.line-old-price').show();
+            
+            if ($('.hulkapps_summary').length === 0) {
+                $('.hulkapps-summary-line-discount-code').append('<span class="copuan-been-applied">Coupon code has been applied!</span>'); 
+                $('.hulkapps-cart-original-total span').css('text-decoration','line-through');
+            }
+        }
+        
+        // Calculate price
+        var orprz;
+        if ($('.afterapply').html() != '') {
+            var myStringii = $('.after_discount_price').html();
+            var avoidi = '<span class="final-total">Total</span>';
+            orprz = myStringii.replace(avoidi, '');
+        } else if ($('.hulkapps-cart-total').length) {
+            orprz = $('.hulkapps-cart-total').html();
+        } else {
+            orprz = $('.line-old-price').html();
+        }        
+        updateshipping();
+      }, 7000);
+    });
+    // Close button handler
+    $(document).on('click', '.close-tag', function() {
+        $('.afterapply, .line-old-price').hide();
+        $('.copuan-been-applied').remove();
+        
+        {% if articlemore == false %}
+            $('.hulkapps-cart-original-total span').css('text-decoration', 'none');
+        {% endif %}
+    });
+});
+</script>
+<script type="load">
+	$('.add').click(function () {
+		$(this).prev().val(+$(this).prev().val() + 1);
+	});
+	$('.sub').click(function () {
+		if ($(this).next().val() > 0) {
+			$(this).next().val(+$(this).next().val() - 1);
+		}
+	});
+</script>
+<style>
+  span.copuan-been-applied {
+      color: #0cd90c;
+  }
+  span.copuan-been-applied + span.copuan-been-applied {
+      display: none;
+  }
+</style>    
 {% schema %}
 {
   "name": "t:main.cart.name",

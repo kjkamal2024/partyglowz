@@ -43,9 +43,13 @@
         {%- if customer.default_address -%}<li><span>{{ 'customer.account.address' | t }}</span> {% if customer.default_address.company != empty %}{{ customer.default_address.company }}<br>{% endif %}{{ customer.default_address.street }}<br> {{ customer.default_address.zip }} {{ customer.default_address.city }}<br> {{ customer.default_address.country }}</li>{%- endif -%}
       </ul>
     </div>
+    <p style="margin-bottom: 0px;">
+      <a href="/account/login#recover" class="strong">Reset Password&nbsp;<i aria-hidden="true" class="icon-chevron-right"></i></a>
+    </p>
     <p>
       <a href="{{ routes.account_addresses_url }}" class="strong">{{ 'customer.account.manage_addresses' | t }}&nbsp;<i aria-hidden="true" class="icon-chevron-right"></i></a>
     </p>
+    {% comment %} <p class="m0 link-btn"><a href="/account/logout" class="overlay-primary inline strong"><span>LOGOUT</span></a></p> {% endcomment %}
     {% assign app_blocks = section.blocks | where: "type", "@app" %}
     {% for app_block in app_blocks %}
       {% render app_block %}
@@ -130,7 +134,9 @@
     -%}
   {%- endpaginate -%}
 {%- endif -%}
-
+<div class="logout_btn"> 
+   <p class="m0 link-btn"><a href="/account/logout" class="overlay-primary inline strong"><span>LOGOUT</span></a></p>
+</div>
 {% schema %}
 {
   "name": "t:main.account_dashboard.name",

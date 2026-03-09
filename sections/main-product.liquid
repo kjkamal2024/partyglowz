@@ -269,6 +269,14 @@
                 </footer>
             {%- endif %}
         {%- endif %}
+        <div class="cideoinpr" >    
+            {% assign external_videos = product.media | where: 'media_type', 'external_video' %}
+              {% if external_videos or product.title contains "Foam Stick"  %}      
+                    <div class="morethentwo">
+                      {%- include "product-video-slide" -%}  
+                    </div>        
+            {% endif %} 
+        </div> 
     </div>
     {%- assign has_model = product.media | where: "media_type", "model" | first -%}
     {%- if has_model -%}
@@ -297,6 +305,211 @@
                 {%- case block.type -%}
                 {%- when '@app' -%}
                     {% render block %}
+                {%- when 'pricingdetails' -%}
+                  <style>
+                    table.showpricefilter tr:nth-child(2n)>td {
+                        background: transparent;
+                    }                    
+                    table.hulkapps-table .hulkapps-price {font-size:0;}
+                    table.hulkapps-table .hulkapps-price span{font-size:16px;}
+                    
+                    table.hulkapps-table tbody tr:nth-child(1) .hulkapps-price span:first-child {
+                        font-size: 0;
+                    }
+              {% comment %} table.hulkapps-table tbody tr:nth-child(1) .hulkapps-price span:after{content:'{{- current_variant.price | money  -}}'; font-size:16px;} {% endcomment %}
+                  </style>
+                  <div class="hulkapps-volumes"></div>
+                  {% assign tags_string = product.tags | join: ',' %}
+                  {% unless tags_string contains 'LED Foam Baton' %}
+                    <table class="showpricefilter">
+                      <tr class="ocerlaptablemobile">
+                        <th scope="col qul">Quantity</th>
+                        <td>1+</td>
+                        <td>6+</td>
+                        <td>12+</td>
+                        <td>18+</td>
+                        <td>24+</td>
+                        <td>36+</td>
+                        <td>48+</td>
+                        <td>60+</td>
+                        <td>72+</td>
+                        <td style="text-align:center;">144+</td>
+                      </tr>
+
+                      <tr {% if product.metafields.clearance.clearance and product.metafields.clearanceofferprice.clearanceofferprice %}class="strikeline"{% endif %}>
+                        <th data-label="Quantity"><span class="pprcol">Price Per Pack</span></th>
+
+                        <td data-label="1+">
+                          <span class="pprcol">
+                            $<span class="sixqa">{{ current_variant.price | money_without_currency | replace: ',', '' }}</span>
+                          </span>
+                        </td>
+
+                        {%- comment -%} 6+ Pricing {%- endcomment -%}
+                        {% capture less_sixq %}{{ current_variant.price | money_without_currency | replace: ',', '' | times: 3 | divided_by: 100 }}{% endcapture %}
+                        {% capture less_six_priceq %}{{ current_variant.price | money_without_currency | replace: ',', '' | minus: less_sixq }}{% endcapture %}
+                        <td data-label="6+">
+                          <span class="pprcol">$<span class="sixq"></span></span>
+                        </td>
+
+                        {%- comment -%} 12+ Pricing {%- endcomment -%}
+                        {% capture less_sixw %}{{ current_variant.price | money_without_currency | replace: ',', '' | times: 5 | divided_by: 100 }}{% endcapture %}
+                        {% capture less_six_pricew %}{{ current_variant.price | money_without_currency | replace: ',', '' | minus: less_sixw }}{% endcapture %}
+                        <td data-label="12+">
+                          <span class="pprcol">$<span class="sixw"></span></span>
+                        </td>
+
+                        {%- comment -%} 18+ Pricing {%- endcomment -%}
+                        {% capture less_sixe %}{{ current_variant.price | money_without_currency | replace: ',', '' | times: 6 | divided_by: 100 }}{% endcapture %}
+                        {% capture less_six_pricee %}{{ current_variant.price | money_without_currency | replace: ',', '' | minus: less_sixe }}{% endcapture %}
+                        <td data-label="18+">
+                          <span class="pprcol">$<span class="sixe"></span></span>
+                        </td>
+
+                        {%- comment -%} 24+ Pricing {%- endcomment -%}
+                        {% capture less_sixr %}{{ current_variant.price | money_without_currency | replace: ',', '' | times: 7 | divided_by: 100 }}{% endcapture %}
+                        {% capture less_six_pricer %}{{ current_variant.price | money_without_currency | replace: ',', '' | minus: less_sixr }}{% endcapture %}
+                        <td data-label="24+">
+                          <span class="pprcol">$<span class="sixr"></span></span>
+                        </td>
+
+                        {%- comment -%} 36+ Pricing {%- endcomment -%}
+                        {% capture less_sixt %}{{ current_variant.price | money_without_currency | replace: ',', '' | times: 8 | divided_by: 100 }}{% endcapture %}
+                        {% capture less_six_pricet %}{{ current_variant.price | money_without_currency | replace: ',', '' | minus: less_sixt }}{% endcapture %}
+                        <td data-label="36+">
+                          <span class="pprcol">$<span class="sixt"></span></span>
+                        </td>
+
+                        {%- comment -%} 48+ Pricing {%- endcomment -%}
+                        {% capture less_sixy %}{{ current_variant.price | money_without_currency | replace: ',', '' | times: 9 | divided_by: 100 }}{% endcapture %}
+                        {% capture less_six_pricey %}{{ current_variant.price | money_without_currency | replace: ',', '' | minus: less_sixy }}{% endcapture %}
+                        <td data-label="48+">
+                          <span class="pprcol">$<span class="sixy"></span></span>
+                        </td>
+
+                        {%- comment -%} 60+ Pricing {%- endcomment -%}
+                        {% capture less_sixu %}{{ current_variant.price | money_without_currency | replace: ',', '' | times: 11 | divided_by: 100 }}{% endcapture %}
+                        {% capture less_six_priceu %}{{ current_variant.price | money_without_currency | replace: ',', '' | minus: less_sixu }}{% endcapture %}
+                        <td data-label="60+">
+                          <span class="pprcol">$<span class="sixu"></span></span>
+                        </td>
+
+                        {%- comment -%} 72+ Pricing {%- endcomment -%}
+                        {% capture less_sixi %}{{ current_variant.price | money_without_currency | replace: ',', '' | times: 13 | divided_by: 100 }}{% endcapture %}
+                        {% capture less_six_pricei %}{{ current_variant.price | money_without_currency | replace: ',', '' | minus: less_sixi }}{% endcapture %}
+                        <td data-label="72+">
+                          <span class="pprcol">$<span class="sixi"></span></span>
+                        </td>
+
+                        {%- comment -%} 144+ Pricing {%- endcomment -%}
+                        {% capture less_sixo %}{{ current_variant.price | money_without_currency | replace: ',', '' | times: 17 | divided_by: 100 }}{% endcapture %}
+                        {% capture less_six_priceo %}{{ current_variant.price | money_without_currency | replace: ',', '' | minus: less_sixo }}{% endcapture %}
+                        <td data-label="144+" style="text-align:center;">
+                          <span class="pprcol">$<span class="sixo"></span></span>
+                        </td>
+                      </tr>
+
+                      {% if product.metafields.clearance.clearance and product.metafields.clearanceofferprice.clearanceofferprice %}
+                        <tr>
+                          <th><span class="pprcol">Clearance Price</span></th>
+
+                          {% assign clearanceofferprice = product.metafields.clearanceofferprice.clearanceofferprice %}
+
+                          <td>
+                            {% assign current_one = current_variant.price | money_without_currency | replace: ',', '' | times: clearanceofferprice | divided_by: 100 %}
+                            {% assign current_q = current_variant.price | money_without_currency | replace: ',', '' | minus: current_one %}
+                            $<span class="current_q"></span>
+                          </td>
+
+                          <td>
+                            {% assign current_missing = less_six_priceq | times: clearanceofferprice | divided_by: 100 %}
+                            {% assign current_w = less_six_priceq | minus: current_missing %}
+                            $<span class="current_w"></span>
+                          </td>
+
+                          <td>
+                            {% assign current_two = less_six_pricew | times: clearanceofferprice | divided_by: 100 %}
+                            {% assign current_e = less_six_pricew | minus: current_two %}
+                            $<span class="current_e"></span>
+                          </td>
+
+                          <td>
+                            {% assign current_three = less_six_pricee | times: clearanceofferprice | divided_by: 100 %}
+                            {% assign current_r = less_six_pricee | minus: current_three %}
+                            $<span class="current_r"></span>
+                          </td>
+
+                          <td>
+                            {% assign current_four = less_six_pricer | times: clearanceofferprice | divided_by: 100 %}
+                            {% assign current_t = less_six_pricer | minus: current_four %}
+                            $<span class="current_t"></span>
+                          </td>
+
+                          <td>
+                            {% assign current_five = less_six_pricet | times: clearanceofferprice | divided_by: 100 %}
+                            {% assign current_y = less_six_pricet | minus: current_five %}
+                            $<span class="current_y"></span>
+                          </td>
+
+                          <td>
+                            {% assign current_six = less_six_pricey | times: clearanceofferprice | divided_by: 100 %}
+                            {% assign current_u = less_six_pricey | minus: current_six %}
+                            $<span class="current_u"></span>
+                          </td>
+
+                          <td>
+                            {% assign current_seven = less_six_priceu | times: clearanceofferprice | divided_by: 100 %}
+                            {% assign current_i = less_six_priceu | minus: current_seven %}
+                            $<span class="current_i"></span>
+                          </td>
+
+                          <td>
+                            {% assign current_eight = less_six_pricei | times: clearanceofferprice | divided_by: 100 %}
+                            {% assign current_o = less_six_pricei | minus: current_eight %}
+                            $<span class="current_o"></span>
+                          </td>
+
+                          <td style="text-align:center;">
+                            {% assign current_nine = less_six_priceo | times: clearanceofferprice | divided_by: 100 %}
+                            {% assign current_p = less_six_priceo | minus: current_nine %}
+                            $<span class="current_p"></span>
+                          </td>
+                        </tr>
+                      {% endif %}
+                    </table>
+                  {% endunless %}
+
+                  <div class="guhead-extranote nobortt">
+                    For large quantities, please email:
+                    <a style="color:#92d00b;" href="mailto:sales@partyglowz.com">sales@partyglowz.com</a>
+                  </div>
+
+                  <p class="guhead"><b>The More You Order, The Lower The Unit Price!</b></p>
+                  <div>
+                        {% if product.metafields.productrela != blank %}
+                    <div class="guhead-extranote" style="color: #ef851c !important; margin-bottom: 10px;margin-top: 5px; font-size: 15px !important; font-weight: 700;">Also available in these colors</div>
+                        {% assign producturls = product.metafields.productrela.productrelate %}
+                        {% for producturl in producturls %}
+                        {% assign i = forloop.index0 %}
+                        {% assign someProduct = all_products[producturl] %}
+                        {% if someProduct.available != blank %}
+                        {% if product.metafields.productrela.relatedproductcolor[i] != '' %}
+                        {% assign irwt = product.metafields.productrela.relatedproductcolor[i] %}
+                        {% assign irwtopn = '.png' %}
+                    <a href="{{ product.metafields.productrela.productrelate[i] }}" class="prorelatcol"
+                        style="background-color:{{ product.metafields.productrela.relatedproductcolor[i] }};background-image:url({{ irwt | append: irwtopn | remove: "
+                        #" | asset_url }})"> </a>
+                        {%else%}
+                    <a href="{{ product.metafields.productrela.productrelate[i] }}" class="prorelatcol"
+                        style="background:linear-gradient(45deg,#fa01ff, #0afafd , #f4fe12, red);"> </a>
+
+                        {%endif%}
+                        {%endif%}
+                        {% endfor %}
+                        {% endif %}
+                </div>
+                  <div style="color: #ef851c !important; margin-top: 5px; font-size: 15px !important; font-weight: 700;" class="guhead-extranote"> {{product.metafields.product_extra_des.product_extra_des_key}} </div>
+                  <div></div>
                 {%- when 'spacer' -%}
                     <div class="module-spacer" style="margin-bottom:{{ block.settings.height }}px;" {{ block.shopify_attributes }}></div>
                 {%- when 'custom_liquid' -%}
@@ -718,7 +931,10 @@
                         {%- if current_variant.compare_at_price > current_variant.price -%}
                             <span class="old-price">{{ current_variant.compare_at_price | money }}</span>&nbsp;
                         {%- endif -%}
-                        {{ current_variant.price | money }}{% if block.settings.show_tax %} {% if cart.taxes_included %}{{ 'product.including_tax' | t }}{% else %}{{ 'product.excluding_tax' | t }}{% endif %}{% endif %}
+                        {{ current_variant.price | money }}
+                        {% comment %}
+                        {% if block.settings.show_tax %} {% if cart.taxes_included %}{{ 'product.including_tax' | t }}{% else %}{{ 'product.excluding_tax' | t }}{% endif %}{% endif %}
+                        {% endcomment %} 
                         {%- if current_variant.unit_price_measurement -%}
                             <span class="small">{{ 'product.unit_price_label' | t }}{{ current_variant.unit_price | unit_price_with_measurement: current_variant.unit_price_measurement }}</span>
                         {%- endif -%}
@@ -753,11 +969,41 @@
                           assign show_dynamic_buybutton = false
                         endif
                     -%}
-                    {%- form 'product', product, id: form_id, class: form_class, autocomplete: "off" -%}
+                    {%- form 'product', product, id: form_id, class: form_class, autocomplete: "off", onkeydown: 'if(event.keyCode === 13) { event.preventDefault(); return false; }' -%}
                         <input type="hidden" name="id" value="{{ current_variant.id }}" class="product-variant-id">
                         {%- if gift_card_recipient_feature_active -%}
                             {%- render 'gift-card-recipient-form', product: product, form: form, section: section -%}
                         {%- endif -%}
+
+                        {% if product.metafields.customizespace.customizekey == 1%}
+                          <div class="upload-lifts"></div>
+                          {% if product.metafields.customizefields.customizefields == 'File' %}
+                            <style>.upload-lifts .cl-upload--input-fields{display:none;} </style>
+                            <script> 
+                              $(document).ready(function(){ 
+                                  setTimeout(function(){
+                                  $('.cl-upload--input').remove(); 
+                                  $('.cl-upload--input').removeAttr('required');
+                                  }, 3000);
+                                });
+                            </script>
+                          {% endif %}
+                          {% if product.metafields.customizefields.customizefields == 'Message' %}
+                            <style> .upload-lifts .filepond--root.cl-upload--area.filepond--hopper, .upload-lifts .cl-upload--label{display:none !important;}.upload-lifts .cl-upload--input-fields .cl-upload--label{display:block !important;}  </style>
+                          {% endif %}
+                            <script>
+                              $(document).ready(function(){ 
+                                setTimeout(function(){
+
+                              $(".filepond--browser").change(function() {
+                                  
+                                $('.cl-upload--input').removeAttr('required');     
+                            });
+                                  }, 2000);
+                              });
+                            </script>
+                        {% endif %}    
+
                         <div class="submit m10 {% unless current_variant.available %}unavailable{% endunless %}" {{ block.shopify_attributes }}>
                           <span class="input-amount f8pr-amount" {% unless block.settings.show_amount_selection -%}style="display:none;"{% endunless %}>
                               <label for="quantity" class="hidden">{{ 'product.form.quantity' | t }}</label>
@@ -774,8 +1020,8 @@
                           <div class="f8pr-button wide">
                           {%- if current_variant == null -%}
                               <button type="submit" disabled class="disabled visible overlay-unavailable_buy_button{% if block.settings.button_style == 'inv' %} inv{% endif %}">{{ 'product.form.unavailable' | t }}</button>
-                          {%- elsif preorder -%}
-                              <button type="submit" class="overlay-preorder{% if block.settings.button_style == 'inv' %} inv{% endif %}">{{ block.settings.preorder_button_text }}</button>
+                          {% comment %} {%- elsif preorder -%}
+                              <button type="submit" class="overlay-preorder{% if block.settings.button_style == 'inv' %} inv{% endif %}">{{ block.settings.preorder_button_text }}</button> {% endcomment %}
                           {%- elsif current_variant.available -%}
                               <button type="submit" class="overlay-buy_button{% if block.settings.button_style == 'inv' %} inv{% endif %}">{{ 'product.form.add_to_cart' | t }}</button>
                           {%- else -%}
@@ -786,7 +1032,68 @@
                         </div>
                         {%- if show_dynamic_buybutton -%}
                             <div class="overlay-dynamic_buy_button {{ block.settings.button_style_dynamic_buybutton }}-btn">
-                                {{ form | payment_button }}
+                                {% comment %} {{ form | payment_button }} {% endcomment %}
+                            <button type="button" class="btn product-form__cart-submit btn--secondary-accent" data-buy-now>
+                              <span>Buy now</span>
+                            </button>
+
+                            <script>
+                              document.querySelector('[data-buy-now]').addEventListener('click', () => {
+                                document.querySelector('[data-buy-now]').classList.add('loading');
+                                const addToCartForm = document.querySelector('form.f8pr.f8pr-buy-button');
+
+                                if (!addToCartForm) {
+                                  console.error("Add to Cart form not found on page.");
+                                  return;
+                                }
+
+                                const formData = new FormData(addToCartForm);
+
+                                // First, clear the cart
+                                fetch(window.Shopify.routes.root + 'cart/clear.js', {
+                                  method: 'POST',
+                                  headers: {
+                                    'Content-Type': 'application/json'
+                                  }
+                                })
+                                .then(() => {
+                                  // Then add the product to the now-empty cart
+                                  return fetch(window.Shopify.routes.root + 'cart/add.js', {
+                                    method: 'POST',
+                                    body: formData,
+                                    headers: {
+                                      'Accept': 'application/json'
+                                    }
+                                  });
+                                })
+                                .then(response => response.json())
+                                .then(data => {
+                                  // Redirect to checkout immediately after adding
+                                  window.location.href = '/checkout';
+                                })
+                                .catch(error => {
+                                  console.error('Error:', error);
+                                });
+                              });
+                            </script>
+                            <style>
+                                button.btn.product-form__cart-submit.btn--secondary-accent:before {
+                                    background-image: linear-gradient(to bottom right, #3556AC, #C22CBE) !important;
+                                    min-height: 50px !important;
+                                    display: flex;
+                                    align-items: center;
+                                    min-width: 160px !important;
+                                    justify-content: center;
+                                    border-radius: 5px !important;
+                                    font-weight: normal;
+                                }
+                                button.btn.product-form__cart-submit.btn--secondary-accent {
+                                    text-transform: uppercase;
+                                    font-weight: normal;
+                                    font-size: 16px;
+                                    width: 100%;
+                                }                              
+                            </style>
                             </div>
                         {%- endif -%}
                         <ul class="f8pr-preorder l4al inline{% unless preorder and preorder_label %} m0{% endunless %}">
@@ -1004,7 +1311,7 @@
                     {%- if current_variant.requires_shipping -%}
                         {% assign set_hidden = false %}
                         {% if current_variant.available == false and settings.shipping_timer_show_unavailable == false %}{% assign set_hidden = true %}{% endif %}
-                        <ul class="l4us f8pr-shipping-timer"{% if preorder or set_hidden %} style="height: 0; opacity: 0; visibility: hidden; "{% endif %} {{ block.shopify_attributes }}>
+                        <ul class="ships_timimg l4us f8pr-shipping-timer"{% if preorder or set_hidden %} style="height: 0; opacity: 0; visibility: hidden; "{% endif %} {{ block.shopify_attributes }}>
                             {%- render 'shipping-timer' -%}
                         </ul>
                     {%- endif -%}
@@ -1323,8 +1630,214 @@
       --main_h6: var(--mob_{{ section.settings.mobile_tabs_title_size }});
     }
   }
-{% endstyle %}
+  .cideoinpr .product-single__media {
+    padding-top: 5px !important
+  }
+  .cideoinpr {
+    width: 100%;
+    padding-left: 120px;
+    margin-top: 40px
+  }
+  .videothumb,
+  .videothumboutwe {
+    height: 270px;
+    position: absolute;
+    left: 0;
+    width: 90px;
+    overflow: hidden
+  }
+  .videothumb iframe {
+    height: 90px !important
+  }
+  .thumnailsside {
+    position: relative
+  }
+  .videothumboutwe i {
+    text-align: center;
+    font-size: 24px;
+    position: absolute;
+    cursor: pointer;
+    z-index: 9999;
+    left: 50%;
+    color: rgba(0, 0, 0, .8);
+    padding: 0 12px;
+    background: rgba(255, 255, 255, .5);
+    margin-left: -20px
+  }
+  .videothumboutwe i.fa-chevron-up {
+    top: 0
+  }
+  .videothumboutwe i.fa-chevron-down {
+    bottom: 0;
+    top:unset 
+  }
 
+
+{% endstyle %}
+<script type="load">				
+  var numq = {{less_six_priceq}};  	
+  $('.sixq').append(numq.toFixed(2));
+  
+    var numw = {{less_six_pricew  }};  	
+  $('.sixw').append(numw.toFixed(2));
+  
+    var nume = {{less_six_pricee }};  	
+  $('.sixe').append(nume.toFixed(2));
+  
+    var numr = {{less_six_pricer  }};  	
+  $('.sixr').append(numr.toFixed(2));
+  
+    var numt = {{less_six_pricet  }};  	
+  $('.sixt').append(numt.toFixed(2));
+  
+    var numy = {{less_six_pricey  }};  	
+  $('.sixy').append(numy.toFixed(2));
+    
+  var numu = {{less_six_priceu  }};  
+  $('.sixu').append(numu.toFixed(2));
+  
+    var numi = {{less_six_pricei  }};  
+  $('.sixi').append(numi.toFixed(2));
+  
+    var numo = {{less_six_priceo  }};  	
+  $('.sixo').append(numo.toFixed(2));
+
+    {% if product.metafields.clearance.clearance and product.metafields.clearanceofferprice.clearanceofferprice %}
+
+  var current_q = {{current_q}};
+  $('.current_q').append(current_q.toFixed(2));
+
+  var current_w = {{current_w}};
+  $('.current_w').append(current_w.toFixed(2));
+ 
+  var current_e = {{current_e}};
+  $('.current_e').append(current_e.toFixed(2));
+  
+var current_r = {{current_r}};
+  $('.current_r').append(current_r.toFixed(2));
+
+var current_t = {{current_t}};
+  $('.current_t').append(current_t.toFixed(2));
+
+var current_y = {{current_y}};
+  $('.current_y').append(current_y.toFixed(2));
+
+var current_u = {{current_u}};
+  $('.current_u').append(current_u.toFixed(2));
+
+var current_i = {{current_i}};
+  $('.current_i').append(current_i.toFixed(2));
+
+var current_o = {{current_o}};
+  $('.current_o').append(current_o.toFixed(2));
+
+  var current_p = {{current_p}};
+  $('.current_p').append(current_p.toFixed(2));
+ {% endif %}
+  
+  $('#quantity, .quantity').bind('change', function(event) {
+
+    var quantval = $('#quantity').val();
+    if(quantval > 0 &&  quantval < 6 )
+    {
+      $('p.f8pr-price.price').text('${{- product.price_min | money_without_currency  -}}');
+    }
+    else if(quantval > 5 && quantval < 12 )
+    {
+      $('p.f8pr-price.price').text('$'+$('.sixq').html());
+    }
+    else if(quantval > 11 && quantval < 18 )
+    {
+      $('p.f8pr-price.price').text('$'+numw.toFixed(2));
+    }
+    else if(quantval > 17 && quantval < 24 )
+    {
+      $('p.f8pr-price.price').text('$'+nume.toFixed(2));
+    }
+    else if(quantval > 23 && quantval < 36 )
+    {
+      $('p.f8pr-price.price').text('$'+numr.toFixed(2));
+    }
+    else if(quantval > 35 && quantval < 48 )
+    {
+      $('p.f8pr-price.price').text('$'+numt.toFixed(2));
+    }
+    else if(quantval > 47 && quantval < 60 )
+    {
+      $('p.f8pr-price.price').text('$'+numy.toFixed(2));
+    }
+    else if(quantval > 59 && quantval < 72 )
+    {
+      $('p.f8pr-price.price').text('$'+numu.toFixed(2));
+    }
+    else if(quantval > 71 && quantval < 144 )
+    {
+      $('p.f8pr-price.price').text('$'+numi.toFixed(2));
+    }
+    else if(quantval > 143 )
+    {
+      $('p.f8pr-price.price').text('$'+numo.toFixed(2));
+    }
+    
+  });
+    
+    $('.single-option-selector').on('change', function() {
+      	setTimeout(function(){
+      var myStringq  = $('#ProductPrice-product-template .money').html();
+     var myStringa = myStringq.replace('$','');
+
+           $('.sixqa').html(myStringa);
+      // 5
+          var ntoa  = myStringa * 3;
+         var devda  = ntoa / 100;
+          var ttla = myStringa - devda;
+          $('.sixq').html(ttla.toFixed(2));
+          // 6
+          var ntob  = myStringa * 5;
+         var devdb  = ntob / 100;
+          var ttlb = myStringa - devdb;
+          $('.sixw').html(ttlb.toFixed(2));
+          // 7
+          var ntoc  = myStringa * 6;
+         var devdc  = ntoc / 100;
+          var ttlc = myStringa - devdc;
+          $('.sixe').html(ttlc.toFixed(2));
+          // 8
+          var ntod  = myStringa * 7;
+         var devdd  = ntod / 100;
+          var ttld = myStringa - devdd;
+          $('.sixr').html(ttld.toFixed(2));
+          // 9
+          var ntoe  = myStringa * 8;
+         var devde  = ntoe / 100;
+          var ttle = myStringa - devde;
+          $('.sixt').html(ttle.toFixed(2));
+          // 10
+          var ntof  = myStringa * 9;
+         var devdf  = ntof / 100;
+          var ttlf = myStringa - devdf;
+          $('.sixy').html(ttlf.toFixed(2));
+          // 11
+          var ntog  = myStringa * 11;
+         var devdg  = ntog / 100;
+          var ttlg = myStringa - devdg;
+          $('.sixu').html(ttlg.toFixed(2));
+          // 12
+          var ntoh  = myStringa * 13;
+         var devdh  = ntoh / 100;
+          var ttlh = myStringa - devdh;
+          $('.sixi').html(ttlh.toFixed(2));
+           // 13
+          var ntoi  = myStringa * 17;
+         var devdi  = ntoi / 100;
+          var ttli = myStringa - devdi;
+          $('.sixo').html(ttli.toFixed(2));
+          }, 3000);
+      
+      
+    });
+   
+</script>
 {% schema %}
 {
   "name": "t:main.product.name",
@@ -2359,6 +2872,10 @@
           "content": "t:main.product.blocks.inventory.settings.paragraph"
         }
       ]
+    },
+    {
+      "type": "pricingdetails",
+      "name": "Pricing Details"
     },
     {
       "type": "price",

@@ -1,0 +1,219 @@
+{%- if request.page_type == 'product' -%}
+  {%- assign days_product_price_valid_until = 10 | times: 86400 -%}
+  {%- assign gtin_option = 'gtin' -%}
+  {%- if product.selected_or_first_available_variant.barcode != blank -%}
+    {%- assign is_barcode_available = true -%}
+    {%- assign gtin_string_length = product.selected_or_first_available_variant.barcode | size -%}
+    {%- if gtin_string_length == 8 or gtin_string_length == 12 or gtin_string_length == 13 or gtin_string_length == 14 -%}
+      {%- assign is_valid_gtin_length = true -%}
+      {%- assign gtin_option = gtin_option | append: gtin_string_length -%}
+    {%- endif -%}
+  {%- endif -%} 
+  {%- assign has_reviews = false -%}
+  {%- assign rating_value = blank -%}
+  {%- assign review_count = blank -%}
+  {%- if product.metafields.spr.reviews != blank -%}
+    {%- assign rating_value_review_array = product.metafields.spr.reviews | split: 'meta itemprop="ratingValue" content="' -%}
+    {%- assign rating_value_arr = rating_value_review_array[1] |split: '"' -%}
+    {%- assign rating_value = rating_value_arr[0] -%}
+    {%- assign review_count_str_array = product.metafields.spr.reviews | split: 'meta itemprop="reviewCount" content="' -%}
+    {%- assign review_count_arr = review_count_str_array[1] | split: '"' -%}
+    {%- assign review_count = review_count_arr[0] -%}
+    {%- unless review_count == blank -%}
+      {%- assign has_reviews = true -%}
+    {%- endunless -%}
+  {%- endif -%}
+  
+  {%- capture product_group_schema -%}
+  {
+    "@context": "http://schema.org",
+    "@type": "ProductGroup",
+    "name": {{ product.title | json }},
+    "url": "{{ shop.url }}{{ product.url }}",
+    "productGroupID": "{{ product.id }}",
+    "image": {
+      "@type": "ImageObject",
+      "url": "https:{{ product.featured_image | img_url: '1024x' }}",
+      "width": "1024",
+      "height": "1024"
+    },
+    "hasVariant": [
+      {%- for variant in product.variants -%}
+      {
+        "@type": "Product",
+        "@id": "{{ shop.url }}{{ variant.url }}#product",
+        "name": {{ product.title | append: ' - ' | append: variant.title | json }},
+        "sku": {{ variant.sku | json }},
+        "url": "{{ shop.url }}{{ variant.url }}",
+        {%- if variant.image -%}
+        "image": {
+          "@type": "ImageObject",
+          "url": "https:{{ variant.image | img_url: '1024x' }}",
+          "width": "1024",
+          "height": "1024"
+        },
+        {%- endif -%}
+        "offers": {
+          "@type": "Offer",
+          "price": "{{ variant.price | money_without_currency | replace:',','' }}",
+          "priceCurrency": {{ shop.currency | json }},
+          "priceValidUntil": "{{ 'now' | date: '%s' | plus: days_product_price_valid_until | date: '%Y-%m-%d'}}",
+          "availability": {%- if variant.available -%}"https://schema.org/InStock"{%- else -%}"https://schema.org/OutOfStock"{%- endif -%},
+          "itemCondition": "https://schema.org/NewCondition",
+          "url": "{{ shop.url }}{{ variant.url }}",
+          {%- if variant.sku != blank -%}
+            "sku": {{ variant.sku | json }},
+          {%- endif -%}
+          "shippingDetails": {
+            "@type": "OfferShippingDetails",
+            "shippingRate": {
+              "@type": "MonetaryAmount",
+              "value": 9.99,
+              "currency": "USD"
+            },
+            "shippingDestination": {
+              "@type": "DefinedRegion",
+              "addressCountry": "US"
+            },
+            "deliveryTime": {
+              "@type": "ShippingDeliveryTime",
+              "handlingTime": {
+                "@type": "QuantitativeValue",
+                "minValue": 0,
+                "maxValue": 1,
+                "unitCode": "DAY"
+              },
+              "transitTime": {
+                "@type": "QuantitativeValue",
+                "minValue": 2,
+                "maxValue": 3,
+                "unitCode": "DAY"
+              }
+            }
+          }
+        }
+      }{% unless forloop.last %},{% endunless %}
+      {%- endfor -%}
+    ]
+  }
+  {%- endcapture -%}
+
+  {%- capture main_entity_microdata -%}
+    "@type": "Product",
+    "name": {{ product.title | json }},
+    {%- assign review_count = product.metafields.judgeme.badge | split: "data-number-of-reviews='" | last | split: "'" |first | plus: 0 -%}
+    {%- assign review_value = product.metafields.judgeme.badge | split: "data-average-rating='" | last | split: "'" |first | plus: 0 -%}
+    {% if review_count > 0 %}
+    "aggregateRating":{
+      "@type":"AggregateRating",
+      "ratingValue": {{ review_value }},
+      "reviewCount": {{ review_count }}
+    }, 
+    {% endif %}
+    "offers": {
+      "@type": "AggregateOffer",
+      "priceCurrency": {{ shop.currency | json }},
+      "highPrice": "{{ product.price_max | money_without_currency | replace:',','' }}",
+      "lowPrice": "{{ product.price_min | money_without_currency | replace:',','' }}",
+      "offerCount": "{{ product.variants.size }}"
+    },
+    {%- if is_barcode_available and is_valid_gtin_length %}
+      "{{gtin_option}}": {{ product.selected_or_first_available_variant.barcode | json }},
+      "productId": {{ product.selected_or_first_available_variant.barcode | json }},
+    {%- elsif is_barcode_available %}
+      "mpn": {{ product.selected_or_first_available_variant.barcode | json }},
+      "productId": {{ product.selected_or_first_available_variant.barcode | json }},
+    {%- endif %}
+    "brand": {
+      "@type": "Brand",
+      "name": {{ product.vendor | json }}
+    },
+    "description": {{ product.description | strip_html | json }},
+    "category": {{ product.type | json }},
+    "url": "{{ shop.url }}{{ product.url }}",
+    "sku": {{ product.selected_or_first_available_variant.sku | json }},
+    "image": {
+      "@type": "ImageObject",
+      "url": "https:{{ product.featured_image | img_url: '1024x' }}",
+      "width": "1024",
+      "height": "1024"
+    },
+    "isVariantOf": {
+      "@type": "ProductGroup",
+      "name": {{ product.title | json }},
+      "productGroupID": "{{ product.id }}",
+      "image": {
+        "@type": "ImageObject",
+        "url": "https:{{ product.featured_image | img_url: '1024x' }}"
+      },
+      "hasVariant": [
+        {%- for variant in product.variants -%}
+        {
+          "@type": "Product",
+          "@id": "{{ shop.url }}{{ variant.url }}#product",
+          "name": {{ product.title | append: ' - ' | append: variant.title | json }},
+          "image": {
+            "@type": "ImageObject",
+            "url": "https:{% if variant.image %}{{ variant.image | img_url: '1024x' }}{% else %}{{ product.featured_image | img_url: '1024x' }}{% endif %}"
+          }
+        }{% unless forloop.last %},{% endunless %}
+        {%- endfor -%}
+      ]
+    }
+  {%- endcapture -%} 
+{%- elsif request.page_type == 'article' -%}
+  {%- capture main_entity_microdata -%}
+    "@type": "BlogPosting",
+    "mainEntityOfPage": "{{ article.url }}",
+    "articleSection": {{ blog.title | json }},
+    "keywords": "{{ article.tags | join: ', ' }}",
+    "headline": {{ article.title | json }},
+    "description": {{ article.excerpt_or_content | strip_html | truncatewords: 25 | json }},
+    "dateCreated": "{{ article.created_at | date: '%Y-%m-%dT%T' }}",
+    "datePublished": "{{ article.published_at | date: '%Y-%m-%dT%T' }}",
+    "dateModified": "{{ article.published_at | date: '%Y-%m-%dT%T' }}",
+    "image": {
+      "@type": "ImageObject",
+      "url": "https:{{ article.image | img_url: '1024x' }}",
+      "width": "1024",
+      "height": "1024"
+    },
+    "author": {
+      "@type": "Person",
+      "name": "{{ article.user.first_name | escape }} {{ article.user.last_name | escape }}",
+      "givenName": {{ article.user.first_name | json }},
+      "familyName": {{ article.user.last_name | json }}
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": {{ shop.name | json }}
+    },
+    "commentCount": {{ article.comments_count }},
+    "comment": [
+      {%- for comment in article.comments limit: 5 -%}
+        {
+          "@type": "Comment",
+          "author": {{ comment.author | json }},
+          "datePublished": "{{ comment.created_at | date: '%Y-%m-%dT%T' }}",
+          "text": {{ comment.content | json }}
+        }{%- unless forloop.last -%},{%- endunless -%}
+      {%- endfor -%}
+    ] 
+  {%- endcapture -%}
+{%- endif -%}
+
+{% if main_entity_microdata != blank %}
+  <script type="application/ld+json">
+  {
+    "@context": "http://schema.org",
+    "@id": "https://partyglowz.com{{ product.url }}",
+    {{ main_entity_microdata }}
+  }
+  </script>
+  
+  {% if request.page_type == 'product' and product.variants.size > 1 %}
+  <script type="application/ld+json">
+    {{ product_group_schema }}
+  </script>
+  {% endif %}
+{% endif %}

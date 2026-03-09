@@ -107,18 +107,55 @@
         {%- endif -%}
         <p class="link-btn text-center">
             {%- if prev_button and paginate.previous -%}
-                <a id="load-more-button" href="{% if paginate.current_page == 2 %}{{ paginate.previous.url | replace: '?page=1&', '?' | replace: '&page=1', '' | replace: '?page=1', '' }}{% else %}{{ paginate.previous.url }}{% endif %}" data-section="{{ section.id }}" data-prev{% if settings.button_style == 'inv' %} class="inv"{% endif %}>
+                <a id="load-more-button" href="{% if paginate.current_page == 2 %}{{ paginate.previous.url | replace: '?page=1&', '?' | replace: '&page=1', '' | replace: '?page=1', '' }}{% else %}{{ paginate.previous.url }}{% endif %}" data-section="{{ section.id }}" {% if sectionid %}usesectionid {% endif %} data-prev{% if settings.button_style == 'inv' %} class="inv"{% endif %}>
                     {{ prev_button_text }}
                 </a>
             {%- elsif paginate.next -%}
-                <a id="load-more-button" href="{{ paginate.next.url }}" data-section="{{ section.id }}" data-next{% if settings.button_style == 'inv' %} class="inv"{% endif %}>
+                <a id="load-more-button" href="{{ paginate.next.url }}" {% if sectionid %}usesectionid {% endif %} data-section="{{ section.id }}" data-next{% if settings.button_style == 'inv' %} class="inv"{% endif %}>
                     {{ next_button_text }}
                 </a>
             {%- elsif prev_button == false -%}
-                <a id="load-more-button" href="#root" data-top{% if settings.button_style == 'inv' %} class="inv"{% endif %}>
+                <a id="load-more-button" href="javascript:void(0)" data-top{% if settings.button_style == 'inv' %} class="inv"{% endif %}>
                     {{ 'general.accessibility.back_to_top' | t }}
                 </a>
             {%- endif -%}
         </p>
     {%- endif -%}
 {%- endif -%}
+<script>
+var intervalId;
+var isClicking = false; // Prevent multiple simultaneous clicks
+
+function checkAndloadSlider() {
+    console.log('checking');
+    
+    // If already processing a click, skip this check
+    if (isClicking) return;
+    
+    var inviewport = document.querySelector("#load-more-button[data-next]");
+    if (inviewport) {
+        var elemRect = inviewport.getBoundingClientRect();
+        // Check if button is in viewport
+        if (elemRect.top !== 0 && elemRect.top - window.innerHeight < 500) {
+            isClicking = true; // Set flag to prevent multiple clicks
+            inviewport.click();
+            console.log('Button clicked');
+            
+            // Reset flag after a delay to allow next load
+            setTimeout(function() {
+                isClicking = false;
+            }, 500);
+        }
+    } else {
+        clearInterval(intervalId);
+        console.log('Load more button not found, stopping interval');
+    }
+}
+
+function startcheckinterval() {
+    if (intervalId) clearInterval(intervalId);
+    intervalId = setInterval(checkAndloadSlider, 500);
+}
+
+startcheckinterval();
+</script>

@@ -1,0 +1,94 @@
+<div id="content" class="col-md-12 center-column content-with-background">
+  <div class="row">
+    <div class="col-sm-12">
+      <div class="sitemap-categ pages-page-title">
+       <h1>Site Map</h1>
+      <h4>Categories</h4>
+      <hr>
+      </div>
+      <div class="innerdiv">
+        <ul class="products-list-sm">
+{% for collection in collections %}
+  <li>{{ collection.title | link_to: collection.url }}</li>
+{% endfor %}
+</ul>
+	</div>
+    
+       
+      <div class="sitemap-categ">
+     
+      <h4>CMS Pages</h4>
+      <hr>
+      </div>
+      
+       <div class="innerdiv">
+        <ul class="products-list-sm">
+{% for page in pages %}
+  <li>{{ page.title | link_to: page.url }}</li>
+{% endfor %}
+      </ul>
+     
+      
+      </div>
+      
+       <div class="sitemap-categ">
+     
+      <h4>Blogs</h4>
+      <hr>
+      </div>
+      
+       <div class="innerdiv">
+        <ul class="products-list-sm">
+	{% assign cats = "articles" | split: ',' %}
+{% for cat in cats %}
+	{% for article in blogs[cat].articles %}
+          <li>{{ article.title | link_to: article.url }}</li>
+  	{% endfor %} 
+{% endfor %}
+      </ul>
+     
+      
+      </div>
+      
+      <div class="sitemap-categ">
+     
+        <h4> Product List <i>Showing  ({{ shop.products_count }}) Products</i></h4>
+        
+      <hr>
+      </div>
+     
+       <div class="sitemap-categ internallogalpha">
+     
+         <!--h4> <span>#</span> <i>  ({{ shop.products_count }}) </i></h4-->
+        
+         
+     
+<ul class="products-list-sm">
+  {% assign collection = collections.all  %}
+  {% paginate collection.products by 9999  %}
+    {% for product in collection.products limit:9999  %}
+    <li>
+      <a href="{{ product.url }}">
+        <div class="product">
+
+          <div class="product-name">{{ product.title }}</div>
+        </div>
+      </a>
+    </li>
+    {% endfor %}
+              <div class="footer-pg">  {{ paginate | default_pagination }}</div>
+  {% endpaginate %}
+</ul>
+         
+         
+       
+       
+           
+       
+               
+
+      <hr>
+      </div>
+  </div>
+</div>
+ 

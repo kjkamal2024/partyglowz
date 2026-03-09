@@ -1,0 +1,200 @@
+{{ 'product-tab-section.css' | asset_url | stylesheet_tag }}
+<div class="prodiscbox" id="descrevibox">
+  {%- if settings.product_design != "compact" -%}
+    <div class="text-center tabscontainerwrapper">
+      <div id="tabs" class="htabs">
+        <a href="#tab-description" class="selected">Product Description</a>
+        <a href="#tab-review" id="product-reviews-a">Reviews</a>
+        <a href="/pages/frequently-asked-questions-draft" class="onclickfaq">Frequently Asked Questions</a>
+
+        {% comment %} {%- if settings.product_tab_content_1 != blank -%}
+          <a href="#tab-cus-1">{{ settings.product_tab_title_1 }}</a>
+        {%- endif -%}
+
+        {%- if settings.product_tab_content_2 != blank -%}
+          <a href="#tab-cus-2">{{ settings.product_tab_title_2 }}</a>
+        {%- endif -%}
+
+        {%- if settings.product_tab_content_3 != blank -%}
+          <a href="#tab-cus-3">{{ settings.product_tab_title_3 }}</a>
+        {%- endif -%}
+
+        {%- if settings.product_tab_content_4 != blank -%}
+          <a href="#tab-cus-4">{{ settings.product_tab_title_4 }}</a>
+        {%- endif -%} {% endcomment %}
+      </div>
+    </div>
+
+    <!-- Product Description Tab -->
+    <div id="tab-description" class="tab-content" itemprop="description">
+      <div class="row mobile-inreserve-col">
+        <div class="col-md-6">
+          <h3 class="geading-tw-tabs"><span>Product Specification</span></h3>
+
+          <table class="table-specific">
+            <tr>
+              <td class="txtwrapin">Product Name</td>
+              <td>{{ product.title }}</td>
+            </tr>
+
+            <tr>
+              <td class="txtwrapin">SKU</td>
+              <td><span class="variant-sku" itemprop="sku">{{ product.selected_or_first_available_variant.sku }}</span></td>
+            </tr>
+
+            {%- unless product.options.size == 1 and product.variants[0].title == 'Default Title' -%}
+              <tr>
+                <td class="txtwrapin">Color</td>
+                <td>
+                  <div id="variations-{{ section.id }}" class="variations">
+                    <div id="variations-content-{{ section.id }}">
+                      {%- for option in product.options_with_values -%}
+                        {% if option.name == 'Color' %}
+                          <div class="sebsecolr selector-wrapper {{ option.name | handleize }} variation-select-{{ section.id }}-{{ forloop.index0 }}">
+                            {%- for value in option.values -%}
+                              <span class="colrvar">{{ value }}<span class="commase">,</span></span>
+                            {%- endfor -%}
+                          </div>
+                        {% endif %}
+                      {%- endfor -%}
+                    </div>
+                  </div>
+                </td>
+              </tr>
+            {%- endunless -%}
+
+            <tr>
+              <td class="txtwrapin">Brand</td>
+              <td>
+                Party Glowz
+                {% if product.metafields.custom.brand.value %}
+                  - {{ product.metafields.custom.brand.value }}
+                {% endif %}
+              </td>
+            </tr>
+
+            {% if product.metafields.productdimension.productdimensionkey %}
+              <tr>
+                <td class="txtwrapin">Product Dimension</td>
+                <td>{{ product.metafields.productdimension.productdimensionkey }}</td>
+              </tr>
+            {% endif %}
+
+            <tr>
+              <td class="txtwrapin">Product Category</td>
+              <td class="txtwrapincateg">
+                {% for collection in product.collections %}
+                  {% if collection.id == 263470350511 %}
+                    <style>
+                      .txtwrapincateg span:nth-last-child(3) span { display: none; }
+                    </style>
+                  {% endif %}
+                  <span class="catname_{{ collection.id }}">
+                    <a href="{{ collection.url }}">{{ collection.title }}</a><span>,</span>
+                  </span>
+                {% endfor %}
+              </td>
+            </tr>
+
+            {% if product.metafields.product_extra_des.product_extra_des_key %}
+              <tr>
+                <td class="txtwrapin">Package Description</td>
+                <td>{{ product.metafields.product_extra_des.product_extra_des_key }}</td>
+              </tr>
+            {% endif %}
+
+            {% if product.metafields.capacityns.capacityky %}
+              <tr>
+                <td class="txtwrapin">Capacity</td>
+                <td>{{ product.metafields.capacityns.capacityky }}</td>
+              </tr>
+            {% endif %}
+          </table>
+        </div>
+
+        <div class="col-md-6">
+          <h3 class="geading-tw-tabs"><span>Product Description</span></h3>
+          <div class="pdesct">{{ product.description }}</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Reviews Tab -->
+    <div id="tab-review" class="tab-content">
+      <div style="clear: both;"></div>
+      <div id="judgeme_product_reviews" class="jdgm-widget jdgm-review-widget" data-id="{{ product.id }}">
+        {{ product.metafields.judgeme.widget }}
+      </div>
+    </div>
+
+    <!-- Custom Tabs -->
+    {% comment %} {% if settings.product_tab_content_1 != blank %}
+      <div id="tab-cus-1" class="tab-content">{{ pages[settings.product_tab_content_1].content }}</div>
+    {% endif %}
+
+    {% if settings.product_tab_content_2 != blank %}
+      <div id="tab-cus-2" class="tab-content">{{ pages[settings.product_tab_content_2].content }}</div>
+    {% endif %}
+
+    {% if settings.product_tab_content_3 != blank %}
+      <div id="tab-cus-3" class="tab-content">{{ pages[settings.product_tab_content_3].content }}</div>
+    {% endif %}
+
+    {% if settings.product_tab_content_4 != blank %}
+      <div id="tab-cus-4" class="tab-content">{{ pages[settings.product_tab_content_4].content }}</div>
+    {% endif %} {% endcomment %}
+  {%- endif -%}
+</div>
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+  const tabs = document.querySelectorAll("#tabs a");
+  const tabContents = document.querySelectorAll(".tab-content");
+
+  // Hide all tab contents except the first
+  tabContents.forEach((tab, index) => {
+    tab.style.display = index === 0 ? "block" : "none";
+  });
+
+  tabs.forEach(tab => {
+    tab.addEventListener("click", function(event) {
+      event.preventDefault();
+
+      // Remove 'selected' class from all tabs
+      tabs.forEach(t => t.classList.remove("selected"));
+
+      // Add 'selected' to clicked tab
+      this.classList.add("selected");
+
+      // Hide all tab contents
+      tabContents.forEach(content => content.style.display = "none");
+
+      // Show the linked tab content (if it exists)
+      const targetId = this.getAttribute("href");
+      if (targetId && targetId.startsWith("#")) {
+        const targetContent = document.querySelector(targetId);
+        if (targetContent) {
+          targetContent.style.display = "block";
+        }
+      }
+    });
+  });
+  const faqLink = document.querySelector(".onclickfaq");
+  if (faqLink) {
+    faqLink.addEventListener("click", function(event) {
+      event.preventDefault();
+      window.location.href = "https://www.partyglowz.com/pages/frequently-asked-questions";
+    });
+  }  
+});
+</script>
+
+{% schema %}
+{
+  "name": "Product Tabs Section",
+  "settings": [
+  ],
+  "presets": [
+    { "name": "Product Tabs Section" }
+  ]
+}
+{% endschema %}

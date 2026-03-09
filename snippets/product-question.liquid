@@ -1,0 +1,606 @@
+<style>
+
+  .mfp-wrap fieldset {
+      padding: .35em .625em .75em;
+      margin: 0 2px;
+      border: 1px solid silver
+  }
+
+  .mfp-wrap button,
+  .mfp-wrap input,
+  .mfp-wrap textarea {
+      margin: 0;
+      font-size: 100%
+  }
+
+  .mfp-wrap button,
+  .mfp-wrap input {
+      line-height: normal
+  }
+
+  .mfp-wrap button {
+      text-transform: none
+  }
+
+  .mfp-wrap button,
+  .mfp-wrap input[type=submit] {
+      cursor: pointer;
+      -webkit-appearance: button
+  }
+
+  .mfp-wrap button::-moz-focus-inner,
+  .mfp-wrap input::-moz-focus-inner {
+      padding: 0;
+      border: 0
+  }
+
+  .mfp-wrap textarea {
+      overflow: auto;
+      vertical-align: top
+  }
+
+  .mfp-wrap button,
+  .mfp-wrap input,
+  .mfp-wrap textarea {
+      font-size: inherit;
+      line-height: inherit
+  }
+
+  .mfp-wrap button,
+  .mfp-wrap input,
+  .mfp-wrap textarea {
+      background-image: none
+  }
+
+  .mfp-wrap a {
+      color: #428bca;
+      text-decoration: none
+  }
+
+  .mfp-wrap .text-center {
+      text-align: center
+  }
+
+  .mfp-wrap h4 {
+      font-weight: 500;
+      line-height: 1.3
+  }
+
+  .mfp-wrap h4 {
+      margin-top: 10px;
+      margin-bottom: 10px
+  }
+
+  .mfp-wrap h4 {
+      font-size: 16px
+  }
+
+  .mfp-wrap fieldset {
+      padding: 0 0 10px;
+      margin: 0;
+      border: 0
+  }
+
+  .mfp-wrap label {
+      display: inline-block;
+      padding-top: 5px
+  }
+
+  .mfp-wrap input[type=number]::-webkit-inner-spin-button,
+  .mfp-wrap input[type=number]::-webkit-outer-spin-button {
+      height: auto
+  }
+
+  .form-control:-moz-placeholder {
+      color: #999
+  }
+
+  .form-control::-moz-placeholder {
+      color: #999
+  }
+
+  .form-control:-ms-input-placeholder {
+      color: #999
+  }
+
+  .form-control::-webkit-input-placeholder {
+      color: #999
+  }
+
+  .form-control {
+      display: block;
+      width: 100%;
+      height: 45px
+  }
+
+  .form-control[readonly] {
+      cursor: not-allowed;
+      background-color: #eee
+  }
+
+  textarea.form-control {
+      height: auto
+  }
+
+  .mfp-wrap {
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 1043 !important;
+      position: fixed !important;
+      outline: 0 !important;
+      -webkit-backface-visibility: hidden
+  }
+
+  .mfp-container {
+      text-align: center;
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      left: 0;
+      top: 0;
+      padding: 0 8px;
+      -webkit-box-sizing: border-box;
+      -moz-box-sizing: border-box;
+      box-sizing: border-box
+  }
+
+  .mfp-container:before {
+      content: "";
+      display: inline-block;
+      height: 100%;
+      vertical-align: middle
+  }
+
+  .mfp-content {
+      position: relative;
+      display: inline-block;
+      vertical-align: middle;
+      margin: 0 auto;
+      text-align: left;
+      z-index: 1045
+  }
+
+  .mfp-inline-holder .mfp-content {
+      width: 100%;
+      cursor: auto
+  }
+
+  .mfp-auto-cursor .mfp-content {
+      cursor: auto
+  }
+
+  .mfp-close,
+  .mfp-preloader {
+      -webkit-user-select: none;
+      -moz-user-select: none;
+      user-select: none
+  }
+
+  .mfp-hide {
+      display: none !important
+  }
+
+  .mfp-preloader {
+      color: #ccc;
+      position: absolute;
+      top: 50%;
+      width: auto;
+      text-align: center;
+      margin-top: -.8em;
+      left: 8px;
+      right: 8px;
+      z-index: 1044
+  }
+
+  .mfp-s-ready .mfp-preloader {
+      display: none
+  }
+
+  button.mfp-close {
+      overflow: visible;
+      cursor: pointer;
+      background: 0 0;
+      border: 0;
+      -webkit-appearance: none;
+      display: block;
+      outline: 0;
+      padding: 0;
+      z-index: 1046;
+      -webkit-box-shadow: none;
+      box-shadow: none
+  }
+
+  button::-moz-focus-inner {
+      padding: 0;
+      border: 0
+  }
+
+  .mfp-close {
+      width: 44px;
+      height: 44px;
+      line-height: 44px;
+      position: absolute;
+      right: 0;
+      top: 0;
+      text-decoration: none;
+      text-align: center;
+      opacity: .65;
+      padding: 0 0 18px 10px;
+      color: #fff;
+      font-style: normal;
+      font-size: 28px;
+  }
+
+  .mfp-close:focus,
+  .mfp-close:hover {
+      opacity: 1
+  }
+
+  .mfp-close:active {
+      top: 1px
+  }
+
+  .mfp-close-btn-in .mfp-close {
+      color: #333
+  }
+
+  @media all and (max-width:900px) {
+      .mfp-container {
+          padding-left: 20px;
+          padding-right: 20px
+      }
+  }
+
+  .mfp-wrap * {
+      outline: 0
+  }
+
+  .mfp-wrap a {
+      color: #333;
+      line-height: 1.6;
+      transition: all .2s ease-in;
+      -webkit-transition: all .2s ease-in;
+      -moz-transition: all .2s ease-in
+  }
+
+  .mfp-wrap a:hover {
+      color: #d9121f;
+      text-decoration: none
+  }
+
+  .mfp-wrap input[type=email],
+  .mfp-wrap input[type=number],
+  .mfp-wrap input[type=text],
+  .mfp-wrap textarea {
+      background-color: #f5f5f5;
+      color: gray;
+      font-size: 12px;
+      font-weight: 400;
+      margin: 5px 0;
+      padding: 12px 20px 11px;
+      border: none;
+      box-shadow: none;
+      -moz-box-shadow: none;
+      -webkit-box-shadow: none;
+      border-radius: 5px;
+      -moz-border-radius: 5px;
+      -webkit-border-radius: 5px;
+      -webkit-transition: background-color linear .2s, border-color linear .2s;
+      -moz-transition: background-color linear .2s, border-color linear .2s;
+      -o-transition: background-color linear .2s, border-color linear .2s;
+      transition: background-color linear .2s, border-color linear .2s;
+      height: 45px
+  }
+
+  .mfp-wrap input[type=email]:focus,
+  .mfp-wrap input[type=number]:focus,
+  .mfp-wrap input[type=text]:focus,
+  .mfp-wrap textarea:focus {
+      background-color: #f9f9f9;
+      outline: 0
+  }
+
+  .mfp-wrap textarea {
+      max-width: 100%;
+      height: auto
+  }
+
+  .mfp-wrap .btn,
+  .mfp-wrap .button {
+      display: inline-block;
+      cursor: pointer;
+      border: none;
+      color: #fff !important;
+      background-color: #d9121f;
+      font-size: 11px;
+      line-height: 1.6;
+      font-weight: 600;
+      text-transform: uppercase;
+      padding: 13px 38px 10px;
+      margin: 5px 0;
+      border-radius: 20px;
+      -moz-border-radius: 20px;
+      -webkit-border-radius: 20px;
+      transition: all .2s ease-in;
+      -moz-transition: all .2s ease-in;
+      -webkit-transition: all .2s ease-in;
+      outline: 0;
+      -webkit-font-smoothing: subpixel-antialiased
+  }
+
+  .mfp-wrap .btn:hover,
+  .mfp-wrap .button:hover {
+      color: #fff !important;
+      background-color: #333
+  }
+
+  .mfp-wrap .btn-default {
+      background-color: #1349b2
+  }
+
+  .today-deals-computer6-products .is-countdown::first-child {
+      border-top: none
+  }
+
+  .mfp-with-zoom .mfp-container {
+      opacity: 0;
+      -webkit-backface-visibility: hidden;
+      -webkit-transition: all .3s ease-in-out;
+      -moz-transition: all .3s ease-in-out;
+      -o-transition: all .3s ease-in-out;
+      transition: all .3s ease-in-out
+  }
+
+  .mfp-with-zoom.mfp-ready .mfp-container {
+      opacity: 1
+  }
+
+  .popup {
+      background-color: #000;
+      padding: 50px 60px;
+      text-align: left;
+      max-width: 750px;
+      margin: 40px auto;
+      position: relative
+  }
+
+  body .popup-module .mfp-close {
+      top: -20px;
+      right: -20px;
+      text-align: center;
+      width: 45px;
+      height: 45px;
+      border: 2px solid #b331bc;
+      color: #d9121f;
+      background-color: #fff;
+      opacity: 1;
+      border-radius: 100px;
+      -webkit-border-radius: 100px;
+      -moz-border-radius: 100px;
+      font-size: 20px;
+      font-weight: 700;
+      padding: 0;
+      transition: all .2s ease-in;
+      -webkit-transition: all .2s ease-in;
+      -moz-transition: all .2s ease-in
+  }
+
+  body .popup-module .mfp-close:hover {
+      {% comment %} background-color: #d9121f; {% endcomment %}
+      color: #fff
+  }
+
+  .popup h4 {
+      font-size: 20px;
+      padding: 5px 0 25px;
+      margin: 0 0 25px;
+      position: relative
+  }
+
+  .popup h4:after {
+      content: "";
+      position: absolute;
+      width: 41px;
+      height: 2px;
+      background-color: #d9121f;
+      bottom: 0;
+      left: 0
+  }
+
+  .popup .form-contact .contact-label {
+      padding-top: 14px
+  }
+
+  .popup .form-contact .contact-label:first-child {
+      padding-top: 0
+  }
+
+  .popup .form-contact .contact-label label {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase
+  }
+
+  .popup .form-contact .contact-label label.required:before {
+      content: "* ";
+      color: red;
+      font-weight: 700
+  }
+
+  .popup .form-contact .btn {
+      margin: 15px auto 10px;
+      display: block
+  }  
+  .mfp-bg {
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 1042;
+      overflow: hidden;
+      position: fixed;
+      background: #0b0b0b;
+      opacity: .4;
+      filter: alpha(opacity=80);
+  }  
+  html:has(.mfp-wrap):not(:has(.mfp-wrap.mfp-hide)) {
+      overflow: hidden;
+  }  
+    body .popup-module .mfp-close {
+        color: #4551ae !important;
+        min-width: 52px;
+    }
+    body .popup-module .mfp-close:hover {
+        background-image: linear-gradient(to bottom right, #3556AC, #C22CBE) !important;
+        border: transparent;
+        color:#fff!important;
+    }
+    #popup-product-question .form-contact fieldset {display: grid;gap: 20px;grid-template-columns: repeat(2, 1fr);}
+    #popup-product-question .form-contact fieldset>.contact-label {
+        padding-top: 0;
+    }
+    #popup-product-question .form-contact fieldset > *:last-child {
+        grid-column: 1 / -1;
+    }
+    #popup-product-question #clkeethcyzcb .filepond--drop-label label {font-size: 12px !important;font-weight: 400;}
+    .popup .form-contact .btn {
+        background-image: linear-gradient(to bottom right, #3556AC, #C22CBE) !important;
+    }
+    @media(max-width:767px){
+        .popup {
+            padding: 20px;
+        }
+        #popup-product-question .form-contact fieldset {
+            display: block;
+        }
+        body .popup-module .mfp-close{
+            min-width: 35px;
+            max-height: 35px;
+            min-height: 35px; 
+            width: 35px;
+            height: 35px;   
+        }
+    }
+</style>
+<div class="mfp-bg popup-module mfp-with-zoom mfp-ready mfp-hide"></div>
+<div class="mfp-wrap mfp-close-btn-in mfp-auto-cursor popup-module mfp-with-zoom mfp-ready mfp-hide" tabindex="-1" style="overflow: hidden auto;">
+  <div class="mfp-container mfp-s-ready mfp-inline-holder">
+    <div class="mfp-content">
+      <div id="popup-product-question" class="popup">
+        <h4>Product Customization</h4>
+        {%- form 'contact' -%}
+        <div class="form-contact">
+          <fieldset>
+            <div class="contact-label">
+              <label for="input-name" class="required">Name</label>
+              <div>
+                <input required="required" type="text" id="input-name" class="form-control" value="{%- if form.name -%}{{form.name}}{%- elsif customer -%}{{customer.first_name}} {{customer.last_name}}{%- endif -%}" name="contact[name]" />
+              </div>
+            </div>
+            <div class="contact-label">
+              <label for="input-phone" class="required">Phone Number</label>
+              <div>
+                <input required="required" type="text" id="input-phone" class="form-control" value="" name="contact[Phone Number]" />
+              </div>
+            </div>
+            <div class="contact-label">
+              <label for="input-aphone">Alternate Phone Number</label>
+              <div>
+                <input  type="text" id="input-aphone" class="form-control" value="" name="contact[Alternate Phone Number]" />
+              </div>
+            </div>
+            <div class="contact-label">
+              <label for="input-email" class="required"> E-Mail Address</label>
+              <div>
+                <input required="required" type="email" id="input-email" class="form-control" value="{%- if form.email -%}{{form.email}}{%- elsif customer -%}{{customer.email}}{%- endif -%}" name="contact[email]" />
+              </div>
+            </div>
+            <div class="contact-label">
+              <label for="input-date">In-hand Date</label>
+              <div>
+                <input  type="date" id="input-date" class="form-control" value="" name="contact[In-hand Date]" />
+              </div>
+            </div>
+            <div class="contact-label">
+              <label for="input-producttitle">Product Name </label>
+              <div>
+                <input  type="text" readonly id="input-producttitle" class="form-control" value="{{product.title}}" name="contact[Product Name & Sku]" />
+              </div>
+            </div>
+            <div class="contact-label">
+              <label for="input-url">Product URL  </label>
+              <div>
+                <input type="text" readonly id="input-url" class="form-control" value="{{shop.url | escape}}{{product.url | within: collection | escape}}" min="1" name="contact[Product URL]" />
+              </div>
+            </div>
+            
+            <div class="contact-label">
+              <label for="input-qty" class="required">Quantity</label>
+              <div>
+                <input required="required" type="number" id="input-qty" class="form-control" value="" min="1" name="contact[Quantity]" />
+              </div>
+            </div>
+          {%- if product.variants.size > 1 -%}
+            <div class="contact-label">
+              <label for="input-color">Color</label>
+              <div>
+            {%- for option in product.options_with_values -%}
+            <select id="option-color" class="form-control" name="contact[color]" >
+                {%- for value in option.values -%}
+                <option value="{{ value | escape }}"{% if option.selected_value == value %} selected="selected"{% endif %}>{{ value }}</option>
+                {%- endfor -%}
+            </select>
+            {%- endfor -%}
+                </div>
+            </div>
+            {%- endif -%}
+            <div class="contact-label">
+              <label for="input-imprint"> Imprint Text Message </label>
+              <div>
+                <input type="text"  id="input-imprint" class="form-control" name="contact[Imprint Text Message]">
+              </div>
+            </div>
+            <div class="contact-label fullwidths">
+              <label> Artwork  </label>
+              <div>
+                      <div class="upload-lift"></div>      
+              </div>
+            </div>
+
+            <div class="contact-label fullwidths">
+              <label for="input-message">Customer Notes </label>
+              <div>
+                <textarea required="required" id="input-message" rows="7" class="form-control" name="contact[body]">{{form.body}}</textarea>
+              </div>
+            </div>
+          </fieldset>
+          <input class="btn btn-primary" type="submit" value="Request A quote " />
+        </div>
+        {%- endform -%}
+        <button title="Close (Esc)" type="button" class="mfp-close">×</button>
+      </div>
+    </div>
+    <div class="mfp-preloader"></div>
+  </div>
+</div>
+<script>
+// Toggle on button click
+document.addEventListener("DOMContentLoaded", function() {
+  const btnQuestion = document.querySelector('.button-product-question');
+  const closeBtn = document.querySelector('.mfp-close');
+  if (btnQuestion) {
+    btnQuestion.addEventListener('click', function () {
+        document.querySelector('.mfp-wrap')?.classList.toggle('mfp-hide');
+        document.querySelector('.mfp-bg')?.classList.toggle('mfp-hide');
+    });
+    if (closeBtn) {
+      closeBtn.addEventListener('click', function () {
+        document.querySelector('.mfp-wrap')?.classList.toggle('mfp-hide');
+        document.querySelector('.mfp-bg')?.classList.toggle('mfp-hide');
+      });
+    }    
+  }
+});
+</script>

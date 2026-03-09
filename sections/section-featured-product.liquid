@@ -993,13 +993,13 @@
                     >
                       {{ 'product.form.unavailable' | t }}
                     </button>
-                  {%- elsif preorder -%}
+                  {% comment %} {%- elsif preorder -%}
                     <button
                       type="submit"
                       class="overlay-preorder{% if block.settings.button_style == 'inv' %} inv{% endif %}"
                     >
                       {{ block.settings.preorder_button_text }}
-                    </button>
+                    </button> {% endcomment %}
                   {%- elsif current_variant.available -%}
                     <button
                       type="submit"

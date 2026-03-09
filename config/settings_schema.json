@@ -1710,6 +1710,229 @@
     ]
   },
   {
+    "name": "Collection Filters",
+    "settings": [
+      {
+        "type": "paragraph",
+        "content": "Please note that the Filters will be disabled if Collection Sidebar is turn off."
+      },
+      {
+        "type": "header",
+        "content": "General"
+      },
+      {
+        "type": "checkbox",
+        "id": "collection_filtering",
+        "label": "Enabled"
+      },
+      {
+        "type": "text",
+        "id": "collection_filtering_heading",
+        "label": "Heading"
+      },
+      {
+        "type": "header",
+        "content": "Filter #1"
+      },
+      {
+        "type": "checkbox",
+        "id": "filtering_1",
+        "label": "Enabled"
+      },
+      {
+        "type": "text",
+        "id": "filtering_heading_1",
+        "label": "Heading"
+      },
+      {
+        "type": "textarea",
+        "id": "filtering_filters_1",
+        "label": "Tag Values",
+        "info": "Sample: red,blue,green"
+      },
+      {
+        "type": "header",
+        "content": "Filter #2"
+      },
+      {
+        "type": "checkbox",
+        "id": "filtering_2",
+        "label": "Enabled"
+      },
+      {
+        "type": "text",
+        "id": "filtering_heading_2",
+        "label": "Heading"
+      },
+      {
+        "type": "textarea",
+        "id": "filtering_filters_2",
+        "label": "Tag Values",
+        "info": "Sample: red,blue,green"
+      },
+      {
+        "type": "header",
+        "content": "Filter #3"
+      },
+      {
+        "type": "checkbox",
+        "id": "filtering_3",
+        "label": "Enabled"
+      },
+      {
+        "type": "text",
+        "id": "filtering_heading_3",
+        "label": "Heading"
+      },
+      {
+        "type": "textarea",
+        "id": "filtering_filters_3",
+        "label": "Tag Values",
+        "info": "Sample: red,blue,green"
+      },
+      {
+        "type": "header",
+        "content": "Filter #4"
+      },
+      {
+        "type": "checkbox",
+        "id": "filtering_4",
+        "label": "Enabled"
+      },
+      {
+        "type": "text",
+        "id": "filtering_heading_4",
+        "label": "Heading"
+      },
+      {
+        "type": "textarea",
+        "id": "filtering_filters_4",
+        "label": "Tag Values",
+        "info": "Sample: red,blue,green"
+      },
+      {
+        "type": "header",
+        "content": "Filter #5"
+      },
+      {
+        "type": "checkbox",
+        "id": "filtering_5",
+        "label": "Enabled"
+      },
+      {
+        "type": "text",
+        "id": "filtering_heading_5",
+        "label": "Heading"
+      },
+      {
+        "type": "textarea",
+        "id": "filtering_filters_5",
+        "label": "Tag Values",
+        "info": "Sample: red,blue,green"
+      },
+      {
+        "type": "header",
+        "content": "Filter #6"
+      },
+      {
+        "type": "checkbox",
+        "id": "filtering_6",
+        "label": "Enabled"
+      },
+      {
+        "type": "text",
+        "id": "filtering_heading_6",
+        "label": "Heading"
+      },
+      {
+        "type": "textarea",
+        "id": "filtering_filters_6",
+        "label": "Tag Values",
+        "info": "Sample: red,blue,green"
+      },
+      {
+        "type": "header",
+        "content": "Filter #7"
+      },
+      {
+        "type": "checkbox",
+        "id": "filtering_7",
+        "label": "Enabled"
+      },
+      {
+        "type": "text",
+        "id": "filtering_heading_7",
+        "label": "Heading"
+      },
+      {
+        "type": "textarea",
+        "id": "filtering_filters_7",
+        "label": "Tag Values",
+        "info": "Sample: red,blue,green"
+      },
+      {
+        "type": "header",
+        "content": "Filter #8"
+      },
+      {
+        "type": "checkbox",
+        "id": "filtering_8",
+        "label": "Enabled"
+      },
+      {
+        "type": "text",
+        "id": "filtering_heading_8",
+        "label": "Heading"
+      },
+      {
+        "type": "textarea",
+        "id": "filtering_filters_8",
+        "label": "Tag Values",
+        "info": "Sample: red,blue,green"
+      },
+      {
+        "type": "header",
+        "content": "Filter #9"
+      },
+      {
+        "type": "checkbox",
+        "id": "filtering_9",
+        "label": "Enabled"
+      },
+      {
+        "type": "text",
+        "id": "filtering_heading_9",
+        "label": "Heading"
+      },
+      {
+        "type": "textarea",
+        "id": "filtering_filters_9",
+        "label": "Tag Values",
+        "info": "Sample: red,blue,green"
+      },
+      {
+        "type": "header",
+        "content": "Filter #10"
+      },
+      {
+        "type": "checkbox",
+        "id": "filtering_10",
+        "label": "Enabled"
+      },
+      {
+        "type": "text",
+        "id": "filtering_heading_10",
+        "label": "Heading"
+      },
+      {
+        "type": "textarea",
+        "id": "filtering_filters_10",
+        "label": "Tag Values",
+        "info": "Sample: red,blue,green"
+      }
+    ]
+  },
+  {
     "name": "t:settings_schema.shop_the_look.name",
     "settings": [
       {
@@ -2221,6 +2444,16 @@
         "type": "text",
         "id": "social_snapchat_name",
         "label": "t:settings_schema.social_media.settings.social_snapchat_name.label"
+      },
+      {
+        "type": "url",
+        "id": "social_linkedin",
+        "label": "t:settings_schema.social_media.settings.social_linkedin.label"
+      },
+      {
+        "type": "text",
+        "id": "social_linkedin_name",
+        "label": "t:settings_schema.social_media.settings.social_linkedin_name.label"
       }
     ]
   },

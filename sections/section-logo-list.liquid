@@ -1,4 +1,5 @@
 {% comment %}theme-check-disable ImgLazyLoading{% endcomment %}
+<div class="{{ section.settings.custom_class }}">
 {%- liquid
   assign number = section.settings.number_of_items | at_most: section.blocks.size
   case number
@@ -154,7 +155,7 @@
     {% endif %}
   }
 </style>
-
+</div>
 {% schema %}
 {
   "name": "t:sections.logo_list.name",
@@ -163,6 +164,11 @@
     "groups": ["header"]
   },
   "settings": [
+    {
+      "type": "text",
+      "label": "Add Custom Class",
+      "id": "custom_class"
+    },
     {
       "type": "range",
       "id": "number_of_items",

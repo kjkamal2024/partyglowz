@@ -1,5 +1,18 @@
+{%- if collection == null -%}
+{%- assign my_collection_found = false -%}
+{%- for my_collection in product.collections -%}
+{%- if my_collection_found == false and my_collection.all_products_count > 1 -%}
+{%- assign my_collection_found = true -%}
+{%- assign collection = my_collection -%}
+{%- endif -%}
+{%- endfor -%}
+{%- endif -%}
 {%- liquid
-  assign collection = collections[section.settings.collection]
+  if template contains 'product' and section.settings.collection == blank
+    assign collection = collection
+  else
+    assign collection = collections[section.settings.collection]
+  endif
   assign limit = section.settings.number_of_items
   case limit
     when 0
